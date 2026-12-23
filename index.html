@@ -4,288 +4,2891 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MECHX v1.0.0</title>
+
 <style>
-  :root{
-    --bg:#070b12;--panel:#101824;--panel-2:#151f2d;--panel-3:#1b2939;--line:#2b3b4d;
-    --text:#e7f0f7;--muted:#8fa2b6;--cyan:#62e4e8;--cyan-dark:#173d47;--orange:#ff9f5b;
-    --green:#8ee0b0;--red:#ff717c;--gold:#f4d27a;--shadow:0 16px 45px rgba(0,0,0,.28);
+:root {
+  --bg: #080d16;
+  --panel: #121d2c;
+  --panel2: #1a2a3c;
+  --line: #2a4055;
+  --text: #edf6ff;
+  --muted: #94a9bd;
+  --cyan: #5ce4ef;
+  --blue: #238bbd;
+  --gold: #ffd477;
+  --red: #ff707b;
+  --green: #79e5a9;
+  --purple: #bd9aff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #18364b 0%, transparent 48%),
+    linear-gradient(145deg, #080d16, #0b1522);
+  color: var(--text);
+  font-family: "Yu Gothic", "Meiryo", sans-serif;
+}
+
+button, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.app {
+  max-width: 1250px;
+  margin: auto;
+  padding: 18px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-symbol {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 23px;
+  font-weight: 900;
+  transform: rotate(45deg);
+}
+
+.logo-symbol span {
+  transform: rotate(-45deg);
+}
+
+.logo-name {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.logo-version {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.resources {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.resource {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 15px;
+  min-width: 125px;
+}
+
+.resource-label {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.resource-value {
+  font-size: 17px;
+  font-weight: 900;
+  margin-top: 3px;
+  color: var(--gold);
+}
+
+/* COMMON */
+
+.page {
+  display: none;
+  animation: appear .2s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  margin: 27px 0 20px;
+}
+
+.page-title small {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.page-title h1 {
+  font-size: 28px;
+  margin: 7px 0;
+}
+
+.page-title p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.panel {
+  background: linear-gradient(145deg, var(--panel), #101824);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 900;
+  margin: 0 0 15px;
+  letter-spacing: 1px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.cyan {
+  color: var(--cyan);
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.tiny {
+  font-size: 10px;
+}
+
+.btn {
+  background: var(--panel2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 11px 16px;
+  font-weight: 800;
+  font-size: 12px;
+  transition: .15s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.btn.primary {
+  background: linear-gradient(110deg, #28a9c4, #64e7e6);
+  border-color: var(--cyan);
+  color: #06151c;
+}
+
+.btn.gold-btn {
+  background: linear-gradient(110deg, #e7a83e, #ffdb83);
+  color: #281b08;
+  border-color: var(--gold);
+}
+
+.btn.danger {
+  color: var(--red);
+  border-color: #763b49;
+}
+
+.btn.full {
+  width: 100%;
+}
+
+.back-btn {
+  margin-top: 20px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #20394b;
+  color: var(--cyan);
+  border: 1px solid #356176;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 15px 0;
+}
+
+/* HOME */
+
+.home-hero {
+  margin-top: 24px;
+  background:
+    linear-gradient(100deg, rgba(12,25,40,.98), rgba(18,52,68,.85)),
+    repeating-linear-gradient(135deg, transparent 0 20px, #ffffff08 21px 22px);
+  border: 1px solid #31546a;
+  border-radius: 15px;
+  padding: 30px;
+  overflow: hidden;
+  position: relative;
+}
+
+.home-hero h1 {
+  font-size: clamp(36px, 6vw, 65px);
+  letter-spacing: 9px;
+  margin: 4px 0;
+  color: var(--cyan);
+}
+
+.home-hero p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #b7cbdb;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.home-hero::after {
+  content: "X";
+  position: absolute;
+  right: 7%;
+  top: -65px;
+  font-size: 360px;
+  color: #5ce4ef0c;
+  font-weight: 900;
+  pointer-events: none;
+}
+
+.home-robot {
+  position: absolute;
+  right: 6%;
+  bottom: 0;
+  width: 210px;
+  opacity: .95;
+  z-index: 1;
+}
+
+.home-menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.menu-card {
+  min-height: 155px;
+  text-align: left;
+  padding: 22px;
+  background: linear-gradient(145deg, #192b40, #101a29);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  transition: .2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 12px 30px #0005;
+}
+
+.menu-icon {
+  font-size: 31px;
+  margin-bottom: 12px;
+}
+
+.menu-card h2 {
+  font-size: 23px;
+  margin: 0 0 6px;
+}
+
+.menu-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.menu-number {
+  position: absolute;
+  right: 15px;
+  bottom: -10px;
+  font-size: 90px;
+  font-weight: 900;
+  color: #ffffff08;
+}
+
+/* ROBOT */
+
+.robot-svg {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  filter: drop-shadow(0 10px 16px #0008);
+}
+
+.robot-frame {
+  stroke: #bed2df;
+  stroke-width: 2;
+}
+
+.robot-dark {
+  fill: #132536;
+  stroke: #607b8e;
+  stroke-width: 2;
+}
+
+.robot-head {
+  fill: var(--head);
+}
+
+.robot-body {
+  fill: var(--body);
+}
+
+.robot-left {
+  fill: var(--left);
+}
+
+.robot-right {
+  fill: var(--right);
+}
+
+.robot-legs {
+  fill: var(--legs);
+}
+
+.robot-eye {
+  fill: #ecffff;
+}
+
+.robot-showcase {
+  text-align: center;
+  background: radial-gradient(ellipse, #24516a55, transparent 70%), #0b1420;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.robot-showcase h3 {
+  margin: 8px 0 3px;
+  letter-spacing: 2px;
+}
+
+.robot-showcase p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+/* CUSTOMIZE */
+
+.custom-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.robot-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 13px;
+}
+
+.robot-list button {
+  background: #101b29;
+  color: var(--muted);
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.robot-list button.active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.robot-list button.inactive {
+  opacity: .45;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.stat-box {
+  background: #0b1521;
+  padding: 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+
+.stat-box span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.stat-box b {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.part-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.part-card {
+  background: #0c1724;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.part-card h3 {
+  margin: 0 0 5px;
+  font-size: 12px;
+  color: var(--cyan);
+}
+
+.part-card b {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.part-card .btn {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+}
+
+.weapon-section {
+  margin-top: 20px;
+}
+
+.weapon-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.weapon-slot {
+  background: #0b1521;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.weapon-slot b {
+  display: block;
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.weapon-slot .btn {
+  width: 100%;
+  margin-top: 9px;
+  padding: 8px;
+}
+
+/* INVENTORY PICKER */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #000b;
+  z-index: 100;
+  padding: 15px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #111e2e;
+  border: 1px solid #44647c;
+  border-radius: 12px;
+  width: min(650px, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-head h2 {
+  font-size: 17px;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.inventory-item {
+  background: #0b1521;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.inventory-item h3 {
+  font-size: 12px;
+  margin: 5px 0;
+}
+
+.inventory-item p {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.inventory-item .btn {
+  width: 100%;
+  font-size: 10px;
+  padding: 8px;
+}
+
+/* RARITY */
+
+.rarity {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.rarity-N { color: #b6c3ce; }
+.rarity-R { color: #81e6a9; }
+.rarity-SR { color: #78c9ff; }
+.rarity-SSR { color: #c6a4ff; }
+.rarity-UR { color: #ffd36e; }
+
+/* GACHA */
+
+.gacha-banner {
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #5b4b2b;
+  background:
+    radial-gradient(circle at right, #bd853c44, transparent 45%),
+    linear-gradient(120deg, #2d281d, #121a29);
+}
+
+.gacha-banner h2 {
+  font-size: 30px;
+  color: var(--gold);
+  margin: 10px 0;
+  letter-spacing: 3px;
+}
+
+.gacha-banner p {
+  font-size: 12px;
+  color: #c5c0b3;
+  line-height: 1.8;
+}
+
+.gacha-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gacha-buttons .btn {
+  min-width: 190px;
+  padding: 15px;
+}
+
+.rate-list {
+  margin-top: 16px;
+}
+
+.rate-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.result-item {
+  background: #0b1521;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.result-item h3 {
+  font-size: 12px;
+  margin: 7px 0 4px;
+}
+
+.result-item small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.result-item.UR {
+  border-color: #d9ac54;
+  box-shadow: 0 0 15px #ffd36e30;
+}
+
+/* STORY / BATTLE */
+
+.stage-list {
+  display: grid;
+  gap: 12px;
+}
+
+.stage-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #0c1724;
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.stage-card h3 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.stage-card p {
+  margin: 0;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.mode-card {
+  padding: 24px;
+  background: linear-gradient(145deg, #192d42, #111b2a);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.mode-card h2 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.mode-card p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.mode-card .btn {
+  margin-top: 12px;
+}
+
+.battle-team {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.battle-unit {
+  display: grid;
+  grid-template-columns: 85px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: #0b1521;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.battle-unit .robot-svg {
+  max-width: 80px;
+}
+
+.battle-unit h3 {
+  font-size: 12px;
+  margin: 0 0 5px;
+}
+
+.hp-bar {
+  height: 7px;
+  background: #263748;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 7px 0;
+}
+
+.hp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+
+.hp-bar.low i {
+  background: var(--red);
+}
+
+.battle-unit small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.command-card {
+  background: #0c1724;
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.command-card h3 {
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.field select {
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--line);
+  background: #16273a;
+  color: var(--text);
+  border-radius: 6px;
+}
+
+.battle-log {
+  background: #070e18;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+  min-height: 100px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.battle-log .hit {
+  color: var(--cyan);
+}
+
+.battle-log .miss {
+  color: var(--muted);
+}
+
+.battle-log .critical {
+  color: var(--gold);
+}
+
+.battle-result {
+  text-align: center;
+  padding: 30px 15px;
+  border: 1px solid var(--cyan);
+  border-radius: 12px;
+  margin-top: 15px;
+  background: #10293a;
+}
+
+.battle-result h2 {
+  font-size: 28px;
+  color: var(--cyan);
+}
+
+.empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .custom-layout {
+    grid-template-columns: 1fr;
   }
-  *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(ellipse at 75% -5%,#193246 0%,transparent 35%),linear-gradient(145deg,#070b12,#0a111b 55%,#08121a);color:var(--text);font-family:Inter,"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;min-height:100vh}
-  button,select{font:inherit}
-  button{cursor:pointer}
-  .app{max-width:1440px;margin:0 auto;padding:22px 26px 52px}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:5px 0 20px;border-bottom:1px solid rgba(143,162,182,.17)}
-  .brand{display:flex;align-items:center;gap:13px;min-width:0}
-  .brand-mark{width:43px;height:43px;border:1px solid var(--cyan);display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 23px rgba(98,228,232,.16);background:linear-gradient(135deg,rgba(98,228,232,.15),transparent)}
-  .brand-mark span{transform:rotate(-45deg);font-size:22px;color:var(--cyan);font-weight:900}
-  .brand-name{font-size:17px;letter-spacing:.17em;font-weight:900;white-space:nowrap}
-  .brand-sub{color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:4px}
-  .resources{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-  .resource{border:1px solid var(--line);background:rgba(16,24,36,.85);padding:9px 13px;min-width:112px;display:flex;align-items:center;gap:9px;border-radius:8px}
-  .resource-icon{color:var(--gold);font-size:16px}.resource-label{font-size:9px;color:var(--muted);letter-spacing:.12em}.resource-value{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
-  .nav{display:flex;gap:7px;padding:18px 0 22px;overflow-x:auto}
-  .nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 17px;border-radius:7px;letter-spacing:.12em;font-size:11px;font-weight:800;white-space:nowrap;transition:.18s}
-  .nav-btn:hover{color:var(--text);background:rgba(255,255,255,.04)}
-  .nav-btn.active{color:var(--cyan);border-color:rgba(98,228,232,.35);background:linear-gradient(135deg,rgba(98,228,232,.12),rgba(98,228,232,.03));box-shadow:inset 0 -2px var(--cyan)}
-  .nav-btn .nav-jp{display:block;font-size:9px;letter-spacing:.08em;color:inherit;opacity:.72;margin-top:4px}
-  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:0 0 20px}
-  .eyebrow{font-size:9px;letter-spacing:.25em;color:var(--cyan);font-weight:800}
-  h1{font-size:clamp(23px,3vw,34px);letter-spacing:.04em;margin:6px 0 0}
-  .page-desc{color:var(--muted);font-size:12px;line-height:1.7;margin:7px 0 0}
-  .panel{background:linear-gradient(145deg,rgba(20,31,45,.96),rgba(12,20,31,.97));border:1px solid var(--line);border-radius:11px;box-shadow:var(--shadow)}
-  .panel-pad{padding:19px}
-  .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
-  .section-title h2{font-size:13px;letter-spacing:.13em;margin:0}.section-title small{font-size:9px;color:var(--muted);letter-spacing:.14em}
-  .muted{color:var(--muted)}.tiny{font-size:10px}.small{font-size:11px}
-  .accent{color:var(--cyan)}.orange{color:var(--orange)}.gold{color:var(--gold)}
-  .btn{border:1px solid var(--line);background:#192638;color:var(--text);border-radius:6px;padding:10px 14px;font-size:11px;font-weight:800;letter-spacing:.07em;transition:.18s}
-  .btn:hover{border-color:var(--cyan);transform:translateY(-1px);background:#203348}
-  .btn.primary{background:linear-gradient(110deg,#45c7d2,#82e6db);border-color:#7be8e3;color:#06151b;box-shadow:0 5px 18px rgba(98,228,232,.12)}
-  .btn.primary:hover{filter:brightness(1.08)}
-  .btn.orange-btn{background:linear-gradient(110deg,#f18a4e,#ffbd72);border-color:#ffc18b;color:#20130d}
-  .btn.danger{color:#ff9da4;border-color:#713b49;background:#321d29}
-  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-  .pill{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid var(--line);border-radius:20px;font-size:9px;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
-  .pill.live{color:var(--green);border-color:rgba(142,224,176,.35);background:rgba(142,224,176,.07)}
-  .pill.warn{color:var(--orange);border-color:rgba(255,159,91,.35);background:rgba(255,159,91,.07)}
-  .grid-2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-  .hero{position:relative;min-height:315px;overflow:hidden;padding:28px;background:linear-gradient(110deg,rgba(13,26,38,.98) 15%,rgba(17,40,53,.88) 67%,rgba(13,23,35,.95)),repeating-linear-gradient(135deg,transparent 0 22px,rgba(98,228,232,.025) 23px 24px)}
-  .hero:before{content:"";position:absolute;width:380px;height:380px;right:9%;top:-165px;border:1px solid rgba(98,228,232,.18);border-radius:50%;box-shadow:0 0 0 35px rgba(98,228,232,.025),0 0 0 70px rgba(98,228,232,.02)}
-  .hero-copy{position:relative;z-index:2;max-width:52%}.hero h2{font-size:clamp(28px,4vw,47px);line-height:1.12;letter-spacing:.04em;margin:13px 0}.hero p{max-width:420px;color:#afc0ce;font-size:12px;line-height:1.9}
-  .hero-art{position:absolute;right:5%;bottom:-8px;width:48%;max-width:510px;z-index:1;filter:drop-shadow(0 14px 25px rgba(0,0,0,.5))}
-  .hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-  .stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
-  .metric{padding:14px 15px;background:rgba(16,24,36,.82);border:1px solid var(--line);border-radius:8px}.metric-label{font-size:9px;color:var(--muted);letter-spacing:.14em}.metric-val{font-size:21px;font-weight:900;margin-top:6px;font-variant-numeric:tabular-nums}.metric-note{font-size:9px;color:var(--muted);margin-top:4px}
-  .roster-card{padding:14px;display:flex;gap:12px;align-items:center;min-width:0}.roster-art{width:86px;flex:0 0 86px}.roster-info{min-width:0;flex:1}.roster-info h3{margin:0;font-size:13px;letter-spacing:.09em}.roster-info .muted{font-size:10px;margin-top:4px}.roster-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#bdcbd7}
-  .robot-svg{width:100%;height:auto;display:block;overflow:visible}.robot-frame{fill:#243444;stroke:#92aabd;stroke-width:2}.robot-dark{fill:#101b28;stroke:#60798c;stroke-width:2}.robot-line{stroke:#a6bdc9;stroke-width:2;fill:none}.robot-accent{fill:var(--robot-accent,#62e4e8)}.robot-head-accent{fill:var(--head-accent,var(--robot-accent,#62e4e8))}.robot-body-accent{fill:var(--body-accent,var(--robot-accent,#62e4e8))}.robot-left-accent{fill:var(--left-accent,var(--robot-accent,#62e4e8))}.robot-right-accent{fill:var(--right-accent,var(--robot-accent,#62e4e8))}.robot-leg-accent{fill:var(--leg-accent,var(--robot-accent,#62e4e8))}.robot-glow{fill:var(--robot-accent,#62e4e8);opacity:.2}.robot-eye{fill:#ecffff;filter:drop-shadow(0 0 5px var(--robot-accent,#62e4e8))}
-  .subgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}
-  .mission-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(143,162,182,.13)}.mission-row:first-of-type{border-top:0}.mission-name{font-size:11px;font-weight:700}.mission-meta{font-size:9px;color:var(--muted);margin-top:4px}
-  .hangar-layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:15px;align-items:start}
-  .unit-select{display:flex;gap:8px;margin-bottom:12px}.unit-select button{flex:1;padding:10px 5px;border:1px solid var(--line);border-radius:6px;background:#101a27;color:var(--muted);font-size:10px;font-weight:800}.unit-select button.active{border-color:var(--cyan);color:var(--cyan);background:rgba(98,228,232,.08)}
-  .unit-showcase{padding:15px;text-align:center;background:radial-gradient(ellipse at 50% 45%,rgba(76,151,169,.17),transparent 60%),#0b1420;border:1px solid var(--line);border-radius:8px}.unit-showcase .robot-svg{max-width:250px;margin:0 auto}.unit-showcase h3{margin:7px 0 3px;font-size:15px;letter-spacing:.1em}.unit-showcase p{margin:0;color:var(--muted);font-size:9px}
-  .stat-bars{display:grid;grid-template-columns:1fr 1fr;gap:9px 13px;margin-top:15px}.stat-row{display:grid;grid-template-columns:42px 1fr 27px;align-items:center;gap:6px;font-size:9px;color:var(--muted)}.bar{height:5px;background:#233243;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#36aeba,#8be7df);border-radius:9px}.stat-row b{color:var(--text);text-align:right;font-size:9px}
-  .equipment{padding:17px}.slot-group{margin-top:14px}.slot-group:first-of-type{margin-top:0}.slot-group-title{font-size:10px;color:var(--cyan);letter-spacing:.13em;font-weight:800;margin-bottom:8px;display:flex;justify-content:space-between}.slot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .slot-card{border:1px solid var(--line);border-radius:7px;padding:10px;background:rgba(9,16,25,.55);min-width:0}.slot-card.weapon{border-color:#3a4657}.slot-label{font-size:8px;color:var(--muted);letter-spacing:.1em}.slot-name{font-size:10px;font-weight:800;margin:5px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slot-foot{display:flex;justify-content:space-between;align-items:center;gap:6px}.slot-foot .btn{padding:5px 8px;font-size:9px}.rarity{font-size:8px;font-weight:900;letter-spacing:.1em}.rarity-N{color:#a6b2bd}.rarity-R{color:#83d9a3}.rarity-SR{color:#68c8f0}.rarity-SSR{color:#bf9bff}.rarity-UR{color:#ffd66e}
-  .inventory-panel{margin-top:14px;padding-top:14px;border-top:1px solid rgba(143,162,182,.16)}.inventory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:280px;overflow:auto;padding-right:3px}.inventory-item{padding:9px;border:1px solid var(--line);background:#0c1520;border-radius:6px}.inventory-item .name{font-size:10px;font-weight:800;margin:4px 0}.inventory-item .desc{font-size:9px;color:var(--muted);line-height:1.5;min-height:25px}.inventory-item .btn{width:100%;padding:6px;margin-top:7px;font-size:9px}
-  .gacha-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.banner{position:relative;overflow:hidden;padding:25px;min-height:245px;background:linear-gradient(115deg,#142c3c,#172335 60%,#382c35);border:1px solid #456074;border-radius:10px}.banner:after{content:"SUPPLY DROP";position:absolute;right:15px;top:14px;color:rgba(255,255,255,.15);font-size:28px;font-weight:900;letter-spacing:.1em}.banner h2{font-size:27px;margin:8px 0}.banner p{max-width:400px;color:#bdcbd7;font-size:11px;line-height:1.8}.banner-emblem{font-size:45px;color:var(--cyan);text-shadow:0 0 22px rgba(98,228,232,.25)}.gacha-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.rates{display:grid;gap:9px}.rate-row{display:flex;justify-content:space-between;padding:9px 11px;background:#0d1723;border:1px solid var(--line);border-radius:6px;font-size:10px}.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}.result-card{border:1px solid var(--line);background:#101b28;border-radius:7px;padding:11px;text-align:center}.result-card .result-icon{font-size:21px;color:var(--cyan)}.result-card strong{display:block;font-size:10px;margin:5px 0}.result-card small{font-size:9px;color:var(--muted)}
-  .battle-shell{display:grid;grid-template-columns:1fr 1fr;gap:14px}.battle-side{padding:15px}.team-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.team-heading h3{margin:0;font-size:12px;letter-spacing:.13em}.battle-unit{display:grid;grid-template-columns:74px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid rgba(143,162,182,.15)}.battle-unit:first-of-type{border-top:0}.battle-unit .robot-svg{width:68px}.battle-unit-name{font-size:10px;font-weight:800}.hp-line{height:6px;background:#293342;border-radius:8px;overflow:hidden;margin:6px 0 4px}.hp-line i{display:block;height:100%;background:linear-gradient(90deg,#56d59b,#9be6ae);transition:width .25s}.hp-line.low i{background:linear-gradient(90deg,#e56c71,#ffad83)}.hp-text{display:flex;justify-content:space-between;color:var(--muted);font-size:8px}.battle-spec{font-size:9px;color:#aebdca;margin-top:6px}.enemy-unit{grid-template-columns:minmax(0,1fr) 74px}.enemy-unit .robot-svg{grid-column:2;grid-row:1}.enemy-unit .battle-unit-copy{grid-column:1;grid-row:1}
-  .plan-panel{margin-top:14px;padding:17px}.plan-list{display:grid;gap:9px}.plan-card{display:grid;grid-template-columns:130px 1fr 1fr 1fr;gap:9px;align-items:center;padding:10px;background:#0c1622;border:1px solid var(--line);border-radius:7px}.plan-unit{font-size:10px;font-weight:800}.plan-unit small{display:block;color:var(--muted);font-size:8px;margin-top:4px}.field label{display:block;font-size:8px;color:var(--muted);margin-bottom:4px;letter-spacing:.08em}.field select{width:100%;background:#152333;color:var(--text);border:1px solid #33465a;border-radius:5px;padding:7px;font-size:9px;min-width:0}.battle-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px}.log{background:#080f18;border:1px solid var(--line);border-radius:7px;padding:12px;max-height:170px;overflow:auto;font-size:10px;line-height:1.7;color:#b8c9d7}.log div{border-bottom:1px solid rgba(143,162,182,.09);padding:3px 0}.log div:last-child{border:0}.log .log-hit{color:#ffd28e}.log .log-good{color:var(--green)}.log .log-bad{color:#ff9da4}
-  .mode-select{display:grid;grid-template-columns:1fr 1fr;gap:13px}.mode-card{padding:20px;min-height:190px;position:relative;overflow:hidden}.mode-card h3{font-size:16px;margin:9px 0}.mode-card p{font-size:10px;color:var(--muted);line-height:1.8;max-width:400px}.mode-code{font-size:9px;color:var(--cyan);letter-spacing:.17em;font-weight:900}.mode-card .btn{margin-top:10px}.mode-mark{position:absolute;right:19px;bottom:5px;font-size:80px;color:rgba(98,228,232,.07);font-weight:900}
-  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:20px;z-index:20}.modal{width:min(460px,100%);padding:22px;background:#111c29;border:1px solid #40556a;border-radius:10px;box-shadow:0 25px 80px #000}.modal h3{margin:0 0 8px;font-size:17px}.modal p{font-size:11px;color:var(--muted);line-height:1.8}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
-  .empty{padding:28px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:8px}
-  .footer{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(143,162,182,.15);margin-top:25px;padding-top:13px;color:#6f8295;font-size:9px;letter-spacing:.05em}
-  @media(max-width:900px){.grid-2,.gacha-layout{grid-template-columns:1fr}.hangar-layout{grid-template-columns:260px minmax(0,1fr)}.hero-art{right:0;width:47%;opacity:.88}.plan-card{grid-template-columns:110px 1fr 1fr}.plan-card .field:last-child{grid-column:2/4}}
-  @media(max-width:680px){.app{padding:14px 12px 35px}.topbar{align-items:flex-start;flex-direction:column}.resources{justify-content:flex-start;width:100%}.resource{flex:1;min-width:0}.nav{padding:13px 0 17px}.hero{min-height:360px;padding:20px}.hero-copy{max-width:100%}.hero-art{width:67%;right:-2%;opacity:.52}.stat-strip{grid-template-columns:1fr 1fr}.subgrid,.grid-3,.battle-shell,.mode-select{grid-template-columns:1fr}.hangar-layout{grid-template-columns:1fr}.unit-showcase .robot-svg{max-width:205px}.plan-card{grid-template-columns:1fr 1fr}.plan-unit{grid-column:1/3}.plan-card .field:last-child{grid-column:auto}.battle-actions{align-items:stretch;flex-direction:column}.battle-actions .btn{width:100%}.enemy-unit{grid-template-columns:minmax(0,1fr) 62px}.battle-unit{grid-template-columns:62px minmax(0,1fr)}.battle-unit .robot-svg{width:58px}.inventory-list{grid-template-columns:1fr 1fr}.footer{flex-direction:column}.page-head{align-items:flex-start;flex-direction:column}}
+
+  .home-robot {
+    width: 150px;
+    right: 2%;
+  }
+}
+
+@media(max-width:600px) {
+  .app { padding: 12px; }
+
+  .home-hero { padding: 20px; }
+
+  .home-hero h1 { font-size: 39px; }
+
+  .home-hero::after { font-size: 200px; }
+
+  .home-robot { opacity: .28; }
+
+  .home-menu {
+    gap: 9px;
+  }
+
+  .menu-card {
+    min-height: 135px;
+    padding: 15px;
+  }
+
+  .menu-card h2 {
+    font-size: 17px;
+  }
+
+  .menu-card p {
+    font-size: 10px;
+  }
+
+  .part-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weapon-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .mode-grid,
+  .battle-team {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stage-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .resource {
+    min-width: 95px;
+    padding: 8px;
+  }
+}
 </style>
 </head>
-<body>
-<div id="app"></div>
-<script>
-(() => {
-  'use strict';
-  const SAVE_KEY = 'mecha-frontier-save-v1';
-  const SLOT_LABELS = {head:'頭部',body:'胴体',rightArm:'右腕',leftArm:'左腕',legs:'脚部',weapon:'武器'};
-  const SLOT_ORDER = ['head','body','rightArm','leftArm','legs'];
-  const RARITY_LABEL = {N:'NORMAL',R:'RARE',SR:'SUPER RARE',SSR:'ULTRA RARE',UR:'LEGEND'};
-  const TEMPLATES = [
-    // Heads
-    {id:'h01',slot:'head',name:'センサークレスト',code:'H-01',rarity:'N',stats:{hp:12,atk:0,def:2,spd:3,acc:3},desc:'標準型の広域センサー。',color:'#62e4e8'},
-    {id:'h02',slot:'head',name:'ヴァイパー・アイ',code:'H-07',rarity:'R',stats:{hp:0,atk:2,def:0,spd:8,acc:8},desc:'索敵速度と照準精度を強化。',color:'#8ce0b7'},
-    {id:'h03',slot:'head',name:'アサルトフェイス',code:'H-12',rarity:'SR',stats:{hp:0,atk:10,def:0,spd:2,acc:4},desc:'攻撃演算に特化した高性能ヘッド。',color:'#ff9f5b'},
-    {id:'h04',slot:'head',name:'オラクル・センサー',code:'H-EX',rarity:'SSR',stats:{hp:18,atk:8,def:5,spd:10,acc:12},desc:'戦況予測AIを搭載した試作型。',color:'#bf9bff'},
-    {id:'h05',slot:'head',name:'ゼロ・クラウン',code:'H-00',rarity:'UR',stats:{hp:20,atk:16,def:8,spd:14,acc:15},desc:'未知の演算回路を持つ特別仕様。',color:'#ffd66e'},
-    // Bodies
-    {id:'b01',slot:'body',name:'セラミック・コア',code:'B-01',rarity:'N',stats:{hp:100,atk:0,def:8,spd:0,acc:0},desc:'信頼性の高い標準装甲。',color:'#62e4e8'},
-    {id:'b02',slot:'body',name:'ヘヴィフレーム',code:'B-08',rarity:'R',stats:{hp:175,atk:0,def:18,spd:-5,acc:0},desc:'重量と引き換えに耐久性を確保。',color:'#8fa9c0'},
-    {id:'b03',slot:'body',name:'オーバードライブ・コア',code:'B-21',rarity:'SR',stats:{hp:65,atk:14,def:5,spd:5,acc:0},desc:'出力を高めた高機動ボディ。',color:'#ff9f5b'},
-    {id:'b04',slot:'body',name:'アストラル装甲',code:'B-EX',rarity:'SSR',stats:{hp:210,atk:12,def:22,spd:4,acc:3},desc:'軽量複合素材による特殊装甲。',color:'#bf9bff'},
-    // Right arms
-    {id:'ra01',slot:'rightArm',name:'キネティック・ドライバ',code:'RA-01',rarity:'N',stats:{hp:0,atk:15,def:0,spd:0,acc:2},desc:'近接・射撃どちらにも対応。',color:'#62e4e8'},
-    {id:'ra02',slot:'rightArm',name:'ブレイカーアーム',code:'RA-11',rarity:'R',stats:{hp:0,atk:28,def:0,spd:-2,acc:0},desc:'高出力の格闘用右腕。',color:'#ff9f5b'},
-    {id:'ra03',slot:'rightArm',name:'フォーカスアーム',code:'RA-23',rarity:'SR',stats:{hp:0,atk:20,def:2,spd:4,acc:9},desc:'射撃精度を高める精密制御腕。',color:'#8ce0b7'},
-    {id:'ra04',slot:'rightArm',name:'アーク・マニピュレータ',code:'RA-EX',rarity:'SSR',stats:{hp:0,atk:37,def:5,spd:3,acc:8},desc:'高出力電磁機構を内蔵。',color:'#bf9bff'},
-    // Left arms
-    {id:'la01',slot:'leftArm',name:'ガードモジュール',code:'LA-01',rarity:'N',stats:{hp:15,atk:2,def:10,spd:0,acc:0},desc:'防御性能を補う標準モジュール。',color:'#62e4e8'},
-    {id:'la02',slot:'leftArm',name:'バリアランチャー',code:'LA-08',rarity:'R',stats:{hp:30,atk:0,def:20,spd:-1,acc:0},desc:'防御フィールド発生器を搭載。',color:'#8fa9c0'},
-    {id:'la03',slot:'leftArm',name:'デュアルリンク',code:'LA-17',rarity:'SR',stats:{hp:0,atk:13,def:5,spd:5,acc:3},desc:'両腕の連携制御を強化。',color:'#8ce0b7'},
-    {id:'la04',slot:'leftArm',name:'イージス・シェル',code:'LA-EX',rarity:'SSR',stats:{hp:65,atk:5,def:28,spd:2,acc:0},desc:'高密度シールドを内蔵した左腕。',color:'#bf9bff'},
-    // Legs
-    {id:'lg01',slot:'legs',name:'ベクター・スラスター',code:'LG-01',rarity:'N',stats:{hp:0,atk:0,def:2,spd:18,acc:1},desc:'機動性を重視した標準脚部。',color:'#62e4e8'},
-    {id:'lg02',slot:'legs',name:'バスティオン・レッグ',code:'LG-09',rarity:'R',stats:{hp:45,atk:0,def:12,spd:5,acc:0},desc:'安定性と防御力を重視。',color:'#8fa9c0'},
-    {id:'lg03',slot:'legs',name:'ファントム・ギア',code:'LG-18',rarity:'SR',stats:{hp:0,atk:0,def:0,spd:31,acc:4},desc:'軽量素材の高機動脚部。',color:'#8ce0b7'},
-    {id:'lg04',slot:'legs',name:'ゼファー・ドライブ',code:'LG-EX',rarity:'SSR',stats:{hp:25,atk:5,def:5,spd:39,acc:8},desc:'姿勢制御AIを搭載した試作脚部。',color:'#bf9bff'},
-    // Weapons (each has 3 attack commands)
-    {id:'w01',slot:'weapon',name:'パルスライフル',code:'W-01',rarity:'N',stats:{hp:0,atk:8,def:0,spd:0,acc:2},desc:'扱いやすい標準エネルギー銃。',color:'#62e4e8',moves:[{name:'パルスショット',power:42,hit:96,desc:'安定した単発射撃'},{name:'チャージバースト',power:68,hit:84,desc:'出力を溜めた高威力射撃'},{name:'スプレッドパルス',power:52,hit:91,desc:'拡散エネルギー弾'}]},
-    {id:'w02',slot:'weapon',name:'インパクトブレード',code:'W-05',rarity:'R',stats:{hp:0,atk:17,def:0,spd:1,acc:0},desc:'近接戦闘用の高振動ブレード。',color:'#ff9f5b',moves:[{name:'スラッシュ',power:55,hit:94,desc:'素早い斬撃'},{name:'ヘヴィスマッシュ',power:86,hit:78,desc:'重量を乗せた強打'},{name:'クロスエッジ',power:66,hit:88,desc:'連続して斬り込む'}]},
-    {id:'w03',slot:'weapon',name:'アークキャノン',code:'W-12',rarity:'SR',stats:{hp:0,atk:23,def:0,spd:-3,acc:3},desc:'高電圧の収束砲を搭載。',color:'#bf9bff',moves:[{name:'アークボルト',power:63,hit:92,desc:'高電圧ボルトを射出'},{name:'オーバーロード',power:104,hit:70,desc:'冷却を無視した最大出力射撃'},{name:'チェインライトニング',power:76,hit:84,desc:'電撃をまとった連鎖射撃'}]},
-    {id:'w04',slot:'weapon',name:'バーストSMG',code:'W-03',rarity:'N',stats:{hp:0,atk:6,def:0,spd:3,acc:1},desc:'手数で押す軽量マシンガン。',color:'#62e4e8',moves:[{name:'クイックバースト',power:38,hit:98,desc:'素早い連射'},{name:'制圧射撃',power:57,hit:88,desc:'弾幕で押し切る'},{name:'ゼロ距離掃射',power:73,hit:78,desc:'接近して撃ち込む'}]},
-    {id:'w05',slot:'weapon',name:'レールランス',code:'W-19',rarity:'SSR',stats:{hp:0,atk:34,def:0,spd:-2,acc:7},desc:'磁気加速で弾体を撃ち出す長距離兵装。',color:'#bf9bff',moves:[{name:'ピアシングレイ',power:78,hit:94,desc:'装甲を貫く精密射撃'},{name:'フルチャージ',power:128,hit:68,desc:'超高威力の貫通弾'},{name:'マルチロック',power:88,hit:82,desc:'複数照準からの集中砲火'}]},
-    {id:'w06',slot:'weapon',name:'シールドブレード',code:'W-14',rarity:'SR',stats:{hp:25,atk:13,def:8,spd:0,acc:1},desc:'防御機構と近接刃を一体化。',color:'#8ce0b7',moves:[{name:'ガードカット',power:48,hit:97,desc:'防御姿勢からの斬撃'},{name:'リパルスエッジ',power:70,hit:85,desc:'反発力を利用した一撃'},{name:'シールドラッシュ',power:82,hit:76,desc:'装甲ごと突進する'}]}
-  ];
-  const T = Object.fromEntries(TEMPLATES.map(x=>[x.id,x]));
-  let activeTab='home', selectedRobot='A-01', drawResults=[], toastTimer=null;
-  const app=document.getElementById('app');
 
-  function uid(){return 'P-'+Math.random().toString(36).slice(2,8).toUpperCase()+'-'+Date.now().toString(36).slice(-3).toUpperCase()}
-  function starterState(){
-    const inventory=[];
-    const add=(tid)=>{const item={uid:uid(),tid};inventory.push(item);return item.uid};
-    const sets=[
-      {id:'A-01',name:'RAVEN',accent:'#62e4e8',parts:{head:'h01',body:'b01',rightArm:'ra01',leftArm:'la01',legs:'lg01',weapons:['w01','w02','w03']}},
-      {id:'A-02',name:'VOLT',accent:'#ff9f5b',parts:{head:'h02',body:'b02',rightArm:'ra02',leftArm:'la02',legs:'lg03',weapons:['w04','w06','w01']}},
-      {id:'A-03',name:'AEGIS',accent:'#bf9bff',parts:{head:'h03',body:'b03',rightArm:'ra03',leftArm:'la03',legs:'lg02',weapons:['w03','w05','w02']}}
+<body>
+<div class="app">
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-symbol"><span>X</span></div>
+    <div>
+      <div class="logo-name">MECHX</div>
+      <div class="logo-version">VERSION 1.1.0</div>
+    </div>
+  </div>
+
+  <div class="resources">
+    <div class="resource">
+      <div class="resource-label">所持インゴット</div>
+      <div class="resource-value" id="ingotDisplay">300</div>
+    </div>
+    <div class="resource">
+      <div class="resource-label">所持パーツ</div>
+      <div class="resource-value" id="partDisplay">6</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="page active" id="page-home">
+
+  <div class="home-hero">
+    <div class="home-hero-content">
+      <div class="tag">MECHX COMBAT SYSTEM</div>
+      <h1>MECHX</h1>
+      <p>
+        自分だけの機体を開発し、最強の部隊を作り上げよう。<br>
+        カスタマイズ・育成・戦略で勝利をつかめ。
+      </p>
+      <div class="small cyan">BUILD YOUR MACHINE. WIN YOUR BATTLE.</div>
+    </div>
+    <div class="home-robot" id="homeRobot"></div>
+  </div>
+
+  <div class="home-menu">
+
+    <button class="menu-card" data-page="battle">
+      <div class="menu-icon">⚔</div>
+      <h2>対戦</h2>
+      <p>AI部隊との模擬戦に挑戦しよう。</p>
+      <div class="menu-number">01</div>
+    </button>
+
+    <button class="menu-card" data-page="story">
+      <div class="menu-icon">▤</div>
+      <h2>ストーリー</h2>
+      <p>ミッションを攻略して報酬を獲得しよう。</p>
+      <div class="menu-number">02</div>
+    </button>
+
+    <button class="menu-card" data-page="custom">
+      <div class="menu-icon">⚙</div>
+      <h2>カスタマイズ</h2>
+      <p>機体の編成とパーツの交換をしよう。</p>
+      <div class="menu-number">03</div>
+    </button>
+
+    <button class="menu-card" data-page="gacha">
+      <div class="menu-icon">✦</div>
+      <h2>ガチャ</h2>
+      <p>インゴットを使って新しいパーツを入手しよう。</p>
+      <div class="menu-number">04</div>
+    </button>
+
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <div class="panel-title">はじめての方へ</div>
+    <p class="small muted" style="line-height:1.9;margin:0">
+      ① カスタマイズで機体を確認する。<br>
+      ② ガチャで新しいパーツを手に入れる。<br>
+      ③ 武器や装甲を変更して機体を強化する。<br>
+      ④ ストーリーや対戦で勝利して報酬を獲得する。
+    </p>
+  </div>
+
+</section>
+
+<!-- CUSTOMIZE -->
+
+<section class="page" id="page-custom">
+
+  <div class="page-title">
+    <small>HANGAR / CUSTOMIZE</small>
+    <h1>カスタマイズ</h1>
+    <p>機体の編成とパーツ交換を行います。全機体は共通フレームです。</p>
+  </div>
+
+  <div class="custom-layout">
+
+    <div class="panel">
+      <div class="panel-title">ロボット編成</div>
+      <div class="robot-list" id="robotList"></div>
+
+      <div class="robot-showcase" id="robotShowcase"></div>
+
+      <div class="stat-grid" id="robotStats"></div>
+
+      <div class="divider"></div>
+      <div class="small muted" id="formationInfo"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">パーツカスタマイズ</div>
+
+      <div class="part-grid" id="partGrid"></div>
+
+      <div class="weapon-section">
+        <div class="panel-title">武器システム / 最大3種類</div>
+        <div class="weapon-slots" id="weaponSlots"></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="small muted">
+        各パーツは所持インベントリから交換できます。
+        装備したパーツは他の機体と同時に使用できません。
+      </div>
+    </div>
+
+  </div>
+
+  <button class="btn back-btn" data-page="home">← ホームに戻る</button>
+
+</section>
+
+<!-- GACHA -->
+
+<section class="page" id="page-gacha">
+
+  <div class="page-title">
+    <small>SUPPLY / PARTS COLLECTION</small>
+    <h1>パーツガチャ</h1>
+    <p>インゴットを使用してロボットの各部位や武器を入手します。</p>
+  </div>
+
+  <div class="gacha-banner">
+    <div class="tag">MECHX STANDARD SUPPLY</div>
+    <h2>PARTS COLLECTION</h2>
+    <p>
+      頭部・胴体・右腕・左腕・脚部・武器が排出対象です。<br>
+      高レアリティのパーツほど強力な性能を持っています。
+    </p>
+
+    <div class="gacha-buttons">
+      <button class="btn primary" id="drawOne">
+        1回ガチャ / 100 INGOT
+      </button>
+      <button class="btn gold-btn" id="drawEleven">
+        11連ガチャ / 1,000 INGOT
+      </button>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <div class="panel-title">排出確率</div>
+
+    <div class="rate-list">
+      <div class="rate-row">
+        <span class="rarity-UR">UR</span><b>1%</b>
+      </div>
+      <div class="rate-row">
+        <span class="rarity-SSR">SSR</span><b>5%</b>
+      </div>
+      <div class="rate-row">
+        <span class="rarity-SR">SR</span><b>14%</b>
+      </div>
+      <div class="rate-row">
+        <span class="rarity-R">R</span><b>30%</b>
+      </div>
+      <div class="rate-row">
+        <span class="rarity-N">N</span><b>50%</b>
+      </div>
+    </div>
+
+    <p class="tiny muted" style="line-height:1.8">
+      11連ガチャでは11個のパーツを獲得できます。
+      11個目はR以上確定です。
+    </p>
+  </div>
+
+  <div class="panel" style="margin-top:15px">
+    <div class="panel-title">ガチャ結果</div>
+    <div id="gachaResults" class="empty">
+      ガチャを引くとここに結果が表示されます。
+    </div>
+  </div>
+
+  <button class="btn back-btn" data-page="home">← ホームに戻る</button>
+
+</section>
+
+<!-- STORY -->
+
+<section class="page" id="page-story">
+
+  <div class="page-title">
+    <small>STORY / CAMPAIGN</small>
+    <h1>ストーリーモード</h1>
+    <p>各ステージを攻略してインゴットとパーツを獲得しましょう。</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">作戦一覧</div>
+    <div class="stage-list" id="stageList"></div>
+  </div>
+
+  <button class="btn back-btn" data-page="home">← ホームに戻る</button>
+
+</section>
+
+<!-- BATTLE -->
+
+<section class="page" id="page-battle">
+
+  <div class="page-title">
+    <small>BATTLE / ARENA</small>
+    <h1>対戦モード</h1>
+    <p>自分のロボット部隊を編成し、AI部隊との模擬戦に挑戦しましょう。</p>
+  </div>
+
+  <div class="mode-grid" id="battleMenu">
+
+    <div class="mode-card">
+      <div class="tag">AI SIMULATION</div>
+      <h2>アリーナ対戦</h2>
+      <p>
+        訓練用AIの部隊と戦います。
+        勝利するとインゴットを獲得できます。
+      </p>
+      <button class="btn primary" data-action="arena">
+        対戦を開始する
+      </button>
+    </div>
+
+    <div class="mode-card">
+      <div class="tag">STORY CAMPAIGN</div>
+      <h2>ストーリー出撃</h2>
+      <p>
+        ストーリーのミッションに挑戦します。
+        勝利するとストーリーが進行します。
+      </p>
+      <button class="btn gold-btn" data-page="story">
+        ステージを選択する
+      </button>
+    </div>
+
+  </div>
+
+  <div id="battleArea"></div>
+
+  <button class="btn back-btn" data-page="home">← ホームに戻る</button>
+
+</section>
+
+</main>
+
+<div class="modal" id="pickerModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2 id="pickerTitle">パーツ選択</h2>
+      <button class="btn" data-action="close-picker">閉じる</button>
+    </div>
+    <div class="divider"></div>
+    <div class="inventory-grid" id="pickerItems"></div>
+  </div>
+</div>
+
+<div class="modal" id="resultModal">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2>戦闘結果</h2>
+    </div>
+    <div id="resultContents"></div>
+    <button class="btn primary full" data-action="close-battle">戻る</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+/* =========================================
+   MECHX v1.1.0
+   GAME DATA
+========================================= */
+
+const SAVE_KEY = "MECHX_SAVE_V110";
+
+const SLOTS = {
+  head: "頭部",
+  body: "胴体",
+  rightArm: "右腕",
+  leftArm: "左腕",
+  legs: "脚部",
+  weapon: "武器"
+};
+
+const NORMAL_SLOTS = [
+  "head", "body", "rightArm", "leftArm", "legs"
+];
+
+const TEMPLATES = {
+
+  /* HEAD */
+
+  h_basic: {
+    name:"スタンダードヘッド",
+    slot:"head", rarity:"N", color:"#5fc9d4",
+    desc:"基本的な頭部パーツ。",
+    stats:{hp:5,atk:0,def:2,spd:1,acc:0,crit:0}
+  },
+
+  h_scout: {
+    name:"スカウトセンサー",
+    slot:"head", rarity:"R", color:"#63d6e9",
+    desc:"索敵性能に優れた頭部。",
+    stats:{hp:0,atk:0,def:0,spd:3,acc:12,crit:3}
+  },
+
+  h_vanguard: {
+    name:"ヴァンガードヘッド",
+    slot:"head", rarity:"SR", color:"#d58a56",
+    desc:"戦闘用の高性能センサーを搭載。",
+    stats:{hp:10,atk:4,def:4,spd:2,acc:8,crit:2}
+  },
+
+  /* BODY */
+
+  b_basic: {
+    name:"スタンダードボディ",
+    slot:"body", rarity:"N", color:"#7d899b",
+    desc:"標準的な胴体装甲。",
+    stats:{hp:25,atk:2,def:7,spd:0,acc:0,crit:0}
+  },
+
+  b_assault: {
+    name:"アサルトボディ",
+    slot:"body", rarity:"R", color:"#d86b55",
+    desc:"攻撃性能を強化した胴体。",
+    stats:{hp:15,atk:9,def:3,spd:1,acc:0,crit:2}
+  },
+
+  b_guard: {
+    name:"ヘヴィアーマー",
+    slot:"body", rarity:"SR", color:"#547da9",
+    desc:"高い防御力を持つ装甲。",
+    stats:{hp:45,atk:0,def:15,spd:-2,acc:0,crit:0}
+  },
+
+  /* RIGHT ARM */
+
+  r_basic: {
+    name:"標準型右腕",
+    slot:"rightArm", rarity:"N", color:"#8da6b7",
+    desc:"基本的な右腕パーツ。",
+    stats:{hp:5,atk:4,def:2,spd:0,acc:2,crit:0}
+  },
+
+  r_cannon: {
+    name:"キャノンアーム",
+    slot:"rightArm", rarity:"R", color:"#b77a54",
+    desc:"高火力の武器を安定して扱える。",
+    stats:{hp:5,atk:11,def:2,spd:-1,acc:0,crit:3}
+  },
+
+  r_blade: {
+    name:"ブレードアーム",
+    slot:"rightArm", rarity:"SR", color:"#68c8d7",
+    desc:"近接戦闘用の高機動腕部。",
+    stats:{hp:5,atk:9,def:2,spd:3,acc:5,crit:7}
+  },
+
+  /* LEFT ARM */
+
+  l_basic: {
+    name:"標準型左腕",
+    slot:"leftArm", rarity:"N", color:"#8da6b7",
+    desc:"基本的な左腕パーツ。",
+    stats:{hp:5,atk:2,def:4,spd:0,acc:2,crit:0}
+  },
+
+  l_shield: {
+    name:"シールドアーム",
+    slot:"leftArm", rarity:"R", color:"#477dba",
+    desc:"防御性能に優れた左腕。",
+    stats:{hp:12,atk:0,def:12,spd:-1,acc:0,crit:0}
+  },
+
+  l_gatling: {
+    name:"ガトリングアーム",
+    slot:"leftArm", rarity:"SR", color:"#b47acc",
+    desc:"攻撃性能を高める特殊腕部。",
+    stats:{hp:6,atk:10,def:2,spd:1,acc:7,crit:3}
+  },
+
+  /* LEGS */
+
+  leg_basic: {
+    name:"スタンダードレッグ",
+    slot:"legs", rarity:"N", color:"#657f96",
+    desc:"標準型の脚部。",
+    stats:{hp:10,atk:0,def:4,spd:5,acc:0,crit:0}
+  },
+
+  leg_runner: {
+    name:"高機動ブースター",
+    slot:"legs", rarity:"SR", color:"#64c6dd",
+    desc:"機動力を大幅に向上させる。",
+    stats:{hp:0,atk:0,def:1,spd:15,acc:5,crit:3}
+  },
+
+  leg_heavy: {
+    name:"ヘヴィレッグ",
+    slot:"legs", rarity:"R", color:"#ad8765",
+    desc:"重量級の装甲脚部。",
+    stats:{hp:30,atk:0,def:12,spd:-4,acc:0,crit:0}
+  },
+
+  /* WEAPONS */
+
+  w_pulse: {
+    name:"パルスライフル",
+    slot:"weapon", rarity:"N", color:"#61d9e3",
+    desc:"バランスのよい標準武器。",
+    stats:{hp:0,atk:5,def:0,spd:0,acc:5,crit:0},
+    moves:[
+      {name:"パルスショット",power:12,mult:1,accuracy:98},
+      {name:"チャージショット",power:24,mult:1.15,accuracy:85},
+      {name:"バースト射撃",power:8,mult:1.7,accuracy:88}
+    ]
+  },
+
+  w_blade: {
+    name:"エナジーブレード",
+    slot:"weapon", rarity:"R", color:"#66e5b6",
+    desc:"近接攻撃を得意とする武器。",
+    stats:{hp:0,atk:10,def:0,spd:2,acc:0,crit:7},
+    moves:[
+      {name:"斬撃",power:18,mult:1,accuracy:96},
+      {name:"二連斬り",power:10,mult:1.45,accuracy:92},
+      {name:"ブレイクスラッシュ",power:35,mult:1.1,accuracy:78}
+    ]
+  },
+
+  w_cannon: {
+    name:"ヘヴィキャノン",
+    slot:"weapon", rarity:"SR", color:"#e0a66b",
+    desc:"高威力の砲撃武器。",
+    stats:{hp:0,atk:18,def:0,spd:-3,acc:0,crit:3},
+    moves:[
+      {name:"通常砲撃",power:25,mult:1,accuracy:93},
+      {name:"フルチャージ",power:45,mult:1.2,accuracy:77},
+      {name:"拡散砲撃",power:13,mult:1.7,accuracy:85}
+    ]
+  },
+
+  w_rail: {
+    name:"レールガン",
+    slot:"weapon", rarity:"SSR", color:"#b898ff",
+    desc:"高精度の貫通射撃兵器。",
+    stats:{hp:0,atk:24,def:0,spd:1,acc:13,crit:5},
+    moves:[
+      {name:"精密射撃",power:28,mult:1,accuracy:99},
+      {name:"貫通弾",power:48,mult:1.1,accuracy:82},
+      {name:"連続射撃",power:16,mult:1.8,accuracy:91}
+    ]
+  },
+
+  w_missile: {
+    name:"ミサイルポッド",
+    slot:"weapon", rarity:"UR", color:"#ffd477",
+    desc:"強力な誘導ミサイル兵器。",
+    stats:{hp:0,atk:28,def:0,spd:0,acc:14,crit:8},
+    moves:[
+      {name:"誘導ミサイル",power:35,mult:1,accuracy:96},
+      {name:"集中爆撃",power:60,mult:1.05,accuracy:76},
+      {name:"連装ミサイル",power:23,mult:1.8,accuracy:88}
+    ]
+  },
+
+  w_enemy: {
+    name:"レイダーブラスター",
+    slot:"weapon", rarity:"R", color:"#e27462",
+    desc:"敵部隊の標準兵装。",
+    stats:{hp:0,atk:0,def:0,spd:0,acc:0,crit:0},
+    moves:[
+      {name:"通常射撃",power:12,mult:1,accuracy:92},
+      {name:"強化射撃",power:23,mult:1,accuracy:82},
+      {name:"連射",power:8,mult:1.5,accuracy:86}
+    ]
+  }
+
+};
+
+const GACHA_POOL = [
+  "h_basic","h_scout","h_vanguard",
+  "b_basic","b_assault","b_guard",
+  "r_basic","r_cannon","r_blade",
+  "l_basic","l_shield","l_gatling",
+  "leg_basic","leg_runner","leg_heavy",
+  "w_pulse","w_blade","w_cannon","w_rail","w_missile"
+];
+
+const MISSIONS = [
+  {
+    title:"未確認信号",
+    desc:"惑星外縁部で発生した謎の信号を調査せよ。",
+    reward:120
+  },
+  {
+    title:"廃棄都市の戦闘",
+    desc:"廃棄された都市に出現した敵部隊を撃退せよ。",
+    reward:150
+  },
+  {
+    title:"敵基地への接近",
+    desc:"敵の前線基地を発見。防衛部隊を突破せよ。",
+    reward:180
+  },
+  {
+    title:"機械の反乱",
+    desc:"暴走した自律型メカを停止させよ。",
+    reward:220
+  },
+  {
+    title:"フロンティア作戦",
+    desc:"敵の司令機を撃破し、作戦を完遂せよ。",
+    reward:300
+  }
+];
+
+/* =========================================
+   INITIAL DATA
+========================================= */
+
+function createDefaultState() {
+
+  return {
+    ingots:300,
+
+    nextUid:7,
+    nextRobot:2,
+
+    robots:[
+      {
+        id:"R1",
+        name:"MECHX-01",
+        frame:"MX-01",
+        level:1,
+        active:true,
+        parts:{
+          head:"P1",
+          body:"P2",
+          rightArm:"P3",
+          leftArm:"P4",
+          legs:"P5",
+          weapons:["P6",null,null]
+        }
+      }
+    ],
+
+    inventory:[
+      {uid:"P1",tid:"h_basic"},
+      {uid:"P2",tid:"b_basic"},
+      {uid:"P3",tid:"r_basic"},
+      {uid:"P4",tid:"l_basic"},
+      {uid:"P5",tid:"leg_basic"},
+      {uid:"P6",tid:"w_pulse"}
+    ],
+
+    storyMax:1,
+    storyCleared:[],
+    selectedRobot:"R1",
+    battle:null,
+    lastDraw:[]
+  };
+}
+
+function loadState() {
+
+  try {
+    const data = localStorage.getItem(SAVE_KEY);
+    if (!data) return createDefaultState();
+
+    const parsed = JSON.parse(data);
+
+    if (
+      !parsed.robots ||
+      !parsed.inventory ||
+      !Number.isFinite(parsed.ingots)
+    ) {
+      return createDefaultState();
+    }
+
+    return parsed;
+
+  } catch(e) {
+    console.warn("Save data error:",e);
+    return createDefaultState();
+  }
+}
+
+let state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+  } catch(e) {
+    console.warn("Save failed:",e);
+  }
+}
+
+/* =========================================
+   BASIC HELPERS
+========================================= */
+
+function partByUid(uid) {
+  return state.inventory.find(x=>x.uid===uid);
+}
+
+function templateByUid(uid) {
+  const item = partByUid(uid);
+  return item ? TEMPLATES[item.tid] : null;
+}
+
+function selectedRobot() {
+  return state.robots.find(r=>r.id===state.selectedRobot)
+    || state.robots[0];
+}
+
+function addPart(tid) {
+
+  const uid = "P" + state.nextUid++;
+
+  state.inventory.push({
+    uid,
+    tid
+  });
+
+  return uid;
+}
+
+function createRobot() {
+
+  const number = state.nextRobot++;
+
+  const robot = {
+    id:"R"+number,
+    name:"MECHX-"+String(number).padStart(2,"0"),
+    frame:"MX-01",
+    level:1,
+    active:true,
+    parts:{
+      head:addPart("h_basic"),
+      body:addPart("b_basic"),
+      rightArm:addPart("r_basic"),
+      leftArm:addPart("l_basic"),
+      legs:addPart("leg_basic"),
+      weapons:[addPart("w_pulse"),null,null]
+    }
+  };
+
+  state.robots.push(robot);
+
+  return robot;
+}
+
+function formatStat(stats) {
+
+  return Object.entries(stats)
+    .filter(([,v])=>v!==0)
+    .map(([k,v])=>k.toUpperCase()+" "+(v>0?"+":"")+v)
+    .join(" / ") || "補正なし";
+}
+
+function getStats(robot) {
+
+  const result = {
+    hp:100,
+    atk:20,
+    def:12,
+    spd:10,
+    acc:90,
+    crit:5
+  };
+
+  NORMAL_SLOTS.forEach(slot=>{
+    const tpl = templateByUid(robot.parts[slot]);
+    if (!tpl) return;
+
+    Object.entries(tpl.stats).forEach(([key,value])=>{
+      result[key]+=value;
+    });
+  });
+
+  robot.parts.weapons.forEach(uid=>{
+    const tpl = templateByUid(uid);
+    if (!tpl) return;
+
+    Object.entries(tpl.stats).forEach(([key,value])=>{
+      result[key]+=value;
+    });
+  });
+
+  result.hp=Math.max(1,result.hp);
+  result.atk=Math.max(1,result.atk);
+  result.def=Math.max(0,result.def);
+  result.spd=Math.max(1,result.spd);
+  result.acc=Math.max(10,Math.min(100,result.acc));
+  result.crit=Math.max(0,Math.min(75,result.crit));
+
+  return result;
+}
+
+function activeRobots() {
+  return state.robots.filter(r=>r.active).slice(0,3);
+}
+
+function isEquipped(uid) {
+
+  return state.robots.some(r=>{
+
+    if (NORMAL_SLOTS.some(s=>r.parts[s]===uid)) return true;
+
+    return r.parts.weapons.includes(uid);
+  });
+}
+
+/* =========================================
+   ORIGINAL MECHA SVG
+========================================= */
+
+function robotSVG(robot) {
+
+  const colors = {};
+
+  for (const slot of NORMAL_SLOTS) {
+    const tpl = templateByUid(robot.parts?.[slot]);
+    colors[slot]=tpl?.color || "#66869b";
+  }
+
+  return `
+  <svg class="robot-svg" viewBox="0 0 230 290"
+       style="
+       --head:${colors.head};
+       --body:${colors.body};
+       --left:${colors.leftArm};
+       --right:${colors.rightArm};
+       --legs:${colors.legs};
+       ">
+
+    <ellipse cx="115" cy="275" rx="70" ry="9"
+      fill="#000" opacity=".35"/>
+
+    <!-- HEAD -->
+    <path class="robot-head robot-frame"
+      d="M83 24 L147 24 L157 66 L142 89
+         L88 89 L73 66 Z"/>
+
+    <path class="robot-dark"
+      d="M92 46 L138 46 L134 66 L96 66 Z"/>
+
+    <path class="robot-eye"
+      d="M99 55 L112 55 L112 60 L99 60 Z
+         M118 55 L131 55 L131 60 L118 60 Z"/>
+
+    <path fill="#bed2df"
+      d="M106 70 L124 70 L115 82 Z"/>
+
+    <!-- NECK -->
+    <path class="robot-dark robot-frame"
+      d="M101 89 L129 89 L134 108 L96 108 Z"/>
+
+    <!-- BODY -->
+    <path class="robot-body robot-frame"
+      d="M71 106 L159 106 L174 143
+         L157 190 L73 190 L56 143 Z"/>
+
+    <path class="robot-dark"
+      d="M87 119 L143 119 L139 162 L91 162 Z"/>
+
+    <path fill="#5ce4ef"
+      d="M105 129 L125 129 L133 143
+         L115 154 L97 143 Z"/>
+
+    <path fill="#d9e9f2" opacity=".8"
+      d="M107 170 L123 170 L119 182 L111 182 Z"/>
+
+    <!-- LEFT ARM -->
+    <path class="robot-left robot-frame"
+      d="M59 112 L39 120 L21 168
+         L39 184 L66 143 Z"/>
+
+    <path class="robot-dark robot-frame"
+      d="M22 166 L39 184 L31 207
+         L13 195 L10 178 Z"/>
+
+    <!-- RIGHT ARM -->
+    <path class="robot-right robot-frame"
+      d="M171 112 L191 120 L209 168
+         L191 184 L164 143 Z"/>
+
+    <path class="robot-dark robot-frame"
+      d="M208 166 L191 184 L199 207
+         L217 195 L220 178 Z"/>
+
+    <!-- WAIST -->
+    <path class="robot-dark robot-frame"
+      d="M77 190 L153 190 L147 211
+         L83 211 Z"/>
+
+    <!-- LEGS -->
+    <path class="robot-legs robot-frame"
+      d="M83 208 L112 208 L108 250
+         L96 272 L67 272 L74 245 Z"/>
+
+    <path class="robot-legs robot-frame"
+      d="M118 208 L147 208 L156 245
+         L163 272 L134 272 L122 250 Z"/>
+
+    <path class="robot-dark robot-frame"
+      d="M67 266 L108 266 L107 280
+         L59 280 Z"/>
+
+    <path class="robot-dark robot-frame"
+      d="M122 266 L163 266 L171 280
+         L123 280 Z"/>
+
+    <!-- DETAILS -->
+    <path d="M64 137 L43 146 M166 137 L187 146"
+      stroke="#dceaf2" stroke-width="3" fill="none"/>
+
+    <path d="M88 203 L142 203"
+      stroke="#d5e3ed" stroke-width="3"/>
+
+  </svg>`;
+}
+
+/* =========================================
+   HEADER AND HOME
+========================================= */
+
+function renderHeader() {
+
+  document.getElementById("ingotDisplay").textContent =
+    state.ingots.toLocaleString();
+
+  document.getElementById("partDisplay").textContent =
+    state.inventory.length;
+}
+
+function renderHome() {
+
+  document.getElementById("homeRobot").innerHTML =
+    state.robots.length ? robotSVG(state.robots[0]) : "";
+}
+
+/* =========================================
+   CUSTOMIZATION
+========================================= */
+
+function renderCustomize() {
+
+  const robot=selectedRobot();
+
+  document.getElementById("robotList").innerHTML =
+    state.robots.map(r=>`
+      <button
+        class="${r.id===robot.id?'active':''}"
+        data-action="select-robot"
+        data-id="${r.id}">
+        ${r.name}
+        ${r.active?'':'(待機)'}
+      </button>
+    `).join("");
+
+  document.getElementById("robotShowcase").innerHTML=`
+    ${robotSVG(robot)}
+    <h3>${robot.name}</h3>
+    <p>共通フレーム MX-01 / Lv.${robot.level}</p>
+  `;
+
+  const stats=getStats(robot);
+
+  document.getElementById("robotStats").innerHTML=`
+    <div class="stat-box"><span>HP / 耐久力</span><b>${stats.hp}</b></div>
+    <div class="stat-box"><span>ATK / 攻撃力</span><b>${stats.atk}</b></div>
+    <div class="stat-box"><span>DEF / 防御力</span><b>${stats.def}</b></div>
+    <div class="stat-box"><span>SPD / 速度</span><b>${stats.spd}</b></div>
+    <div class="stat-box"><span>ACC / 命中率</span><b>${stats.acc}%</b></div>
+    <div class="stat-box"><span>CRT / 会心率</span><b>${stats.crit}%</b></div>
+  `;
+
+  document.getElementById("formationInfo").innerHTML=`
+    出撃可能ロボット数：
+    <b class="cyan">${activeRobots().length} / 3</b><br>
+    所持ロボット数：${state.robots.length} / 3<br>
+    <span class="tiny">
+      ストーリーを進めると新しい機体が解放されます。
+    </span>
+    <div style="margin-top:12px">
+      ${state.robots.map(r=>`
+        <button class="btn"
+          data-action="toggle-active"
+          data-id="${r.id}"
+          style="margin:3px">
+          ${r.active?'編成解除':'編成に追加'}：${r.name}
+        </button>
+      `).join("")}
+    </div>
+    <p class="tiny muted">
+      最低1体、最大3体まで出撃編成できます。
+      所持ロボットのフレーム種類は共通です。
+    </p>
+  `;
+
+  document.getElementById("partGrid").innerHTML=
+    NORMAL_SLOTS.map(slot=>{
+      const tpl=templateByUid(robot.parts[slot]);
+
+      return `
+        <div class="part-card">
+          <h3>${SLOTS[slot]}</h3>
+          <b>${tpl?.name||"未装備"}</b>
+          <div class="rarity rarity-${tpl?.rarity||'N'}">
+            ${tpl?.rarity||"-"}
+          </div>
+          <div class="tiny muted">${tpl?formatStat(tpl.stats):""}</div>
+          <button class="btn"
+            data-action="open-picker"
+            data-slot="${slot}">
+            パーツを変更
+          </button>
+        </div>
+      `;
+    }).join("");
+
+  document.getElementById("weaponSlots").innerHTML=
+    robot.parts.weapons.map((uid,i)=>{
+      const tpl=templateByUid(uid);
+
+      return `
+        <div class="weapon-slot">
+          <div class="tiny muted">WEAPON SLOT ${i+1}</div>
+          <b>${tpl?.name||"未装備"}</b>
+          <div class="rarity rarity-${tpl?.rarity||'N'}">
+            ${tpl?.rarity||"EMPTY"}
+          </div>
+          ${tpl?`
+            <div class="tiny muted">
+              ${tpl.moves.length}種類の攻撃方法
+            </div>
+          `:`<div class="tiny muted">武器を装備できます</div>`}
+          <button class="btn"
+            data-action="open-picker"
+            data-slot="weapon"
+            data-index="${i}">
+            武器を変更
+          </button>
+        </div>
+      `;
+    }).join("");
+
+}
+
+/* =========================================
+   PART PICKER
+========================================= */
+
+function openPicker(slot,index=0) {
+
+  const robot=selectedRobot();
+  const current=slot==="weapon"
+    ? robot.parts.weapons[index]
+    : robot.parts[slot];
+
+  document.getElementById("pickerTitle").textContent=
+    SLOTS[slot]+"の選択";
+
+  const available=state.inventory.filter(item=>{
+
+    const tpl=TEMPLATES[item.tid];
+
+    if (!tpl || tpl.slot!==slot) return false;
+
+    return !isEquipped(item.uid)||item.uid===current;
+  });
+
+  const list=document.getElementById("pickerItems");
+
+  list.innerHTML=available.length
+    ? available.map(item=>{
+
+      const tpl=TEMPLATES[item.tid];
+      const selected=item.uid===current;
+
+      return `
+        <div class="inventory-item">
+          <div class="rarity rarity-${tpl.rarity}">
+            ${tpl.rarity}
+          </div>
+          <h3>${tpl.name}</h3>
+          <p>${tpl.desc}<br>${formatStat(tpl.stats)}</p>
+          <button class="btn ${selected?'primary':''}"
+            data-action="equip"
+            data-uid="${item.uid}"
+            data-slot="${slot}"
+            data-index="${index}"
+            ${selected?'disabled':''}>
+            ${selected?'装備中':'このパーツを装備'}
+          </button>
+        </div>
+      `;
+    }).join("")
+    : `<div class="empty">この部位に装備できるパーツがありません。</div>`;
+
+  document.getElementById("pickerModal").classList.add("active");
+}
+
+function closePicker() {
+  document.getElementById("pickerModal").classList.remove("active");
+}
+
+/* =========================================
+   GACHA
+========================================= */
+
+function rollRarity(guaranteed=false) {
+
+  const n=Math.random()*100;
+
+  if (guaranteed) {
+
+    if (n<2) return "UR";
+    if (n<12) return "SSR";
+    if (n<40) return "SR";
+    return "R";
+  }
+
+  if (n<1) return "UR";
+  if (n<6) return "SSR";
+  if (n<20) return "SR";
+  if (n<50) return "R";
+
+  return "N";
+}
+
+function drawGacha(count) {
+
+  const cost=count===1?100:1000;
+
+  if (state.ingots<cost) {
+    alert("インゴットが不足しています。");
+    return;
+  }
+
+  state.ingots-=cost;
+
+  const results=[];
+
+  for(let i=0;i<count;i++) {
+
+    const rarity=rollRarity(count===11&&i===10);
+
+    const candidates=GACHA_POOL.filter(id=>
+      TEMPLATES[id].rarity===rarity
+    );
+
+    const tid=candidates[
+      Math.floor(Math.random()*candidates.length)
     ];
-    const robots=sets.map(s=>({id:s.id,name:s.name,level:1,exp:0,hp:0,parts:{head:add(s.parts.head),body:add(s.parts.body),rightArm:add(s.parts.rightArm),leftArm:add(s.parts.leftArm),legs:add(s.parts.legs),weapons:s.parts.weapons.map(add)},accent:s.accent}));
-    return {credits:12500,cores:1800,inventory,robots,storyStage:1,clearedStages:[],wins:0,losses:0,battle:null};
+
+    const uid=addPart(tid);
+
+    results.push({
+      uid,
+      tid,
+      rarity
+    });
   }
-  function loadState(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.robots)&&Array.isArray(parsed.inventory))return parsed;}}catch(e){console.warn('Save data could not be loaded',e)}return starterState()}
-  let state=loadState();
-  function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(state))}catch(e){console.warn('Save data could not be written',e)}}
-  function partTemplate(ref){if(!ref)return null;const owned=state.inventory.find(x=>x.uid===ref);return T[owned?owned.tid:ref]||null}
-  function robotById(id){return state.robots.find(r=>r.id===id)}
-  function equippedRefs(robot){return [...SLOT_ORDER.map(k=>robot.parts[k]),...robot.parts.weapons]}
-  function isEquippedElsewhere(uid,robotId,targetSlot=null,targetIndex=null){return state.robots.some(r=>{if(r.id!==robotId)return equippedRefs(r).includes(uid);const inFrame=SLOT_ORDER.some(k=>r.parts[k]===uid&&targetSlot!==k);const inWeapons=r.parts.weapons.some((ref,i)=>ref===uid&&!(targetSlot==='weapon'&&i===targetIndex));return inFrame||inWeapons})}
-  function templateStat(ref,key){const p=partTemplate(ref);return p&&p.stats[key]?p.stats[key]:0}
-  function getStats(robot){
-    const refs=equippedRefs(robot);const sum=k=>refs.reduce((n,ref)=>n+templateStat(ref,k),0);
-    return {hp:520+sum('hp'),atk:78+sum('atk'),def:46+sum('def'),spd:52+sum('spd'),acc:88+sum('acc')};
+
+  state.lastDraw=results;
+
+  saveState();
+  renderAll();
+
+  document.getElementById("gachaResults").innerHTML=`
+    <div class="small cyan">
+      ${count}個のパーツを獲得しました！
+    </div>
+    <div class="result-grid">
+      ${results.map(item=>{
+        const tpl=TEMPLATES[item.tid];
+
+        return `
+          <div class="result-item ${item.rarity}">
+            <div class="rarity rarity-${item.rarity}">
+              ${item.rarity}
+            </div>
+            <h3>${tpl.name}</h3>
+            <small>${SLOTS[tpl.slot]}</small>
+            <div class="tiny muted" style="margin-top:7px">
+              ${formatStat(tpl.stats)}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <p class="small gold">
+      残りインゴット：${state.ingots}
+    </p>
+  `;
+
+}
+
+function renderGacha() {
+
+  document.getElementById("drawOne").disabled=
+    state.ingots<100;
+
+  document.getElementById("drawEleven").disabled=
+    state.ingots<1000;
+
+  if(state.lastDraw.length) {
+
+    document.getElementById("gachaResults").innerHTML=`
+      <div class="small cyan">前回のガチャ結果</div>
+      <div class="result-grid">
+        ${state.lastDraw.map(item=>{
+
+          const tpl=TEMPLATES[item.tid];
+
+          return `
+            <div class="result-item ${item.rarity}">
+              <div class="rarity rarity-${item.rarity}">
+                ${item.rarity}
+              </div>
+              <h3>${tpl.name}</h3>
+              <small>${SLOTS[tpl.slot]}</small>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
   }
-  function currentHP(robot){if(robot.hp===undefined||robot.hp===null)return getStats(robot).hp;return robot.hp}
-  function robotSVG(robot,enemy=false){
-    const accent=robot.accent|| (enemy?'#ff7c73':'#62e4e8');
-    const partColor=(slot)=>partTemplate(slot==='weapon'?robot.parts.weapons[0]:robot.parts[slot])?.color||accent;
-    const headColor=partColor('head'),bodyColor=partColor('body'),rightColor=partColor('rightArm'),leftColor=partColor('leftArm'),legColor=partColor('legs');
-    return `<svg class="robot-svg" viewBox="0 0 240 300" role="img" aria-label="${enemy?'敵':'味方'}ロボット">
-      <defs><linearGradient id="metal-${robot.id.replace(/[^a-z0-9]/gi,'')}" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8299aa"/><stop offset=".48" stop-color="#35495c"/><stop offset="1" stop-color="#182635"/></linearGradient></defs>
-      <ellipse cx="120" cy="281" rx="67" ry="9" fill="#000" opacity=".35"/>
-      <g style="--robot-accent:${accent};--head-accent:${headColor};--body-accent:${bodyColor};--right-accent:${rightColor};--left-accent:${leftColor};--leg-accent:${legColor}">
-        <!-- legs: common FRM-01 chassis -->
-        <path class="robot-dark" d="M91 182 L86 220 L72 254 L95 263 L112 232 L119 197 Z"/><path class="robot-frame" d="M79 243 L66 267 L104 271 L113 254 L102 239 Z"/>
-        <path class="robot-dark" d="M145 182 L151 220 L168 254 L145 263 L127 232 L121 197 Z"/><path class="robot-frame" d="M139 243 L127 258 L138 274 L177 269 L165 243 Z"/>
-        <path class="robot-leg-accent" d="M78 218 L91 223 L82 247 L71 245 Z"/><path class="robot-leg-accent" d="M151 218 L164 224 L170 245 L158 248 Z"/>
-        <!-- torso -->
-        <path class="robot-dark" d="M91 91 L149 91 L164 116 L155 189 L120 207 L85 189 L76 116 Z"/>
-        <path fill="url(#metal-${robot.id.replace(/[^a-z0-9]/gi,'')})" stroke="#91a9ba" stroke-width="2" d="M94 99 L146 99 L154 121 L146 177 L120 190 L94 177 L86 121 Z"/>
-        <path class="robot-body-accent" d="M101 116 L139 116 L134 145 L120 155 L106 145 Z"/><path class="robot-dark" d="M111 160 L129 160 L136 181 L120 187 L104 181 Z"/>
-        <path class="robot-line" d="M92 126 L105 132 M148 126 L135 132 M96 167 L108 172 M144 167 L132 172"/>
-        <!-- arms -->
-        <path class="robot-dark" d="M79 108 L56 118 L39 166 L52 181 L75 145 L91 132 Z"/><path class="robot-frame" d="M39 158 L24 192 L43 204 L62 177 L54 164 Z"/>
-        <path class="robot-right-accent" d="M35 178 L51 184 L43 198 L29 191 Z"/>
-        <path class="robot-dark" d="M161 108 L184 118 L201 166 L188 181 L165 145 L149 132 Z"/><path class="robot-frame" d="M201 158 L216 192 L197 204 L178 177 L186 164 Z"/>
-        <path class="robot-left-accent" d="M205 178 L189 184 L197 198 L211 191 Z"/>
-        <!-- shoulders -->
-        <path class="robot-frame" d="M72 98 L93 105 L87 132 L61 135 L54 119 Z"/><path class="robot-frame" d="M168 98 L147 105 L153 132 L179 135 L186 119 Z"/>
-        <path class="robot-right-accent" d="M64 116 L83 111 L78 127 L60 128 Z"/><path class="robot-left-accent" d="M176 116 L157 111 L162 127 L180 128 Z"/>
-        <!-- head -->
-        <path class="robot-dark" d="M97 53 L108 39 L132 39 L143 53 L140 91 L120 104 L100 91 Z"/>
-        <path class="robot-frame" d="M103 54 L112 45 L128 45 L137 54 L135 83 L120 94 L105 83 Z"/>
-        <path class="robot-head-accent" d="M105 64 L135 64 L131 76 L120 80 L109 76 Z"/><path class="robot-eye" d="M110 67 L118 67 L117 72 L110 72 Z M122 67 L130 67 L130 72 L123 72 Z"/>
-        <path class="robot-head-accent" d="M115 38 L120 19 L125 38 Z"/><path class="robot-line" d="M98 55 L84 48 M142 55 L156 48"/>
-        <!-- energy details -->
-        <path class="robot-glow" d="M120 107 L128 119 L120 132 L112 119 Z"/><path class="robot-line" d="M120 191 L120 218 M94 199 L85 214 M146 199 L155 214"/>
-        <circle cx="120" cy="119" r="3" class="robot-eye"/><path class="robot-line" d="M83 262 L108 264 M132 264 L159 262"/>
-      </g>
-      <text x="120" y="295" fill="#91a9ba" font-size="7" text-anchor="middle" letter-spacing="2">FRM-01 / MODULAR FRAME</text>
-    </svg>`;
+
+}
+
+/* =========================================
+   STORY
+========================================= */
+
+function renderStory() {
+
+  document.getElementById("stageList").innerHTML=
+    MISSIONS.map((mission,i)=>{
+
+      const stage=i+1;
+      const unlocked=stage<=state.storyMax;
+      const cleared=state.storyCleared.includes(stage);
+
+      return `
+        <div class="stage-card">
+          <div>
+            <div class="tiny cyan">MISSION ${String(stage).padStart(2,"0")}</div>
+            <h3>${mission.title}</h3>
+            <p>${mission.desc}</p>
+            <p class="gold" style="margin-top:7px">
+              初回報酬：${mission.reward}インゴット
+            </p>
+            ${cleared?'<span class="tag">CLEAR</span>':''}
+          </div>
+
+          <button class="btn ${unlocked?'primary':''}"
+            data-action="start-story"
+            data-stage="${stage}"
+            ${unlocked?'':'disabled'}>
+            ${unlocked?'出撃する':'未解放'}
+          </button>
+        </div>
+      `;
+    }).join("");
+
+}
+
+/* =========================================
+   BATTLE SETUP
+========================================= */
+
+function createEnemy(index,stage=1,arena=false) {
+
+  const multiplier=arena?1.1:1+stage*.15;
+
+  const stats={
+    hp:Math.round((95+stage*17)*multiplier),
+    atk:Math.round((19+stage*4)*multiplier),
+    def:Math.round((11+stage*2)*multiplier),
+    spd:11+index*2+(arena?3:0),
+    acc:88,
+    crit:5
+  };
+
+  return {
+    id:"E"+(index+1),
+    name:arena?"ARENA-"+(index+1):"RAIDER-"+(index+1),
+    isEnemy:true,
+    stats,
+    hp:stats.hp,
+    maxHp:stats.hp
+  };
+}
+
+function battleStart(mode,stage=1) {
+
+  const team=activeRobots();
+
+  if(!team.length) {
+    alert("出撃するロボットを1体以上編成してください。");
+    return;
   }
-  function statBar(label,val,max=220){const pct=Math.max(4,Math.min(100,val/max*100));return `<div class="stat-row"><span>${label}</span><div class="bar"><i style="width:${pct}%"></i></div><b>${val}</b></div>`}
-  function pageHead(code,title,desc,right=''){return `<div class="page-head"><div><div class="eyebrow">${code}</div><h1>${title}</h1><p class="page-desc">${desc}</p></div>${right}</div>`}
-  function renderHeader(){return `<header class="topbar"><div class="brand"><div class="brand-mark"><span>✦</span></div><div><div class="brand-name">MECHA FRONTIER</div><div class="brand-sub">MODULAR COMBAT DEVELOPMENT PROGRAM</div></div></div><div class="resources"><div class="resource"><span class="resource-icon">◈</span><div><div class="resource-label">CREDITS</div><div class="resource-value">${state.credits.toLocaleString('ja-JP')}</div></div></div><div class="resource"><span class="resource-icon">◆</span><div><div class="resource-label">SUPPLY CORES</div><div class="resource-value">${state.cores.toLocaleString('ja-JP')}</div></div></div></div></header>`}
-  function renderNav(){const tabs=[['home','COMMAND','司令室'],['hangar','HANGAR','機体格納庫'],['battle','COMBAT','戦闘出撃'],['gacha','SUPPLY','補給・ガチャ']];return `<nav class="nav">${tabs.map(([id,en,jp])=>`<button class="nav-btn ${activeTab===id?'active':''}" data-action="tab" data-tab="${id}">${en}<span class="nav-jp">${jp}</span></button>`).join('')}</nav>`}
-  function renderHome(){
-    const roster=state.robots.map(r=>{const s=getStats(r);return `<div class="panel roster-card"><div class="roster-art">${robotSVG(r)}</div><div class="roster-info"><h3>${r.name} <span class="muted">/ ${r.id}</span></h3><div class="muted">FRM-01 MODULAR FRAME ・ Lv.${r.level}</div><div class="roster-stats"><span>HP <b>${s.hp}</b></span><span>ATK <b>${s.atk}</b></span><span>DEF <b>${s.def}</b></span><span>SPD <b class="accent">${s.spd}</b></span></div></div><button class="btn" data-action="edit-robot" data-id="${r.id}">調整</button></div>`}).join('');
-    return `${pageHead('01 / COMMAND CENTER','司令室','部隊の状態を確認し、機体を整備して次の作戦へ出撃します。',`<span class="pill live">● SYSTEM ONLINE</span>`)}
-      <section class="panel hero"><div class="hero-copy"><div class="eyebrow">FRONTIER DEVELOPMENT DIVISION</div><h2>BUILD YOUR<br><span class="accent">OWN</span> FRONTIER.</h2><p>共通フレーム「FRM-01」をベースに、頭部・装甲・四肢・武器を組み替えよう。機体構成と行動順を読み切ることが、勝利への最短ルートだ。</p><div class="hero-actions"><button class="btn primary" data-action="tab" data-tab="battle">作戦を選択する　→</button><button class="btn" data-action="tab" data-tab="hangar">機体をカスタマイズ</button></div></div><div class="hero-art">${robotSVG(state.robots[0])}</div></section>
-      <div class="stat-strip"><div class="metric"><div class="metric-label">ACTIVE UNITS</div><div class="metric-val">03<span class="accent"> / 03</span></div><div class="metric-note">出撃可能な機体</div></div><div class="metric"><div class="metric-label">ARENA RECORD</div><div class="metric-val">${state.wins}<span class="muted"> W</span> / ${state.losses}<span class="muted"> L</span></div><div class="metric-note">模擬戦の戦績</div></div><div class="metric"><div class="metric-label">STORY PROGRESS</div><div class="metric-val">${Math.max(0,state.storyStage-1)}<span class="muted"> / 5</span></div><div class="metric-note">作戦クリア数</div></div><div class="metric"><div class="metric-label">PARTS IN STORAGE</div><div class="metric-val">${state.inventory.length}</div><div class="metric-note">所持モジュール総数</div></div></div>
-      <div class="subgrid"><section><div class="section-title"><h2>ACTIVE UNIT SQUAD</h2><small>3 UNITS / SAME FRAME</small></div><div style="display:grid;gap:9px">${roster}</div></section><section class="panel panel-pad"><div class="section-title"><h2>NEXT OPERATIONS</h2><small>AVAILABLE</small></div><div class="mission-row"><div><div class="mission-name">STORY : FRONTIER SIGNAL</div><div class="mission-meta">第${state.storyStage}作戦 ・ エリア調査</div></div><button class="btn" data-action="start-story">出撃</button></div><div class="mission-row"><div><div class="mission-name">ARENA : COMBAT SIMULATION</div><div class="mission-meta">AI部隊との模擬対戦</div></div><button class="btn" data-action="start-arena">対戦</button></div><div class="mission-row"><div><div class="mission-name">SUPPLY TERMINAL</div><div class="mission-meta">コアを消費して部品を獲得</div></div><button class="btn" data-action="tab" data-tab="gacha">補給</button></div><p class="tiny muted" style="line-height:1.7;margin-top:14px">※この試作版はブラウザ内で動作するオフライン版です。オンライン対戦・アカウント連携は未接続です。</p></section></div>`;
+
+  const allies=team.map(r=>{
+
+    const stats=getStats(r);
+
+    return {
+      id:r.id,
+      name:r.name,
+      isEnemy:false,
+      parts:r.parts,
+      stats,
+      hp:stats.hp,
+      maxHp:stats.hp
+    };
+  });
+
+  const enemies=allies.map((_,i)=>
+    createEnemy(i,stage,mode==="arena")
+  );
+
+  state.battle={
+    mode,
+    stage,
+    turn:1,
+    allies,
+    enemies,
+    orders:{},
+    log:[
+      {text:"戦闘開始！",type:"hit"}
+    ],
+    result:null,
+    rewardText:""
+  };
+
+  state.page="battle";
+  saveState();
+  renderAll();
+}
+
+/* =========================================
+   BATTLE HELPERS
+========================================= */
+
+function living(units) {
+  return units.filter(u=>u.hp>0);
+}
+
+function statsOf(unit) {
+  return unit.stats;
+}
+
+function randomTarget(units) {
+  const alive=living(units);
+
+  if(!alive.length) return null;
+
+  return alive[Math.floor(Math.random()*alive.length)];
+}
+
+function getBattleOrder(unit) {
+
+  const battle=state.battle;
+
+  const robot=state.robots.find(r=>r.id===unit.id);
+
+  if(!robot) return null;
+
+  const available=robot.parts.weapons.filter(Boolean);
+
+  if(!available.length) return null;
+
+  const saved=battle.orders[unit.id];
+
+  const weaponUid=
+    saved&&available.includes(saved.weaponUid)
+      ?saved.weaponUid
+      :available[0];
+
+  const tpl=templateByUid(weaponUid);
+
+  const moveIndex=Math.min(
+    saved?.moveIndex||0,
+    tpl.moves.length-1
+  );
+
+  return {
+    weaponUid,
+    moveIndex,
+    targetId:saved?.targetId||""
+  };
+}
+
+/* =========================================
+   BATTLE DISPLAY
+========================================= */
+
+function renderBattleUnit(unit) {
+
+  const hp=Math.max(0,unit.hp);
+  const pct=Math.max(0,hp/unit.maxHp*100);
+
+  const art=unit.isEnemy
+    ?robotSVG(state.robots[0])
+    :robotSVG(unit);
+
+  return `
+    <div class="battle-unit" style="opacity:${hp<=0?.4:1}">
+      ${art}
+      <div>
+        <h3>${unit.name}</h3>
+        <div class="hp-bar ${pct<30?'low':''}">
+          <i style="width:${pct}%"></i>
+        </div>
+        <small>HP ${hp} / ${unit.maxHp}</small><br>
+        <small>SPD ${unit.stats.spd}　ATK ${unit.stats.atk}</small>
+        ${hp<=0?'<div class="tiny" style="color:var(--red)">SYSTEM DOWN</div>':''}
+      </div>
+    </div>
+  `;
+}
+
+function renderBattle() {
+
+  const b=state.battle;
+  const area=document.getElementById("battleArea");
+  const menu=document.getElementById("battleMenu");
+
+  if(!b) {
+    menu.style.display="grid";
+    area.innerHTML="";
+    return;
   }
-  function slotCard(robot,key,label){const ref=robot.parts[key],p=partTemplate(ref);return `<div class="slot-card"><div class="slot-label">${label}</div><div class="slot-name">${p?p.name:'未装備'}</div><div class="slot-foot"><span class="rarity rarity-${p?p.rarity:'N'}">${p?p.rarity:'--'} ${p?p.code:''}</span><button class="btn" data-action="select-slot" data-slot="${key}">変更</button></div></div>`}
-  function renderHangar(){
-    const robot=robotById(selectedRobot)||state.robots[0];selectedRobot=robot.id;const s=getStats(robot);
-    const normalSlots=SLOT_ORDER.map(k=>slotCard(robot,k,SLOT_LABELS[k])).join('');
-    const weaponSlots=robot.parts.weapons.map((uid,i)=>{const p=partTemplate(uid);return `<div class="slot-card weapon"><div class="slot-label">WEAPON ${i+1}</div><div class="slot-name">${p?p.name:'未装備'}</div><div class="slot-foot"><span class="rarity rarity-${p?p.rarity:'N'}">${p?p.rarity:'--'} ${p?p.code:''}</span><button class="btn" data-action="select-slot" data-slot="weapon" data-index="${i}">変更</button></div></div>`}).join('');
-    return `${pageHead('02 / HANGAR','機体格納庫','3機はすべて共通フレーム FRM-01。装備するモジュールだけを変えて、役割の異なる機体に仕上げます。',`<span class="pill">FRM-01 / UNIVERSAL CHASSIS</span>`)}
-      <div class="hangar-layout"><aside class="panel panel-pad"><div class="section-title"><h2>UNIT SELECT</h2><small>SELECT 1 OF 3</small></div><div class="unit-select">${state.robots.map(r=>`<button class="${r.id===robot.id?'active':''}" data-action="select-robot" data-id="${r.id}">${r.id}<br><span style="font-size:8px;opacity:.7">${r.name}</span></button>`).join('')}</div><div class="unit-showcase">${robotSVG(robot)}<h3>${robot.name}</h3><p>${robot.id} ・ FRM-01 MODULAR FRAME ・ Lv.${robot.level}</p></div><div class="stat-bars">${statBar('HP',s.hp,950)}${statBar('ATK',s.atk,230)}${statBar('DEF',s.def,150)}${statBar('SPD',s.spd,170)}${statBar('ACC',s.acc,125)}</div><div class="panel" style="padding:11px;margin-top:14px;background:#0b1520"><div class="tiny muted">SPEED SYSTEM</div><div class="small" style="line-height:1.7;margin-top:5px">脚部のSPD補正が行動順に大きく影響します。SPDが高い機体ほど先に行動します。</div></div></aside>
-      <section class="panel equipment"><div class="section-title"><h2>MODULAR EQUIPMENT</h2><small>PART CONFIGURATION</small></div><div class="slot-group"><div class="slot-group-title"><span>FRAME MODULES</span><span class="muted">5 SLOTS</span></div><div class="slot-grid">${normalSlots}</div></div><div class="slot-group"><div class="slot-group-title"><span>WEAPON SYSTEM</span><span class="muted">MAX 3 WEAPONS</span></div><div class="slot-grid">${weaponSlots}</div></div><div class="inventory-panel"><div class="section-title"><h2>PART INVENTORY</h2><small>${state.inventory.length} ITEMS</small></div><p class="tiny muted">装備変更ボタンを押すと、対応する部位の所持パーツを選択できます。同じパーツを複数機体で同時使用することはできません。</p><div id="inventoryPicker" class="empty">変更したいスロットの「変更」を選択してください。</div></div></section></div>`;
+
+  menu.style.display="none";
+
+  const modeName=b.mode==="story"
+    ?"ストーリー作戦"
+    :"アリーナ模擬戦";
+
+  const enemiesLeft=living(b.enemies).length;
+  const alliesLeft=living(b.allies).length;
+
+  let html=`
+    <div class="page-title">
+      <small>BATTLE / TURN ${b.turn}</small>
+      <h1>${modeName}</h1>
+      <p>味方残存 ${alliesLeft} / ${b.allies.length}
+       　敵残存 ${enemiesLeft} / ${b.enemies.length}</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">戦闘フィールド</div>
+      <div class="battle-team">
+        <div>
+          <div class="cyan small">YOUR TEAM</div>
+          ${b.allies.map(renderBattleUnit).join("")}
+        </div>
+        <div>
+          <div class="gold small">ENEMY TEAM</div>
+          ${b.enemies.map(renderBattleUnit).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  if(b.result) {
+
+    html+=`
+      <div class="battle-result">
+        <h2>${b.result==="win"?"VICTORY":"DEFEAT"}</h2>
+        <p>${b.result==="win"?"敵部隊を撃破しました！":"部隊が戦闘不能になりました。"}</p>
+        <p class="gold">${b.rewardText}</p>
+        <button class="btn primary" data-action="close-battle">
+          戦闘を終了する
+        </button>
+      </div>
+    `;
+
+    html+=renderBattleLog(b);
+
+    area.innerHTML=html;
+    return;
   }
-  function renderPicker(slot,index){
-    const robot=robotById(selectedRobot);if(!robot)return;
-    const currently=slot==='weapon'?robot.parts.weapons[index]:robot.parts[slot];
-    const items=state.inventory.filter(it=>{const p=T[it.tid];return p&&p.slot===slot&&!isEquippedElsewhere(it.uid,robot.id,slot,index)});
-    const el=document.getElementById('inventoryPicker');if(!el)return;
-    el.className='inventory-list';el.innerHTML=items.length?items.map(it=>{const p=T[it.tid],isCurrent=it.uid===currently;return `<div class="inventory-item"><div class="rarity rarity-${p.rarity}">${p.rarity} / ${p.code}</div><div class="name">${p.name}</div><div class="desc">${p.desc}<br><span class="accent">${formatStats(p.stats)}</span></div><button class="btn ${isCurrent?'primary':''}" ${isCurrent?'disabled':''} data-action="equip-part" data-uid="${it.uid}" data-slot="${slot}" data-index="${index}">${isCurrent?'装備中':'このパーツを装備'}</button></div>`}).join(''):'<div class="empty" style="grid-column:1/-1">この部位に装備できるパーツがありません。補給から入手できます。</div>';
-    el.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  html+=`
+    <div class="panel" style="margin-top:14px">
+      <div class="panel-title">攻撃指示</div>
+      <p class="tiny muted">
+        各機体の武器と攻撃方法、攻撃対象を選んでください。
+        速度の高い機体から先に行動します。
+      </p>
+      ${b.allies.map(unit=>renderCommand(unit,b)).join("")}
+      <button class="btn primary full"
+        style="margin-top:15px"
+        data-action="execute-turn">
+        指示を実行する
+      </button>
+    </div>
+  `;
+
+  html+=renderBattleLog(b);
+
+  area.innerHTML=html;
+}
+
+function renderCommand(unit,b) {
+
+  if(unit.hp<=0) return "";
+
+  const order=getBattleOrder(unit);
+
+  if(!order) {
+    return `<div class="command-card">${unit.name}：装備武器がありません。</div>`;
   }
-  function formatStats(s){return Object.entries(s).filter(([,v])=>v!==0).map(([k,v])=>`${k.toUpperCase()} ${v>0?'+':''}${v}`).join(' / ')||'補正なし'}
-  function renderGacha(){
-    const last=drawResults.length?`<div class="panel panel-pad" style="margin-top:15px"><div class="section-title"><h2>DROP RESULTS</h2><small>${drawResults.length} ITEMS ACQUIRED</small></div><div class="result-grid">${drawResults.map(p=>`<div class="result-card"><div class="result-icon">${p.slot==='weapon'?'⌁':'◇'}</div><div class="rarity rarity-${p.rarity}">${p.rarity} / ${p.code}</div><strong>${p.name}</strong><small>${SLOT_LABELS[p.slot]}</small></div>`).join('')}</div></div>`:'';
-    return `${pageHead('03 / SUPPLY TERMINAL','補給・ガチャ','補給コアを使用して各部位のパーツを獲得。機体本体ではなく、カスタマイズ用モジュールが排出されます。',`<span class="pill warn">RANDOMIZED PARTS</span>`)}
-      <div class="gacha-layout"><section class="banner"><div class="banner-emblem">✦</div><div class="eyebrow">FRONTIER STANDARD SUPPLY</div><h2>MODULAR<br>PARTS DROP</h2><p>頭部・胴体・右腕・左腕・脚部・武器の全モジュールが対象。高レアリティほど強力な性能を持つ傾向があります。</p><div class="gacha-actions"><button class="btn primary" data-action="draw-one">1回補給　/　300 CORE</button><button class="btn orange-btn" data-action="draw-ten">10回補給　/　2,700 CORE</button></div></section><section class="panel panel-pad"><div class="section-title"><h2>DROP RATE</h2><small>ALL PART TYPES</small></div><div class="rates"><div class="rate-row"><span class="rarity rarity-UR">UR / LEGEND</span><b>1.0%</b></div><div class="rate-row"><span class="rarity rarity-SSR">SSR / ULTRA RARE</span><b>6.0%</b></div><div class="rate-row"><span class="rarity rarity-SR">SR / SUPER RARE</span><b>17.0%</b></div><div class="rate-row"><span class="rarity rarity-R">R / RARE</span><b>30.0%</b></div><div class="rate-row"><span class="rarity rarity-N">N / NORMAL</span><b>46.0%</b></div></div><p class="tiny muted" style="line-height:1.7;margin:13px 0 0">10回補給は10個目がSR以上確定。排出されたパーツは格納庫のパーツインベントリに追加されます。</p></section></div>${last}
-      <section class="panel panel-pad" style="margin-top:15px"><div class="section-title"><h2>SUPPLY NOTES</h2><small>HOW TO GET PARTS</small></div><div class="grid-3"><div><div class="accent small" style="font-weight:800">SUPPLY DROP</div><p class="tiny muted" style="line-height:1.7">補給コアを消費してランダムなパーツを獲得。</p></div><div><div class="accent small" style="font-weight:800">STORY REWARD</div><p class="tiny muted" style="line-height:1.7">ストーリー作戦の勝利でクレジットと追加パーツを獲得。</p></div><div><div class="accent small" style="font-weight:800">ARENA REWARD</div><p class="tiny muted" style="line-height:1.7">模擬対戦の勝利で補給コアと報酬を獲得。</p></div></div></section>`;
+
+  const robot=state.robots.find(r=>r.id===unit.id);
+  const tpl=templateByUid(order.weaponUid);
+
+  if(!tpl) return "";
+
+  const enemies=living(b.enemies);
+
+  const targetId=enemies.some(e=>e.id===order.targetId)
+    ?order.targetId
+    :enemies[0]?.id||"";
+
+  return `
+    <div class="command-card">
+      <h3>${unit.name}</h3>
+
+      <div class="field">
+        <label>使用武器</label>
+        <select data-order="weapon" data-unit="${unit.id}">
+          ${robot.parts.weapons.filter(Boolean).map(uid=>{
+            const w=templateByUid(uid);
+            return `<option value="${uid}" ${uid===order.weaponUid?'selected':''}>${w.name}</option>`;
+          }).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>攻撃方法</label>
+        <select data-order="move" data-unit="${unit.id}">
+          ${tpl.moves.map((m,i)=>`
+            <option value="${i}" ${i===order.moveIndex?'selected':''}>
+              ${m.name} / 威力 ${m.power} / 命中 ${m.accuracy}%
+            </option>
+          `).join("")}
+        </select>
+      </div>
+
+      <div class="field">
+        <label>攻撃対象</label>
+        <select data-order="target" data-unit="${unit.id}">
+          ${enemies.map(e=>`
+            <option value="${e.id}" ${e.id===targetId?'selected':''}>
+              ${e.name}
+            </option>
+          `).join("")}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function renderBattleLog(b) {
+
+  return `
+    <div class="panel" style="margin-top:14px">
+      <div class="panel-title">戦闘ログ</div>
+      <div class="battle-log">
+        ${b.log.slice(-15).map(entry=>`
+          <div class="${entry.type||''}">${entry.text}</div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+/* =========================================
+   BATTLE EXECUTION
+========================================= */
+
+function executeTurn() {
+
+  const b=state.battle;
+
+  if(!b||b.result) return;
+
+  const actions=[];
+
+  /* PLAYER ACTIONS */
+
+  b.allies.forEach(unit=>{
+
+    if(unit.hp<=0) return;
+
+    const order=getBattleOrder(unit);
+    if(!order) return;
+
+    const tpl=templateByUid(order.weaponUid);
+    if(!tpl) return;
+
+    const move=tpl.moves[order.moveIndex]||tpl.moves[0];
+
+    actions.push({
+      side:"ally",
+      attacker:unit,
+      targetId:order.targetId,
+      weapon:tpl,
+      move,
+      spd:unit.stats.spd
+    });
+  });
+
+  /* ENEMY ACTIONS */
+
+  b.enemies.forEach(unit=>{
+
+    if(unit.hp<=0) return;
+
+    const tpl=TEMPLATES.w_enemy;
+    const move=tpl.moves[
+      Math.floor(Math.random()*tpl.moves.length)
+    ];
+
+    actions.push({
+      side:"enemy",
+      attacker:unit,
+      targetId:"",
+      weapon:tpl,
+      move,
+      spd:unit.stats.spd
+    });
+  });
+
+  /* SPEED ORDER */
+
+  actions.sort((a,b)=>{
+
+    const diff=b.spd-a.spd;
+
+    if(diff!==0) return diff;
+
+    return Math.random()-.5;
+  });
+
+  for(const action of actions) {
+
+    const attacker=action.attacker;
+
+    if(attacker.hp<=0) continue;
+
+    const targetUnits=action.side==="ally"
+      ?b.enemies
+      :b.allies;
+
+    let target=targetUnits.find(
+      u=>u.id===action.targetId&&u.hp>0
+    );
+
+    if(!target) {
+      target=randomTarget(targetUnits);
+    }
+
+    if(!target) continue;
+
+    const hit=Math.random()*100;
+
+    if(hit>action.move.accuracy) {
+
+      b.log.push({
+        text:`${attacker.name} の ${action.move.name} は外れた！`,
+        type:"miss"
+      });
+
+      continue;
+    }
+
+    let damage=Math.max(
+      1,
+      Math.floor(
+        attacker.stats.atk*action.move.mult+
+        action.move.power-
+        target.stats.def*.55
+      )
+    );
+
+    const critical=
+      Math.random()*100<attacker.stats.crit;
+
+    if(critical) damage=Math.floor(damage*1.5);
+
+    target.hp=Math.max(0,target.hp-damage);
+
+    b.log.push({
+      text:`${attacker.name} の ${action.move.name}！ ${target.name} に ${damage} ダメージ！${critical?" CRITICAL!":""}`,
+      type:critical?"critical":"hit"
+    });
+
+    if(target.hp<=0) {
+      b.log.push({
+        text:`${target.name} は戦闘不能になった。`,
+        type:"miss"
+      });
+    }
   }
-  function alive(robot){return (robot.hp??getStats(robot).hp)>0}
-  function renderHealth(robot){const s=getStats(robot),hp=Math.max(0,Math.min(currentHP(robot),s.hp)),pct=hp/s.hp*100;return `<div class="hp-line ${pct<30?'low':''}"><i style="width:${pct}%"></i></div><div class="hp-text"><span>HP ${hp} / ${s.hp}</span><span>SPD ${s.spd}</span></div>`}
-  function renderBattleUnit(robot,enemy=false){const s=getStats(robot),hp=currentHP(robot),dead=hp<=0;return `<div class="battle-unit ${enemy?'enemy-unit':''}" style="opacity:${dead?.42:1}">${enemy?`<div class="robot-art">${robotSVG(robot,true)}</div><div class="battle-unit-copy"><div class="battle-unit-name">${robot.name} <span class="muted">Lv.${robot.level||1}</span></div>${renderHealth(robot)}<div class="battle-spec">ATK ${s.atk}　DEF ${s.def}　${dead?'<span class="orange">SYSTEM DOWN</span>':''}</div></div>`:`<div class="robot-art">${robotSVG(robot)}</div><div class="battle-unit-copy"><div class="battle-unit-name">${robot.name} <span class="muted">${robot.id}</span></div>${renderHealth(robot)}<div class="battle-spec">ATK ${s.atk}　DEF ${s.def}　${dead?'<span class="orange">SYSTEM DOWN</span>':'FRM-01'}</div></div>`}</div>`}
-  function renderBattle(){
-    const b=state.battle;
-    if(!b){return `${pageHead('04 / COMBAT OPERATIONS','戦闘出撃','ストーリー作戦で世界の謎を追うか、アリーナでAI部隊との模擬対戦に挑戦します。')}
-      <div class="mode-select"><section class="panel mode-card"><div class="mode-code">MODE 01 / STORY CAMPAIGN</div><h3>フロンティア作戦</h3><p>未確認信号の発信源を調査する。作戦をクリアすると次のステージが解放され、クレジットとパーツを獲得できます。</p><div class="pill live">NEXT : MISSION ${String(state.storyStage).padStart(2,'0')}</div><div><button class="btn primary" data-action="start-story">ストーリーに出撃</button></div><div class="mode-mark">01</div></section><section class="panel mode-card"><div class="mode-code">MODE 02 / ARENA SIMULATION</div><h3>アリーナ模擬戦</h3><p>訓練用AIが編成した部隊と対戦。勝利すると補給コアを獲得できます。オンライン対戦機能は今後の拡張予定です。</p><div class="pill warn">AI OPPONENT / OFFLINE</div><div><button class="btn orange-btn" data-action="start-arena">模擬戦を開始</button></div><div class="mode-mark">02</div></section></div>
-      <section class="panel panel-pad" style="margin-top:15px"><div class="section-title"><h2>COMBAT RULES</h2><small>TURN BASED COMMAND BATTLE</small></div><div class="grid-3"><div><b class="small accent">01 / COMMAND</b><p class="tiny muted" style="line-height:1.7">味方3機それぞれに、使用武器・攻撃方法・攻撃対象を指定します。</p></div><div><b class="small accent">02 / SPEED</b><p class="tiny muted" style="line-height:1.7">各機体のSPDが高い順に行動。脚部パーツのSPD補正が大きく影響します。</p></div><div><b class="small accent">03 / WEAPON</b><p class="tiny muted" style="line-height:1.7">装備中の武器ごとに3種類の攻撃方法を選択できます。</p></div></div></section>`}
-    const enemyAlive=b.enemies.filter(alive).length,playerAlive=state.robots.filter(alive).length;
-    const planHTML=state.robots.map(r=>{const p=b.plans[r.id]||{weaponIndex:0,moveIndex:0,targetId:b.enemies.find(alive)?.id||''};const w=partTemplate(r.parts.weapons[p.weaponIndex])||partTemplate(r.parts.weapons[0]);const moves=w?.moves||[];return `<div class="plan-card"><div class="plan-unit">${r.name}<small>${getStats(r).spd} SPD ${alive(r)?' / READY':' / DOWN'}</small></div><div class="field"><label>WEAPON</label><select data-change="weapon" data-unit="${r.id}" ${alive(r)?'':'disabled'}>${r.parts.weapons.map((uid,i)=>{const wp=partTemplate(uid);return `<option value="${i}" ${i===p.weaponIndex?'selected':''}>${i+1}. ${wp?wp.name:'未装備'}</option>`}).join('')}</select></div><div class="field"><label>ATTACK METHOD</label><select data-change="move" data-unit="${r.id}" ${alive(r)?'':'disabled'}>${moves.map((m,i)=>`<option value="${i}" ${i===p.moveIndex?'selected':''}>${m.name} / POW ${m.power}</option>`).join('')}</select></div><div class="field"><label>TARGET</label><select data-change="target" data-unit="${r.id}" ${alive(r)?'':'disabled'}>${b.enemies.filter(alive).map(e=>`<option value="${e.id}" ${e.id===p.targetId?'selected':''}>${e.name}</option>`).join('')||'<option value="">対象なし</option>'}</select></div></div>`}).join('');
-    const log=b.log.slice(-8).map(x=>`<div class="${x.type||''}">${x.text}</div>`).join('');
-    const result=b.result?`<div class="modal-backdrop"><div class="modal"><div class="eyebrow">COMBAT REPORT / ${b.result==='win'?'MISSION COMPLETE':'MISSION FAILED'}</div><h3>${b.result==='win'?'作戦成功':'作戦失敗'}</h3><p>${b.result==='win'?'敵部隊の撃破を確認。戦闘報酬を獲得しました。':'味方部隊が戦闘不能になりました。機体を再整備して再挑戦してください。'}</p><div class="modal-actions"><button class="btn primary" data-action="close-battle">司令室へ戻る</button></div></div></div>`:'';
-    return `${pageHead('04 / COMBAT OPERATIONS',b.mode==='story'?'ストーリー作戦':'アリーナ模擬戦',`${b.stageName} ・ TURN ${b.turn} ・ 敵残存 ${enemyAlive}/3`, `<span class="pill ${b.mode==='story'?'live':'warn'}">${b.mode==='story'?'STORY':'AI SIMULATION'}</span>`)}
-      <div class="battle-shell"><section class="panel battle-side"><div class="team-heading"><h3>YOUR SQUAD</h3><small class="muted">FRM-01 × 3</small></div>${state.robots.map(r=>renderBattleUnit(r,false)).join('')}</section><section class="panel battle-side"><div class="team-heading"><h3>HOSTILE UNIT</h3><small class="muted">${enemyAlive} / 3 ACTIVE</small></div>${b.enemies.map(r=>renderBattleUnit(r,true)).join('')}</section></div>
-      <section class="panel plan-panel"><div class="section-title"><h2>COMMAND INPUT</h2><small>SELECT ONE ACTION FOR EACH ACTIVE UNIT</small></div><div class="plan-list">${planHTML}</div><div class="battle-actions"><div class="tiny muted">行動順はSPD順です。同値の場合はランダムで決定します。</div><button class="btn primary" data-action="execute-round" ${b.result?'disabled':''}>コマンドを実行　→</button></div></section>
-      <section class="panel panel-pad" style="margin-top:14px"><div class="section-title"><h2>COMBAT LOG</h2><small>TACTICAL FEEDBACK</small></div><div class="log">${log||'<div>戦闘ログはここに表示されます。</div>'}</div></section>${result}`;
+
+  b.turn++;
+
+  if(!living(b.enemies).length) {
+    finishBattle(true);
+  } else if(!living(b.allies).length) {
+    finishBattle(false);
   }
-  function renderFooter(){return `<footer class="footer"><span>MECHA FRONTIER // PROTOTYPE BUILD 0.1</span><span>LOCAL SAVE ENABLED ・ BROWSER STORAGE</span></footer>`}
-  function render(){app.innerHTML=`<div class="app">${renderHeader()}${renderNav()}<main>${activeTab==='home'?renderHome():activeTab==='hangar'?renderHangar():activeTab==='battle'?renderBattle():renderGacha()}</main>${renderFooter()}</div>`}
-  function toast(message){let old=document.querySelector('.toast');if(old)old.remove();const el=document.createElement('div');el.className='toast';el.textContent=message;el.style.cssText='position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:30;background:#d8fbf5;color:#07161b;padding:11px 17px;border-radius:7px;font-size:11px;font-weight:800;box-shadow:0 10px 35px #0008';document.body.appendChild(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.remove(),2400)}
-  function addOwnedPart(tid){const item={uid:uid(),tid};state.inventory.push(item);return item}
-  function randomPart(minRarity=null){const rarityWeights=[['N',46],['R',30],['SR',17],['SSR',6],['UR',1]];let rarity;if(minRarity){const allowed=rarityWeights.filter(x=>['SR','SSR','UR'].includes(x[0]));const total=allowed.reduce((n,x)=>n+x[1],0);let n=Math.random()*total;rarity=allowed.find(x=>(n-=x[1])<0)[0]}else{let n=Math.random()*100;rarity=rarityWeights.find(x=>(n-=x[1])<0)[0]}
-    const choices=TEMPLATES.filter(p=>p.rarity===rarity);return choices[Math.floor(Math.random()*choices.length)];}
-  function doDraw(count){const cost=count===10?2700:300;if(state.cores<cost){toast('補給コアが不足しています。');return}state.cores-=cost;drawResults=[];for(let i=0;i<count;i++){const p=randomPart(count===10&&i===9?'SR':null);addOwnedPart(p.id);drawResults.push(p)}save();render();toast(`${count}個のパーツを獲得しました。`)}
-  function makeEnemy(id,index,mode){
-    const scale=mode==='story'?Math.max(1,state.storyStage):Math.max(1,Math.floor((state.wins+1)/2)+1);
-    const head=['h01','h02','h03','h04'][Math.floor(Math.random()*4)],body=['b01','b02','b03','b04'][Math.floor(Math.random()*4)],ra=['ra01','ra02','ra03','ra04'][Math.floor(Math.random()*4)],la=['la01','la02','la03','la04'][Math.floor(Math.random()*4)],legs=['lg01','lg02','lg03','lg04'][Math.floor(Math.random()*4)];
-    const weapons=[['w01','w02','w03','w04','w05','w06'][Math.floor(Math.random()*6)],['w01','w02','w03','w04','w05','w06'][Math.floor(Math.random()*6)],['w01','w02','w03','w04','w05','w06'][Math.floor(Math.random()*6)]];
-    const accents=['#ff7c73','#e4a35c','#a68cff'];const e={id,name:['STRAY-01','STRAY-02','STRAY-03'][index],level:scale,accent:accents[index],parts:{head,body,rightArm:ra,leftArm:la,legs,weapons},hp:0};
-    const st=getStats(e);e.hp=Math.round(st.hp*(mode==='story'?1+scale*.08:1+scale*.06));e._scale=scale;return e;
+
+  saveState();
+  renderAll();
+}
+
+function finishBattle(win) {
+
+  const b=state.battle;
+
+  if(!b||b.result) return;
+
+  b.result=win?"win":"lose";
+
+  if(!win) {
+    b.rewardText="報酬はありません。";
+    return;
   }
-  function startBattle(mode){
-    state.robots.forEach(r=>{r.hp=getStats(r).hp});
-    const enemies=[0,1,2].map(i=>makeEnemy('E-'+(i+1),i,mode));
-    const stageNames=['未確認信号','放棄された採掘区','境界防衛ライン','旧研究施設','深層リアクター'];
-    state.battle={mode,turn:1,stageName:mode==='story'?`MISSION ${String(state.storyStage).padStart(2,'0')} / ${stageNames[Math.min(state.storyStage-1,4)]}`:'ARENA / AI COMBAT SIMULATION',enemies,plans:{},log:[{text:'作戦開始。味方3機のコマンドを入力してください。',type:'log-good'}],result:null,rewarded:false};
-    state.robots.forEach(r=>{state.battle.plans[r.id]={weaponIndex:0,moveIndex:0,targetId:enemies[0].id}});
-    activeTab='battle';save();render();
+
+  if(b.mode==="arena") {
+
+    const reward=40;
+
+    state.ingots+=reward;
+
+    b.rewardText=
+      `勝利報酬：${reward}インゴットを獲得！`;
+
+    return;
   }
-  function pushLog(text,type=''){state.battle.log.push({text,type})}
-  function chooseEnemyTarget(){const living=state.battle.enemies.filter(alive);return living.length?living.sort((a,b)=>currentHP(a)/getStats(a).hp-currentHP(b)/getStats(b).hp)[0]:null}
-  function enemyAction(enemy){const available=enemy.parts.weapons.map((uid,i)=>({weapon:partTemplate(uid),index:i})).filter(x=>x.weapon);const pick=available[Math.floor(Math.random()*available.length)];const moveIndex=Math.floor(Math.random()*pick.weapon.moves.length);const targets=state.robots.filter(alive);const target=targets[Math.floor(Math.random()*targets.length)];return {side:'enemy',attacker:enemy,target,weapon:pick.weapon,move:pick.weapon.moves[moveIndex]}}
-  function playerAction(robot){const plan=state.battle.plans[robot.id]||{weaponIndex:0,moveIndex:0,targetId:''};const weapon=partTemplate(robot.parts.weapons[plan.weaponIndex])||partTemplate(robot.parts.weapons[0]);const move=weapon.moves[Math.min(plan.moveIndex,weapon.moves.length-1)];const target=state.battle.enemies.find(e=>e.id===plan.targetId&&alive(e))||chooseEnemyTarget();return target?{side:'player',attacker:robot,target,weapon,move}:null}
-  function executeAttack(action){const {attacker,target,weapon,move,side}=action;if(!alive(attacker)||!alive(target))return;const as=getStats(attacker),ts=getStats(target);const hitChance=Math.max(48,Math.min(99,as.acc+move.hit-91-Math.floor(ts.spd*.055)));if(Math.random()*100>hitChance){pushLog(`${attacker.name} の「${move.name}」は外れた！`,'log-bad');return}const variance=.9+Math.random()*.2;const raw=(as.atk+move.power*1.28)*variance;let damage=Math.max(8,Math.round(raw*(100/(100+ts.def*.72))));const critical=Math.random()<.08;if(critical)damage=Math.round(damage*1.55);target.hp=Math.max(0,currentHP(target)-damage);pushLog(`${attacker.name}：${weapon.name} / ${move.name} → ${target.name} に ${damage} ダメージ${critical?'（CRITICAL）':''}`,critical?'log-hit':side==='player'?'':'log-bad');if(target.hp<=0)pushLog(`${target.name} は戦闘不能！`,side==='player'?'log-good':'log-bad')}
-  function finishBattle(result){const b=state.battle;if(!b||b.rewarded)return;b.result=result;b.rewarded=true;if(result==='win'){state.wins++;const credits=b.mode==='story'?420:260;const cores=b.mode==='story'?180:240;state.credits+=credits;state.cores+=cores;const part=randomPart(b.mode==='story'?'R':null);addOwnedPart(part.id);b.rewardText=`${credits} CREDITS / ${cores} CORES / ${part.name}`;if(b.mode==='story'&&!state.clearedStages.includes(state.storyStage)){state.clearedStages.push(state.storyStage);state.storyStage=Math.min(5,state.storyStage+1)}}else{state.losses++;const consolation=80;state.credits+=consolation;b.rewardText=`${consolation} CREDITS`;}save();render()}
-  function executeRound(){const b=state.battle;if(!b||b.result)return;let actions=[];state.robots.filter(alive).forEach(r=>{const a=playerAction(r);if(a)actions.push(a)});b.enemies.filter(alive).forEach(e=>{const a=enemyAction(e);if(a)actions.push(a)});actions.sort((a,b)=>{const diff=getStats(b.attacker).spd-getStats(a.attacker).spd;return diff||Math.random()-.5});pushLog(`── TURN ${b.turn} / 行動開始 ──`);actions.forEach(a=>{if(state.robots.every(x=>!alive(x))||b.enemies.every(x=>!alive(x)))return;executeAttack(a)});if(b.enemies.every(x=>!alive(x))){finishBattle('win');return}if(state.robots.every(x=>!alive(x))){finishBattle('lose');return}b.turn++;state.robots.filter(alive).forEach(r=>{const p=b.plans[r.id]||{};if(!b.enemies.some(e=>e.id===p.targetId&&alive(e)))p.targetId=chooseEnemyTarget()?.id||'';b.plans[r.id]=p});save();render()}
-  function equipPart(uid,slot,index){const robot=robotById(selectedRobot),item=state.inventory.find(x=>x.uid===uid);if(!robot||!item)return;const t=T[item.tid];if(!t||t.slot!==slot||isEquippedElsewhere(uid,robot.id,slot,index))return;if(slot==='weapon'){robot.parts.weapons[index]=uid}else{robot.parts[slot]=uid}save();render();renderPicker(slot,index);toast(`${t.name} を装備しました。`)}
-  function closeBattle(){state.battle=null;state.robots.forEach(r=>{r.hp=getStats(r).hp});activeTab='home';save();render()}
-  function handleClick(e){const btn=e.target.closest('[data-action]');if(!btn)return;const a=btn.dataset.action;
-    if(a==='tab'){activeTab=btn.dataset.tab;render();return}
-    if(a==='edit-robot'){selectedRobot=btn.dataset.id;activeTab='hangar';render();return}
-    if(a==='select-robot'){selectedRobot=btn.dataset.id;render();return}
-    if(a==='select-slot'){renderPicker(btn.dataset.slot,Number(btn.dataset.index||0));return}
-    if(a==='equip-part'){equipPart(btn.dataset.uid,btn.dataset.slot,Number(btn.dataset.index||0));return}
-    if(a==='draw-one'){doDraw(1);return}if(a==='draw-ten'){doDraw(10);return}
-    if(a==='start-story'){startBattle('story');return}if(a==='start-arena'){startBattle('arena');return}
-    if(a==='execute-round'){executeRound();return}if(a==='close-battle'){closeBattle();return}
+
+  const stage=b.stage;
+  const firstClear=!state.storyCleared.includes(stage);
+
+  if(firstClear) {
+
+    const mission=MISSIONS[stage-1];
+    const reward=mission.reward;
+
+    state.ingots+=reward;
+    state.storyCleared.push(stage);
+
+    b.rewardText=
+      `初回クリア報酬：${reward}インゴットを獲得！`;
+
+    /* BONUS PART */
+
+    const tid=GACHA_POOL[
+      Math.floor(Math.random()*GACHA_POOL.length)
+    ];
+
+    addPart(tid);
+
+    b.rewardText+=
+      ` ボーナスパーツ「${TEMPLATES[tid].name}」も獲得！`;
+
+    state.storyMax=Math.max(
+      state.storyMax,
+      Math.min(stage+1,MISSIONS.length)
+    );
+
+    /* ROBOT UNLOCK */
+
+    if(stage>=1&&state.robots.length<2) {
+      const newRobot=createRobot();
+      b.rewardText+=
+        ` 新機体 ${newRobot.name} が解放されました！`;
+    }
+
+    if(stage>=3&&state.robots.length<3) {
+      const newRobot=createRobot();
+      b.rewardText+=
+        ` 新機体 ${newRobot.name} が解放されました！`;
+    }
+
+  } else {
+
+    const reward=25;
+    state.ingots+=reward;
+
+    b.rewardText=
+      `再挑戦報酬：${reward}インゴットを獲得！`;
   }
-  function handleChange(e){const el=e.target;if(!el.matches('[data-change]'))return;const b=state.battle;if(!b)return;const id=el.dataset.unit,plan=b.plans[id]||{weaponIndex:0,moveIndex:0,targetId:''};const change=el.dataset.change;const value=el.value;if(change==='weapon'){plan.weaponIndex=Number(value);plan.moveIndex=0}else if(change==='move'){plan.moveIndex=Number(value)}else if(change==='target'){plan.targetId=value}b.plans[id]=plan;save();if(change==='weapon'){render()} }
-  app.addEventListener('click',handleClick);app.addEventListener('change',handleChange);
-  render();
-})();
+}
+
+/* =========================================
+   RENDER ALL
+========================================= */
+
+function navigate(page) {
+
+  state.page=page;
+  renderAll();
+}
+
+function renderAll() {
+
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const target=document.getElementById(
+    "page-"+(state.page||"home")
+  );
+
+  if(target) target.classList.add("active");
+
+  renderHeader();
+  renderHome();
+  renderCustomize();
+  renderGacha();
+  renderStory();
+  renderBattle();
+
+  saveState();
+}
+
+/* =========================================
+   CLICK EVENTS
+========================================= */
+
+document.addEventListener("click",e=>{
+
+  const pageButton=e.target.closest("[data-page]");
+
+  if(pageButton) {
+    navigate(pageButton.dataset.page);
+    return;
+  }
+
+  const btn=e.target.closest("[data-action]");
+
+  if(!btn) return;
+
+  const action=btn.dataset.action;
+
+  if(action==="select-robot") {
+
+    state.selectedRobot=btn.dataset.id;
+    renderAll();
+  }
+
+  if(action==="open-picker") {
+
+    openPicker(
+      btn.dataset.slot,
+      Number(btn.dataset.index||0)
+    );
+  }
+
+  if(action==="close-picker") {
+    closePicker();
+  }
+
+  if(action==="equip") {
+
+    const robot=selectedRobot();
+    const slot=btn.dataset.slot;
+    const uid=btn.dataset.uid;
+    const index=Number(btn.dataset.index||0);
+
+    if(slot==="weapon") {
+      robot.parts.weapons[index]=uid;
+    } else {
+      robot.parts[slot]=uid;
+    }
+
+    closePicker();
+    renderAll();
+  }
+
+  if(action==="toggle-active") {
+
+    const robot=state.robots.find(
+      r=>r.id===btn.dataset.id
+    );
+
+    if(!robot) return;
+
+    if(robot.active) {
+
+      if(activeRobots().length<=1) {
+        alert("最低1体は編成する必要があります。");
+        return;
+      }
+
+      robot.active=false;
+
+    } else {
+
+      if(activeRobots().length>=3) {
+        alert("出撃編成は最大3体です。");
+        return;
+      }
+
+      robot.active=true;
+    }
+
+    renderAll();
+  }
+
+  if(action==="arena") {
+    battleStart("arena",1);
+  }
+
+  if(action==="start-story") {
+    battleStart(
+      "story",
+      Number(btn.dataset.stage)
+    );
+  }
+
+  if(action==="execute-turn") {
+    executeTurn();
+  }
+
+  if(action==="close-battle") {
+
+    state.battle=null;
+    navigate("battle");
+  }
+
+});
+
+/* =========================================
+   SELECT EVENTS
+========================================= */
+
+document.addEventListener("change",e=>{
+
+  const select=e.target.closest("[data-order]");
+
+  if(!select||!state.battle) return;
+
+  const field=select.dataset.order;
+  const unit=select.dataset.unit;
+
+  if(!state.battle.orders[unit]) {
+    state.battle.orders[unit]={
+      weaponUid:"",
+      moveIndex:0,
+      targetId:""
+    };
+  }
+
+  const order=state.battle.orders[unit];
+
+  if(field==="weapon") {
+    order.weaponUid=select.value;
+    order.moveIndex=0;
+  }
+
+  if(field==="move") {
+    order.moveIndex=Number(select.value);
+  }
+
+  if(field==="target") {
+    order.targetId=select.value;
+  }
+
+  renderBattle();
+});
+
+/* =========================================
+   GACHA EVENTS
+========================================= */
+
+document.getElementById("drawOne")
+  .addEventListener("click",()=>drawGacha(1));
+
+document.getElementById("drawEleven")
+  .addEventListener("click",()=>drawGacha(11));
+
+/* =========================================
+   START
+========================================= */
+
+if(!state.page) {
+  state.page="home";
+}
+
+if(!state.robots.some(r=>r.id===state.selectedRobot)) {
+  state.selectedRobot=state.robots[0].id;
+}
+
+renderAll();
+
 </script>
 </body>
 </html>
