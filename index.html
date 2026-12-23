@@ -3,18 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MECHX v1.1.0</title>
+<title>MECHX v1.2.0</title>
 
 <style>
-/* =========================================
-   MECHX v1.1.0
-   メインスタイル
-========================================= */
-
 :root {
     --bg: #080e19;
     --panel: #111c2d;
-    --panel-light: #1a2a40;
+    --panel2: #1a2a40;
     --cyan: #00d9ff;
     --blue: #1677ff;
     --gold: #ffc857;
@@ -22,41 +17,37 @@
     --green: #39e89b;
     --text: #edf6ff;
     --muted: #91a6bd;
-    --border: rgba(102, 184, 255, 0.25);
+    --border: rgba(102,184,255,.25);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     min-height: 100vh;
-    font-family: "Arial", "Meiryo", sans-serif;
+    font-family: Arial, "Meiryo", sans-serif;
     color: var(--text);
     background:
-        radial-gradient(circle at 50% 0%, rgba(22, 119, 255, 0.16), transparent 40%),
-        linear-gradient(180deg, #0b1525, #050911 90%);
+        radial-gradient(circle at 50% 0%, rgba(22,119,255,.16), transparent 40%),
+        linear-gradient(180deg,#0b1525,#050911 90%);
 }
 
 button {
     font-family: inherit;
-    cursor: pointer;
     color: inherit;
+    cursor: pointer;
 }
 
 button:disabled {
-    opacity: 0.45;
+    opacity: .45;
     cursor: not-allowed;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
-/* =========================================
+/* =====================================
    共通ヘッダー
-========================================= */
+===================================== */
 
 .topbar {
     position: fixed;
@@ -64,138 +55,138 @@ button:disabled {
     top: 0;
     left: 0;
     width: 100%;
-    padding: 14px 20px;
+    height: 55px;
+    padding: 8px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(5, 11, 21, 0.92);
+    background: rgba(5,11,21,.95);
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(10px);
 }
 
 .home-back {
-    border: 1px solid rgba(0, 217, 255, 0.5);
-    background: rgba(0, 217, 255, 0.09);
-    padding: 10px 18px;
+    border: 1px solid rgba(0,217,255,.5);
+    background: rgba(0,217,255,.09);
+    padding: 8px 15px;
     border-radius: 8px;
     font-weight: bold;
-    transition: 0.2s;
 }
 
 .home-back:hover {
-    background: rgba(0, 217, 255, 0.24);
-    box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+    background: rgba(0,217,255,.24);
 }
 
 .topbar-info {
     display: flex;
     align-items: center;
-    gap: 14px;
-    font-size: 14px;
-    color: var(--gold);
+    gap: 10px;
+    font-size: 13px;
 }
 
-/* =========================================
-   ページ共通
-========================================= */
+.currency {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* =====================================
+   共通ページ
+===================================== */
 
 .page {
     display: none;
-    min-height: 100vh;
-    padding: 95px 20px 40px;
     max-width: 1150px;
+    min-height: 100vh;
     margin: auto;
+    padding: 85px 20px 35px;
 }
 
-.page.active {
-    display: block;
-}
+.page.active { display: block; }
 
 .page-title {
-    margin: 0 0 25px;
-    font-size: clamp(26px, 4vw, 38px);
+    margin: 0 0 22px;
+    font-size: clamp(26px,4vw,38px);
     letter-spacing: 3px;
     color: var(--cyan);
-    text-shadow: 0 0 18px rgba(0, 217, 255, 0.35);
+    text-shadow: 0 0 18px rgba(0,217,255,.35);
 }
 
 .section-title {
-    margin: 25px 0 15px;
-    font-size: 20px;
-    color: #d9eeff;
+    margin: 22px 0 13px;
+    font-size: 19px;
 }
 
 .panel {
-    background: linear-gradient(145deg, rgba(25, 43, 66, 0.95), rgba(12, 23, 39, 0.96));
+    padding: 19px;
+    background: linear-gradient(145deg,rgba(25,43,66,.95),rgba(12,23,39,.96));
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.primary-button,
+.secondary-button,
+.gold-button {
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .2s;
 }
 
 .primary-button {
     border: none;
-    border-radius: 9px;
-    padding: 13px 22px;
-    background: linear-gradient(120deg, #087fdc, #00c9e8);
-    color: white;
-    font-weight: bold;
-    font-size: 15px;
-    box-shadow: 0 5px 18px rgba(0, 166, 255, 0.25);
-    transition: 0.2s;
+    background: linear-gradient(120deg,#087fdc,#00c9e8);
+    box-shadow: 0 5px 18px rgba(0,166,255,.25);
 }
 
-.primary-button:hover {
-    transform: translateY(-2px);
+.primary-button:hover,
+.gold-button:hover {
     filter: brightness(1.15);
+    transform: translateY(-2px);
 }
 
 .secondary-button {
     border: 1px solid var(--border);
-    border-radius: 9px;
-    padding: 12px 20px;
-    background: rgba(255, 255, 255, 0.06);
-    color: white;
-    font-weight: bold;
-    transition: 0.2s;
+    background: rgba(255,255,255,.06);
 }
 
 .secondary-button:hover {
-    background: rgba(255, 255, 255, 0.13);
+    background: rgba(255,255,255,.13);
 }
 
 .gold-button {
-    background: linear-gradient(120deg, #b77b17, #ffcf58);
-    color: #1b1609;
     border: none;
-    border-radius: 9px;
-    padding: 13px 22px;
-    font-size: 15px;
-    font-weight: bold;
+    background: linear-gradient(120deg,#b77b17,#ffcf58);
+    color: #1b1609;
 }
 
-/* =========================================
-   ホーム画面
-========================================= */
-
-#homePage {
-    padding-top: 45px;
+.info-line {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
+
+/* =====================================
+   ホーム
+===================================== */
+
+#homePage { padding-top: 35px; }
 
 .home-hero {
-    min-height: 330px;
+    min-height: 320px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
+    align-items: center;
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(0, 217, 255, 0.2);
+    text-align: center;
+    border: 1px solid rgba(0,217,255,.2);
     border-radius: 18px;
     background:
-        radial-gradient(circle at 50% 75%, rgba(0, 217, 255, 0.18), transparent 35%),
-        linear-gradient(130deg, #101f35, #08101e);
+        radial-gradient(circle at 50% 75%,rgba(0,217,255,.18),transparent 35%),
+        linear-gradient(130deg,#101f35,#08101e);
 }
 
 .home-hero::before,
@@ -204,7 +195,7 @@ button:disabled {
     position: absolute;
     width: 330px;
     height: 330px;
-    border: 1px solid rgba(0, 217, 255, 0.13);
+    border: 1px solid rgba(0,217,255,.13);
     border-radius: 50%;
     animation: orbit 18s linear infinite;
 }
@@ -216,77 +207,70 @@ button:disabled {
 }
 
 @keyframes orbit {
-    from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
 }
 
 .logo-mark {
-    position: relative;
     z-index: 1;
-    font-size: clamp(54px, 12vw, 100px);
+    font-size: clamp(54px,12vw,100px);
     line-height: 1;
     font-weight: 1000;
     font-style: italic;
     letter-spacing: 8px;
     color: #eaf9ff;
-    text-shadow:
-        0 0 8px #00d9ff,
-        0 0 25px rgba(0, 217, 255, 0.7),
-        4px 5px 0 #07517c;
+    text-shadow: 0 0 8px #00d9ff,0 0 25px rgba(0,217,255,.7),4px 5px 0 #07517c;
 }
 
-.logo-mark span {
-    color: var(--cyan);
-}
+.logo-mark span { color: var(--cyan); }
 
 .logo-subtitle {
     z-index: 1;
     margin-top: 18px;
     color: #9fbad3;
-    letter-spacing: 7px;
-    font-size: 13px;
+    letter-spacing: 5px;
+    font-size: 12px;
 }
 
 .version-label {
     position: absolute;
     right: 18px;
-    bottom: 15px;
+    bottom: 14px;
     color: #7890aa;
     font-size: 12px;
 }
 
 .home-menu {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin-top: 25px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+    margin-top: 23px;
 }
 
 .menu-button {
-    min-height: 125px;
-    text-align: left;
-    padding: 22px 25px;
+    min-height: 120px;
     position: relative;
     overflow: hidden;
-    border: 1px solid rgba(0, 217, 255, 0.28);
+    padding: 21px 24px;
+    text-align: left;
+    border: 1px solid rgba(0,217,255,.28);
     border-radius: 13px;
-    background: linear-gradient(130deg, #182b43, #101b2b);
-    transition: 0.25s;
+    background: linear-gradient(130deg,#182b43,#101b2b);
+    transition: .25s;
 }
 
 .menu-button:hover {
     transform: translateY(-4px);
     border-color: var(--cyan);
-    box-shadow: 0 10px 30px rgba(0, 217, 255, 0.13);
+    box-shadow: 0 10px 30px rgba(0,217,255,.13);
 }
 
-.menu-button .menu-jp {
+.menu-jp {
     display: block;
     font-size: 25px;
     font-weight: bold;
 }
 
-.menu-button .menu-en {
+.menu-en {
     display: block;
     margin-top: 7px;
     color: var(--muted);
@@ -297,45 +281,29 @@ button:disabled {
 .menu-icon {
     position: absolute;
     right: 22px;
-    top: 22px;
+    top: 20px;
     font-size: 32px;
-    opacity: 0.6;
+    opacity: .6;
 }
 
-/* =========================================
-   通貨・ステータス
-========================================= */
-
-.currency {
-    color: var(--gold);
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.info-line {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-/* =========================================
-   ガチャ画面
-========================================= */
+/* =====================================
+   ガチャ
+===================================== */
 
 .gacha-banner {
-    text-align: center;
     padding: 25px 12px;
+    text-align: center;
     border-radius: 14px;
-    border: 1px solid rgba(255, 200, 87, 0.3);
+    border: 1px solid rgba(255,200,87,.3);
     background:
-        radial-gradient(circle at 50% 50%, rgba(255, 194, 64, 0.15), transparent 55%),
-        linear-gradient(120deg, #251d19, #171a2b);
+        radial-gradient(circle at 50% 50%,rgba(255,194,64,.15),transparent 55%),
+        linear-gradient(120deg,#251d19,#171a2b);
 }
 
 .gacha-banner h2 {
     color: var(--gold);
-    font-size: 27px;
-    letter-spacing: 4px;
+    font-size: 26px;
+    letter-spacing: 3px;
     margin: 0 0 10px;
 }
 
@@ -349,72 +317,113 @@ button:disabled {
 
 .gacha-price-card {
     min-width: 220px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 200, 87, 0.25);
-    border-radius: 12px;
     padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,200,87,.25);
+    background: rgba(0,0,0,.2);
 }
 
-.gacha-price-card h3 {
-    margin: 0 0 8px;
-}
-
+.gacha-price-card h3 { margin: 0 0 8px; }
 .gacha-price-card p {
     color: var(--gold);
-    margin: 0 0 15px;
     font-size: 19px;
     font-weight: bold;
 }
 
-/* =========================================
-   ガチャ演出オーバーレイ
-========================================= */
+/* =====================================
+   ゲーム内確認モーダル
+===================================== */
+
+.app-modal {
+    display: none;
+    position: fixed;
+    z-index: 900;
+    inset: 0;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(5px);
+}
+
+.app-modal.show { display: flex; }
+
+.modal-card {
+    width: min(430px,100%);
+    padding: 24px;
+    border: 1px solid rgba(0,217,255,.45);
+    border-radius: 14px;
+    background: linear-gradient(145deg,#1c3049,#0b1422);
+    box-shadow: 0 0 35px rgba(0,217,255,.15);
+    animation: modalIn .22s ease-out;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(15px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-card h2 {
+    margin: 0 0 13px;
+    color: var(--cyan);
+}
+
+.modal-message {
+    color: #c0d1e2;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+/* =====================================
+   ガチャ演出
+===================================== */
 
 .gacha-overlay {
-    position: fixed;
-    z-index: 500;
-    inset: 0;
     display: none;
+    position: fixed;
+    z-index: 800;
+    inset: 0;
     align-items: center;
     justify-content: center;
     overflow-y: auto;
-    padding: 25px 15px;
+    padding: 20px 12px;
     background:
-        radial-gradient(circle at center, rgba(0, 123, 255, 0.35), transparent 48%),
-        rgba(2, 5, 13, 0.97);
+        radial-gradient(circle at center,rgba(0,123,255,.35),transparent 48%),
+        rgba(2,5,13,.97);
 }
 
-.gacha-overlay.show {
-    display: flex;
-}
+.gacha-overlay.show { display: flex; }
 
 .gacha-stage {
-    width: min(900px, 100%);
+    width: min(900px,100%);
     text-align: center;
-    position: relative;
-    padding: 25px 10px;
+    padding: 20px 10px;
 }
 
 .gacha-stage h2 {
     color: white;
-    font-size: clamp(26px, 5vw, 42px);
-    letter-spacing: 5px;
+    font-size: clamp(25px,5vw,40px);
+    letter-spacing: 4px;
     text-shadow: 0 0 20px var(--cyan);
 }
 
 .gacha-energy {
-    width: 180px;
-    height: 180px;
-    margin: 40px auto;
+    width: 170px;
+    height: 170px;
+    margin: 38px auto;
     position: relative;
     border-radius: 50%;
-    background:
-        radial-gradient(circle, #ffffff 0%, #a5f6ff 9%, #00d9ff 25%, #1266ff 48%, transparent 70%);
-    box-shadow:
-        0 0 30px #00d9ff,
-        0 0 90px #1266ff,
-        0 0 160px rgba(0, 217, 255, 0.65);
-    animation: energyPulse 0.8s ease-in-out infinite alternate;
+    background: radial-gradient(circle,#fff 0%,#a5f6ff 9%,#00d9ff 25%,#1266ff 48%,transparent 70%);
+    box-shadow: 0 0 30px #00d9ff,0 0 90px #1266ff,0 0 160px rgba(0,217,255,.65);
+    animation: energyPulse .8s ease-in-out infinite alternate;
 }
 
 .gacha-energy::before,
@@ -422,7 +431,7 @@ button:disabled {
     content: "";
     position: absolute;
     inset: -35px;
-    border: 4px solid rgba(0, 217, 255, 0.75);
+    border: 4px solid rgba(0,217,255,.75);
     border-radius: 50%;
     transform: rotateX(65deg);
     animation: energyRing 2s linear infinite;
@@ -430,109 +439,95 @@ button:disabled {
 
 .gacha-energy::after {
     inset: -60px;
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: rgba(255,255,255,.5);
     animation-duration: 3s;
     animation-direction: reverse;
 }
 
 @keyframes energyPulse {
-    from { transform: scale(0.85); filter: brightness(0.8); }
+    from { transform: scale(.85); filter: brightness(.8); }
     to { transform: scale(1.12); filter: brightness(1.5); }
 }
 
 @keyframes energyRing {
-    from { transform: rotateX(65deg) rotateZ(0deg); }
+    from { transform: rotateX(65deg) rotateZ(0); }
     to { transform: rotateX(65deg) rotateZ(360deg); }
 }
 
 .gacha-charge {
-    font-size: 15px;
     color: #b9edff;
+    font-size: 15px;
     letter-spacing: 4px;
-    animation: blink 0.6s infinite alternate;
+    animation: blink .6s infinite alternate;
 }
 
 @keyframes blink {
-    from { opacity: 0.4; }
+    from { opacity: .4; }
     to { opacity: 1; }
 }
 
 .gacha-skip {
     margin-top: 20px;
-    background: rgba(255, 255, 255, 0.09);
-    color: #dcefff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 7px;
     padding: 9px 17px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 7px;
+    background: rgba(255,255,255,.09);
 }
 
 .gacha-results {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 13px;
-    margin: 25px auto;
+    grid-template-columns: repeat(auto-fit,minmax(135px,1fr));
+    gap: 12px;
     max-width: 850px;
+    margin: 24px auto;
 }
 
 .gacha-card {
-    padding: 18px 10px;
-    min-height: 160px;
+    min-height: 150px;
+    padding: 15px 9px;
     border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: linear-gradient(145deg, #1c2b43, #0b1322);
+    border: 1px solid rgba(255,255,255,.25);
+    background: linear-gradient(145deg,#1c2b43,#0b1322);
     opacity: 0;
-    transform: translateY(35px) scale(0.75);
-    animation: cardReveal 0.55s cubic-bezier(.15, .8, .3, 1.2) forwards;
-    animation-delay: var(--delay, 0s);
+    transform: translateY(35px) scale(.75);
+    animation: cardReveal .55s cubic-bezier(.15,.8,.3,1.2) forwards;
+    animation-delay: var(--delay,0s);
 }
 
 @keyframes cardReveal {
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.gacha-card .card-icon {
-    font-size: 35px;
-    margin: 5px 0 13px;
-    filter: drop-shadow(0 0 8px currentColor);
+.card-icon {
+    font-size: 33px;
+    margin: 5px 0 12px;
 }
 
-.gacha-card .card-name {
+.card-name {
+    font-size: 13px;
     font-weight: bold;
-    font-size: 14px;
     line-height: 1.5;
 }
 
-.gacha-card .card-slot {
+.card-slot {
     color: #a3b7cf;
     font-size: 11px;
-    margin-top: 8px;
+    margin-top: 7px;
 }
 
-.rarity-N {
-    border-color: #8797a8;
-}
-
+.rarity-N { border-color: #8797a8; }
 .rarity-R {
     border-color: #3c9cff;
-    box-shadow: inset 0 0 20px rgba(60, 156, 255, 0.1);
+    box-shadow: inset 0 0 20px rgba(60,156,255,.1);
 }
-
 .rarity-SR {
     border-color: #c06aff;
-    box-shadow: inset 0 0 28px rgba(192, 106, 255, 0.18);
+    box-shadow: inset 0 0 28px rgba(192,106,255,.18);
 }
-
 .rarity-SSR {
     border-color: #ffd35f;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 211, 95, 0.3), transparent 65%),
-        linear-gradient(145deg, #49371b, #141321);
-    box-shadow:
-        0 0 20px rgba(255, 211, 95, 0.25),
-        inset 0 0 25px rgba(255, 211, 95, 0.14);
+    background: radial-gradient(circle at 50% 0%,rgba(255,211,95,.3),transparent 65%),linear-gradient(145deg,#49371b,#141321);
+    box-shadow: 0 0 20px rgba(255,211,95,.25),inset 0 0 25px rgba(255,211,95,.14);
 }
 
 .rarity-text-N { color: #c8d4df; }
@@ -540,19 +535,19 @@ button:disabled {
 .rarity-text-SR { color: #d39aff; }
 .rarity-text-SSR { color: #ffdc77; }
 
-/* =========================================
-   カスタマイズ画面
-========================================= */
+/* =====================================
+   カスタマイズ
+===================================== */
 
 .custom-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 18px;
 }
 
 .slot-list {
     display: grid;
-    gap: 10px;
+    gap: 9px;
 }
 
 .slot-row {
@@ -563,14 +558,13 @@ button:disabled {
     text-align: left;
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 13px 15px;
-    background: rgba(255, 255, 255, 0.04);
-    transition: 0.2s;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.04);
 }
 
 .slot-row:hover {
     border-color: var(--cyan);
-    background: rgba(0, 217, 255, 0.08);
+    background: rgba(0,217,255,.08);
 }
 
 .slot-name {
@@ -579,8 +573,8 @@ button:disabled {
 }
 
 .slot-part {
-    font-weight: bold;
     margin-top: 4px;
+    font-weight: bold;
 }
 
 .slot-arrow {
@@ -590,14 +584,14 @@ button:disabled {
 
 .stat-list {
     display: grid;
-    gap: 14px;
+    gap: 13px;
 }
 
 .stat-row {
     display: grid;
-    grid-template-columns: 70px 1fr 45px;
+    grid-template-columns: 65px 1fr 42px;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     font-size: 13px;
 }
 
@@ -611,188 +605,183 @@ button:disabled {
 .stat-fill {
     height: 100%;
     border-radius: 10px;
-    background: linear-gradient(90deg, #087fdc, #00d9ff);
+    background: linear-gradient(90deg,#087fdc,#00d9ff);
 }
 
 .inventory-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    grid-template-columns: repeat(auto-fill,minmax(145px,1fr));
     gap: 10px;
 }
 
 .inventory-item {
-    padding: 13px;
+    padding: 12px;
     border: 1px solid var(--border);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(255,255,255,.04);
 }
 
-.inventory-item .item-icon {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
+.item-icon { font-size: 25px; margin-bottom: 7px; }
+.item-name { font-weight: bold; font-size: 13px; }
+.item-count { color: var(--muted); font-size: 11px; margin-top: 6px; }
 
-.inventory-item .item-name {
-    font-weight: bold;
-    font-size: 13px;
-}
-
-.inventory-item .item-count {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 6px;
-}
-
-/* =========================================
-   パーツ選択モーダル
-========================================= */
-
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 400;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    background: rgba(0, 0, 0, 0.82);
-}
-
-.modal.show {
-    display: flex;
-}
-
-.modal-box {
-    width: min(550px, 100%);
-    max-height: 85vh;
-    overflow-y: auto;
-    background: #111e30;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-}
-
-.modal-box h2 {
-    color: var(--cyan);
-    margin-top: 0;
-}
+/* =====================================
+   パーツ選択
+===================================== */
 
 .picker-list {
     display: grid;
-    gap: 9px;
+    gap: 8px;
+    max-height: 55vh;
+    overflow-y: auto;
 }
 
 .picker-item {
+    width: 100%;
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 10px;
     text-align: left;
-    width: 100%;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255,255,255,.05);
     padding: 12px;
 }
 
 .picker-item:hover {
     border-color: var(--cyan);
-    background: rgba(0, 217, 255, 0.1);
+    background: rgba(0,217,255,.1);
 }
 
-.picker-item small {
-    color: var(--muted);
+.picker-item small { color: var(--muted); }
+
+/* =====================================
+   ストーリー
+===================================== */
+
+.story-card {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    background: linear-gradient(130deg,#1c3049,#101a2b);
 }
 
-/* =========================================
-   バトル画面
-========================================= */
+.story-card h2 { color: var(--cyan); }
+.story-card p { color: #b4c7da; line-height: 1.8; }
+
+/* =====================================
+   バトル画面：スクロールなし
+===================================== */
+
+#battlePage.active {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    padding: 65px 12px 8px;
+}
+
+#battlePage .page-title {
+    flex: 0 0 auto;
+    font-size: clamp(21px,3vw,29px);
+    margin: 0 0 3px;
+}
 
 .battle-header {
+    flex: 0 0 auto;
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 15px;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 27px;
+    margin-bottom: 6px;
 }
 
 .battle-status {
     color: var(--cyan);
+    font-size: 13px;
     font-weight: bold;
-    letter-spacing: 1px;
-    min-height: 24px;
+}
+
+.battle-detail {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: right;
 }
 
 .arena {
+    flex: 1 1 auto;
+    min-height: 150px;
     position: relative;
-    min-height: 340px;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    padding: 25px 15px;
+    gap: 8px;
+    padding: 8px 10px;
     overflow: hidden;
-    border: 1px solid rgba(0, 217, 255, 0.3);
-    border-radius: 14px;
+    border: 1px solid rgba(0,217,255,.3);
+    border-radius: 13px;
     background:
-        linear-gradient(180deg, rgba(7, 21, 39, 0.2), rgba(3, 9, 19, 0.95)),
-        repeating-linear-gradient(90deg, transparent 0 49px, rgba(0, 217, 255, 0.05) 50px);
+        linear-gradient(180deg,rgba(7,21,39,.2),rgba(3,9,19,.95)),
+        repeating-linear-gradient(90deg,transparent 0 49px,rgba(0,217,255,.05) 50px);
 }
 
 .arena::before {
     content: "";
     position: absolute;
-    bottom: 55px;
+    bottom: 45px;
     left: 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(0, 217, 255, 0.6), transparent);
-    box-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+    background: linear-gradient(90deg,transparent,rgba(0,217,255,.6),transparent);
+    box-shadow: 0 0 20px rgba(0,217,255,.3);
 }
 
 .arena-side {
     position: relative;
     z-index: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    min-width: 0;
-}
-
-.robot-name {
-    margin-top: 8px;
-    font-weight: bold;
-    font-size: 15px;
 }
 
 .robot-side-label {
-    font-size: 11px;
     color: var(--muted);
+    font-size: 10px;
     letter-spacing: 2px;
 }
 
+.robot-name {
+    margin-top: 2px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
 .mech-drawing {
-    width: 150px;
-    height: 185px;
+    width: 120px;
+    height: 145px;
     position: relative;
     transform-origin: center bottom;
-    filter: drop-shadow(0 0 13px rgba(0, 217, 255, 0.25));
+    filter: drop-shadow(0 0 13px rgba(0,217,255,.25));
 }
 
 .enemy-mech {
-    filter: drop-shadow(0 0 13px rgba(255, 70, 93, 0.25));
+    filter: drop-shadow(0 0 13px rgba(255,70,93,.25));
     transform: scaleX(-1);
 }
 
 .mech-head {
     position: absolute;
-    top: 4px;
-    left: 51px;
-    width: 49px;
-    height: 36px;
-    border-radius: 12px 12px 6px 6px;
-    background: linear-gradient(140deg, #e2f5ff, #58758f);
+    top: 2px;
+    left: 41px;
+    width: 39px;
+    height: 29px;
+    border-radius: 10px 10px 5px 5px;
+    background: linear-gradient(140deg,#e2f5ff,#58758f);
     border: 3px solid #8ab5d2;
     z-index: 3;
 }
@@ -800,10 +789,10 @@ button:disabled {
 .mech-head::before {
     content: "";
     position: absolute;
-    left: 6px;
-    top: 12px;
-    width: 31px;
-    height: 7px;
+    left: 4px;
+    top: 9px;
+    width: 25px;
+    height: 6px;
     border-radius: 4px;
     background: #00eaff;
     box-shadow: 0 0 13px #00d9ff;
@@ -812,174 +801,188 @@ button:disabled {
 .mech-head::after {
     content: "";
     position: absolute;
-    top: -8px;
-    left: 17px;
-    width: 10px;
-    height: 8px;
+    top: -7px;
+    left: 13px;
+    width: 8px;
+    height: 7px;
     background: #8ab5d2;
 }
 
 .mech-body {
     position: absolute;
-    left: 37px;
-    top: 42px;
-    width: 77px;
-    height: 77px;
+    left: 30px;
+    top: 35px;
+    width: 60px;
+    height: 61px;
     border: 4px solid #7d9ab2;
-    border-radius: 14px 14px 18px 18px;
-    background: linear-gradient(120deg, #d9eafa, #547087);
+    border-radius: 12px 12px 15px 15px;
+    background: linear-gradient(120deg,#d9eafa,#547087);
     z-index: 2;
 }
 
 .mech-body::before {
     content: "";
     position: absolute;
-    left: 20px;
-    top: 17px;
-    width: 28px;
-    height: 25px;
-    border-radius: 6px;
+    left: 14px;
+    top: 13px;
+    width: 23px;
+    height: 20px;
+    border-radius: 5px;
     background: #087fae;
     border: 2px solid #5beaff;
-    box-shadow: 0 0 13px rgba(0, 217, 255, 0.5);
+    box-shadow: 0 0 13px rgba(0,217,255,.5);
 }
 
 .mech-arm {
     position: absolute;
-    top: 54px;
-    width: 27px;
-    height: 72px;
-    border-radius: 10px;
-    background: linear-gradient(120deg, #e4f3ff, #5c7891);
+    top: 44px;
+    width: 22px;
+    height: 56px;
+    border-radius: 9px;
+    background: linear-gradient(120deg,#e4f3ff,#5c7891);
     border: 3px solid #8aa6bb;
     z-index: 1;
 }
 
-.mech-arm.left {
-    left: 10px;
-    transform: rotate(10deg);
-}
-
-.mech-arm.right {
-    right: 10px;
-    transform: rotate(-10deg);
-}
+.mech-arm.left { left: 8px; transform: rotate(10deg); }
+.mech-arm.right { right: 8px; transform: rotate(-10deg); }
 
 .mech-leg {
     position: absolute;
-    top: 113px;
-    width: 31px;
-    height: 62px;
-    border-radius: 5px 5px 11px 11px;
-    background: linear-gradient(120deg, #dbeaf6, #496178);
+    top: 91px;
+    width: 25px;
+    height: 51px;
+    border-radius: 5px 5px 10px 10px;
+    background: linear-gradient(120deg,#dbeaf6,#496178);
     border: 3px solid #7f99af;
     z-index: 1;
 }
 
-.mech-leg.left {
-    left: 40px;
-    transform: rotate(4deg);
-}
-
-.mech-leg.right {
-    right: 40px;
-    transform: rotate(-4deg);
-}
+.mech-leg.left { left: 32px; transform: rotate(4deg); }
+.mech-leg.right { right: 32px; transform: rotate(-4deg); }
 
 .enemy-mech .mech-head,
 .enemy-mech .mech-body,
 .enemy-mech .mech-arm,
 .enemy-mech .mech-leg {
     border-color: #9a6674;
-    background-image: linear-gradient(120deg, #e7d9e0, #704253);
+    background-image: linear-gradient(120deg,#e7d9e0,#704253);
 }
 
 .enemy-mech .mech-head::before,
 .enemy-mech .mech-body::before {
     background: #ff244e;
     border-color: #ff91a3;
-    box-shadow: 0 0 13px rgba(255, 36, 78, 0.8);
+    box-shadow: 0 0 13px rgba(255,36,78,.8);
 }
 
-/* 攻撃時のロボット演出 */
-
 .mech-drawing.attack {
-    animation: mechAttack 0.65s ease-in-out;
+    animation: mechAttack .65s ease-in-out;
 }
 
 @keyframes mechAttack {
     0% { transform: translateX(0) scale(1); }
-    25% { transform: translateX(18px) scale(1.08); }
-    55% { transform: translateX(34px) scale(1.12); }
+    30% { transform: translateX(15px) scale(1.1); }
+    60% { transform: translateX(27px) scale(1.12); }
     100% { transform: translateX(0) scale(1); }
 }
 
 .enemy-mech.attack {
-    animation: enemyAttack 0.65s ease-in-out;
+    animation: enemyAttack .65s ease-in-out;
 }
 
 @keyframes enemyAttack {
     0% { transform: scaleX(-1) translateX(0) scale(1); }
-    25% { transform: scaleX(-1) translateX(18px) scale(1.08); }
-    55% { transform: scaleX(-1) translateX(34px) scale(1.12); }
+    30% { transform: scaleX(-1) translateX(15px) scale(1.1); }
+    60% { transform: scaleX(-1) translateX(27px) scale(1.12); }
     100% { transform: scaleX(-1) translateX(0) scale(1); }
 }
 
 .mech-drawing.hit {
-    animation: mechHit 0.48s ease-in-out;
+    animation: mechHit .48s ease-in-out;
 }
 
 @keyframes mechHit {
-    0%, 100% { filter: brightness(1); }
-    20% { filter: brightness(3) sepia(1) saturate(5); transform: translateX(-9px); }
-    45% { filter: brightness(1.6); transform: translateX(9px); }
-    70% { transform: translateX(-5px); }
+    0%,100% { filter: brightness(1); }
+    20% { filter: brightness(3) sepia(1) saturate(5); transform: translateX(-8px); }
+    45% { filter: brightness(1.6); transform: translateX(8px); }
+    70% { transform: translateX(-4px); }
 }
 
 .mech-drawing.telegraph {
-    animation: telegraph 0.5s ease-in-out infinite alternate;
+    animation: telegraph .5s ease-in-out infinite alternate;
 }
 
 @keyframes telegraph {
     from { filter: brightness(1); }
-    to { filter: brightness(1.7) drop-shadow(0 0 20px #ff465d); }
+    to { filter: brightness(1.8) drop-shadow(0 0 20px #ff465d); }
 }
 
 .arena.screen-shake {
-    animation: screenShake 0.38s ease-in-out;
+    animation: screenShake .38s ease-in-out;
 }
 
 @keyframes screenShake {
-    0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-9px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-6px); }
-    80% { transform: translateX(5px); }
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(4px); }
+}
+
+.hp-area {
+    width: min(240px,100%);
+    margin-top: 5px;
+}
+
+.hp-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+    font-size: 10px;
+}
+
+.hp-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 10px;
+    background: #3b2835;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.18);
+}
+
+.hp-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,#28bd7f,#7cffae);
+    transition: width .65s ease;
+}
+
+.enemy-hp-fill {
+    background: linear-gradient(90deg,#e22e54,#ff8b8b);
 }
 
 .impact-burst {
     position: absolute;
-    top: 27%;
+    top: 35%;
     left: 50%;
-    width: 20px;
-    height: 20px;
-    transform: translate(-50%, -50%) scale(0);
+    width: 15px;
+    height: 15px;
+    transform: translate(-50%,-50%) scale(0);
     border-radius: 50%;
     background: white;
-    box-shadow:
-        0 0 20px 12px rgba(0, 217, 255, 0.9),
-        0 0 55px 30px rgba(0, 132, 255, 0.5);
+    box-shadow: 0 0 20px 12px rgba(0,217,255,.9),0 0 55px 30px rgba(0,132,255,.5);
     pointer-events: none;
 }
 
 .impact-burst.active {
-    animation: impactBurst 0.55s ease-out forwards;
+    animation: impactBurst .55s ease-out forwards;
 }
 
 @keyframes impactBurst {
-    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-    45% { transform: translate(-50%, -50%) scale(5); opacity: 0.95; }
-    100% { transform: translate(-50%, -50%) scale(8); opacity: 0; }
+    0% { transform: translate(-50%,-50%) scale(0); opacity: 1; }
+    45% { transform: translate(-50%,-50%) scale(5); opacity: .95; }
+    100% { transform: translate(-50%,-50%) scale(8); opacity: 0; }
 }
 
 .damage-number {
@@ -989,120 +992,130 @@ button:disabled {
     left: 50%;
     transform: translateX(-50%);
     color: #fff;
-    font-size: clamp(35px, 6vw, 58px);
+    font-size: clamp(30px,5vw,48px);
     font-weight: 1000;
     font-style: italic;
-    text-shadow:
-        0 0 5px #fff,
-        0 0 16px #00d9ff,
-        3px 4px 0 #07517c;
+    text-shadow: 0 0 5px #fff,0 0 16px #00d9ff,3px 4px 0 #07517c;
     pointer-events: none;
-    animation: damagePop 1s ease-out forwards;
+    animation: damagePop 1.1s ease-out forwards;
+    white-space: nowrap;
 }
 
 .damage-number.critical {
     color: #ffe18a;
-    font-size: clamp(43px, 7vw, 72px);
-    text-shadow:
-        0 0 8px white,
-        0 0 24px #ff9e23,
-        3px 4px 0 #8d3500;
+    font-size: clamp(38px,6vw,60px);
+    text-shadow: 0 0 8px white,0 0 24px #ff9e23,3px 4px 0 #8d3500;
+}
+
+.damage-number.miss {
+    color: #bdc9d6;
+    font-size: 30px;
+    text-shadow: 0 0 8px #71859a;
 }
 
 @keyframes damagePop {
-    0% { opacity: 0; transform: translate(-50%, 25px) scale(0.5); }
-    18% { opacity: 1; transform: translate(-50%, -10px) scale(1.35); }
-    35% { transform: translate(-50%, -18px) scale(1); }
-    100% { opacity: 0; transform: translate(-50%, -58px) scale(0.9); }
+    0% { opacity: 0; transform: translate(-50%,25px) scale(.5); }
+    18% { opacity: 1; transform: translate(-50%,-10px) scale(1.35); }
+    35% { transform: translate(-50%,-18px) scale(1); }
+    100% { opacity: 0; transform: translate(-50%,-58px) scale(.9); }
 }
 
-.hp-area {
-    width: min(270px, 100%);
-    margin-top: 12px;
-}
-
-.hp-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-.hp-track {
-    width: 100%;
-    height: 12px;
-    border-radius: 10px;
-    background: #3b2835;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-}
-
-.hp-fill {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, #28bd7f, #7cffae);
-    transition: width 0.65s ease;
-}
-
-.enemy-hp-fill {
-    background: linear-gradient(90deg, #e22e54, #ff8b8b);
-}
+/* =====================================
+   バトル操作パネル
+===================================== */
 
 .battle-controls {
-    margin-top: 18px;
+    flex: 0 0 auto;
+    margin-top: 7px;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 7px;
+}
+
+.weapon-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 34px;
+}
+
+.control-label {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: bold;
 }
 
 .weapon-switches {
+    min-width: 0;
+    flex: 1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
 .weapon-switch {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 5px;
     border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 8px;
-    padding: 9px 13px;
-    font-size: 13px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.05);
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .weapon-switch.selected {
     border-color: var(--cyan);
-    background: rgba(0, 217, 255, 0.15);
+    background: rgba(0,217,255,.15);
     color: var(--cyan);
 }
 
 .skill-list {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
 }
 
 .skill-button {
-    min-height: 75px;
-    border: 1px solid rgba(0, 217, 255, 0.35);
-    border-radius: 9px;
-    background: linear-gradient(145deg, #182d47, #101a2b);
-    padding: 10px;
+    min-width: 0;
+    min-height: 66px;
+    padding: 7px 6px;
     text-align: left;
-    transition: 0.2s;
+    border: 1px solid rgba(0,217,255,.35);
+    border-radius: 8px;
+    background: linear-gradient(145deg,#182d47,#101a2b);
+    transition: .2s;
 }
 
 .skill-button:hover:not(:disabled) {
     border-color: var(--cyan);
-    background: rgba(0, 217, 255, 0.14);
+    background: rgba(0,217,255,.14);
 }
 
-.skill-button strong {
+.skill-name {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: bold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
-.skill-button small {
-    color: var(--muted);
+.skill-damage {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.skill-accuracy {
+    display: block;
+    color: #92cfff;
+    font-size: 10px;
+    margin-top: 2px;
 }
 
 .battle-result {
@@ -1112,71 +1125,47 @@ button:disabled {
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    background: rgba(2, 7, 15, 0.88);
+    padding: 18px;
+    background: rgba(2,7,15,.9);
     text-align: center;
 }
 
-.battle-result.show {
-    display: flex;
-}
+.battle-result.show { display: flex; }
 
 .result-box {
-    width: min(440px, 100%);
+    width: min(420px,100%);
+    padding: 25px 18px;
     border: 1px solid var(--gold);
     border-radius: 14px;
-    padding: 30px 20px;
-    background: linear-gradient(145deg, #202c42, #0b1220);
-    box-shadow: 0 0 35px rgba(255, 200, 87, 0.15);
+    background: linear-gradient(145deg,#202c42,#0b1220);
+    box-shadow: 0 0 35px rgba(255,200,87,.15);
 }
 
 .result-box h2 {
     color: var(--gold);
-    font-size: 32px;
-    margin: 0 0 15px;
+    font-size: 30px;
+    margin: 0 0 13px;
 }
 
-/* =========================================
-   ストーリー画面
-========================================= */
-
-.story-card {
-    padding: 25px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    margin-bottom: 15px;
-    background: linear-gradient(130deg, #1c3049, #101a2b);
-}
-
-.story-card h2 {
-    color: var(--cyan);
-    margin-top: 0;
-}
-
-.story-card p {
-    color: #b4c7da;
-    line-height: 1.8;
-}
-
-/* =========================================
+/* =====================================
    通知
-========================================= */
+===================================== */
 
 .toast {
     position: fixed;
-    z-index: 800;
-    bottom: 25px;
+    z-index: 950;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
     opacity: 0;
     pointer-events: none;
-    background: rgba(14, 32, 53, 0.97);
-    color: white;
+    background: rgba(14,32,53,.97);
     border: 1px solid var(--cyan);
     border-radius: 8px;
-    padding: 12px 20px;
-    box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
-    transition: 0.25s;
+    padding: 11px 18px;
+    box-shadow: 0 0 20px rgba(0,217,255,.2);
+    transition: .25s;
+    font-size: 13px;
 }
 
 .toast.show {
@@ -1184,77 +1173,94 @@ button:disabled {
     transform: translateX(-50%) translateY(0);
 }
 
-/* =========================================
-   レスポンシブ
-========================================= */
+/* =====================================
+   スマートフォン
+===================================== */
 
-@media (max-width: 700px) {
-    .home-menu {
-        grid-template-columns: 1fr;
-    }
-
-    .custom-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .arena {
-        min-height: 300px;
-        padding: 15px 5px;
-    }
-
-    .mech-drawing {
-        transform: scale(0.82);
-        transform-origin: center bottom;
-        margin-bottom: -25px;
-    }
-
-    .enemy-mech {
-        transform: scaleX(-1) scale(0.82);
-    }
-
-    .enemy-mech.attack {
-        animation: none;
-    }
-
-    .skill-list {
-        grid-template-columns: 1fr;
-    }
-
-    .skill-button {
-        min-height: 57px;
-    }
-
-    .topbar {
-        padding: 10px 12px;
-    }
-
-    .home-back {
-        padding: 9px 12px;
-        font-size: 12px;
-    }
-
-    .topbar-info {
-        font-size: 12px;
-    }
+@media (max-width:700px) {
+    .home-menu { grid-template-columns: 1fr; }
+    .custom-layout { grid-template-columns: 1fr; }
 
     .page {
         padding-left: 12px;
         padding-right: 12px;
     }
+
+    .topbar { padding: 8px 10px; }
+
+    .home-back {
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .topbar-info { font-size: 12px; }
+
+    .gacha-price-card { min-width: min(220px,100%); }
+
+    #battlePage.active {
+        padding: 62px 7px 6px;
+    }
+
+    #battlePage .page-title {
+        font-size: 21px;
+    }
+
+    .battle-header { min-height: 25px; }
+    .battle-status { font-size: 11px; }
+    .battle-detail { font-size: 9px; }
+
+    .arena {
+        min-height: 140px;
+        padding: 5px 3px;
+        gap: 3px;
+    }
+
+    .mech-drawing {
+        transform: scale(.82);
+        margin-bottom: -20px;
+    }
+
+    .enemy-mech { transform: scaleX(-1) scale(.82); }
+
+    .robot-name { font-size: 11px; }
+    .hp-area { width: 96%; }
+    .hp-label { font-size: 9px; }
+
+    .weapon-area { gap: 5px; }
+    .control-label { font-size: 9px; }
+    .weapon-switch { font-size: 9px; padding: 7px 3px; }
+
+    .skill-list { gap: 4px; }
+
+    .skill-button {
+        min-height: 62px;
+        padding: 6px 4px;
+    }
+
+    .skill-name { font-size: 9px; }
+    .skill-damage,.skill-accuracy { font-size: 9px; }
+
+    .battle-controls { gap: 5px; }
 }
 
+@media (max-height:650px) {
+    #battlePage.active { padding-top: 60px; }
+    #battlePage .page-title { margin-bottom: 0; font-size: 20px; }
+    .battle-header { min-height: 22px; margin-bottom: 3px; }
+    .arena { min-height: 125px; }
+    .mech-drawing { transform: scale(.72); margin-bottom: -35px; }
+    .enemy-mech { transform: scaleX(-1) scale(.72); }
+    .skill-button { min-height: 55px; }
+    .battle-controls { margin-top: 4px; gap: 4px; }
+}
 </style>
 </head>
 
 <body>
 
-<!-- =========================================
-     共通ヘッダー
-========================================= -->
-
+<!-- 共通ヘッダー -->
 <header class="topbar hidden" id="topbar">
     <button class="home-back" onclick="goHome()">← ホームに戻る</button>
-
     <div class="topbar-info">
         <span>IN-GOT</span>
         <span class="currency" id="topIngot">300</span>
@@ -1262,20 +1268,16 @@ button:disabled {
 </header>
 
 
-<!-- =========================================
-     ホーム画面
-========================================= -->
-
+<!-- ホーム -->
 <main id="homePage" class="page active">
 
     <section class="home-hero">
         <div class="logo-mark">MECH<span>X</span></div>
         <div class="logo-subtitle">MACHINE EXPLORATION & COMBAT</div>
-        <div class="version-label">VERSION 1.1.0</div>
+        <div class="version-label">VERSION 1.2.0</div>
     </section>
 
     <section class="home-menu">
-
         <button class="menu-button" onclick="openBattleMenu()">
             <span class="menu-jp">対戦</span>
             <span class="menu-en">BATTLE</span>
@@ -1299,7 +1301,6 @@ button:disabled {
             <span class="menu-en">PARTS GACHA</span>
             <span class="menu-icon">✦</span>
         </button>
-
     </section>
 
     <div class="panel" style="margin-top:22px;">
@@ -1308,18 +1309,14 @@ button:disabled {
             <span class="currency">インゴット：<span id="homeIngot">300</span></span>
         </div>
         <p class="info-line" style="margin-bottom:0;">
-            所持ロボット：1機　
-            ／　勝利数：<span id="homeWins">0</span>
+            所持ロボット：1機 ／ 勝利数：<span id="homeWins">0</span>
         </p>
     </div>
 
 </main>
 
 
-<!-- =========================================
-     ガチャ画面
-========================================= -->
-
+<!-- ガチャ -->
 <section id="gachaPage" class="page">
 
     <h1 class="page-title">PARTS GACHA</h1>
@@ -1333,43 +1330,32 @@ button:disabled {
     </div>
 
     <div class="gacha-prices">
-
         <div class="gacha-price-card">
             <h3>単発ガチャ</h3>
             <p>100 インゴット</p>
-            <button class="gold-button" onclick="startGacha(1)">
-                1回引く
-            </button>
+            <button class="gold-button" onclick="startGacha(1)">1回引く</button>
         </div>
 
         <div class="gacha-price-card">
             <h3>11連ガチャ</h3>
             <p>1,000 インゴット</p>
-            <button class="gold-button" onclick="startGacha(11)">
-                11回引く
-            </button>
+            <button class="gold-button" onclick="startGacha(11)">11回引く</button>
         </div>
-
     </div>
 
     <div class="panel" style="margin-top:22px;">
         <h3 style="color:var(--gold);">レアリティ出現率</h3>
+        <p class="info-line">SSR：1% ／ SR：9% ／ R：28% ／ N：62%</p>
         <p class="info-line">
-            SSR：1%　／　SR：9%　／　R：28%　／　N：62%
-        </p>
-        <p class="info-line">
-            ガチャからは頭部、胴体、腕部、脚部、武器のパーツが出現します。
-            同じパーツを入手すると所持数が増えます。
+            ガチャでは初期装備以外のパーツが出現します。
+            初期装備はガチャ・戦闘報酬からは入手しません。
         </p>
     </div>
 
 </section>
 
 
-<!-- =========================================
-     カスタマイズ画面
-========================================= -->
-
+<!-- カスタマイズ -->
 <section id="customPage" class="page">
 
     <h1 class="page-title">CUSTOMIZE</h1>
@@ -1378,23 +1364,21 @@ button:disabled {
 
         <div class="panel">
             <h2 class="section-title" style="margin-top:0;">装備パーツ</h2>
-
             <div class="slot-list" id="slotList"></div>
         </div>
 
         <div class="panel">
             <h2 class="section-title" style="margin-top:0;">機体ステータス</h2>
             <div class="stat-list" id="customStats"></div>
-
-            <p class="info-line" style="margin-top:20px;">
-                パーツの組み合わせによって機体の性能が変化します。
+            <p class="info-line" style="margin-top:18px;">
+                パーツの組み合わせによって機体性能が変化します。
                 特に脚部はスピードに大きく影響します。
             </p>
         </div>
 
     </div>
 
-    <div class="panel" style="margin-top:20px;">
+    <div class="panel" style="margin-top:18px;">
         <h2 class="section-title" style="margin-top:0;">所持パーツ</h2>
         <div class="inventory-grid" id="inventoryGrid"></div>
     </div>
@@ -1402,10 +1386,7 @@ button:disabled {
 </section>
 
 
-<!-- =========================================
-     ストーリー画面
-========================================= -->
-
+<!-- ストーリー -->
 <section id="storyPage" class="page">
 
     <h1 class="page-title">STORY MODE</h1>
@@ -1436,7 +1417,7 @@ button:disabled {
         </button>
     </div>
 
-    <div class="story-card" style="opacity:0.5;">
+    <div class="story-card" style="opacity:.5;">
         <div style="color:var(--muted);font-size:12px;">CHAPTER 02</div>
         <h2>未解放</h2>
         <p>第一章をクリアすると解放されます。</p>
@@ -1445,27 +1426,19 @@ button:disabled {
 </section>
 
 
-<!-- =========================================
-     対戦画面
-========================================= -->
-
+<!-- 対戦 -->
 <section id="battlePage" class="page">
 
     <h1 class="page-title">BATTLE SYSTEM</h1>
 
     <div class="battle-header">
-        <div class="battle-status" id="battleStatus">
-            戦闘準備完了
-        </div>
-        <div class="info-line" id="battleModeLabel">CPU BATTLE</div>
+        <div class="battle-status" id="battleStatus">戦闘準備完了</div>
+        <div class="battle-detail" id="battleDetail">CPU BATTLE</div>
     </div>
 
     <div class="arena" id="arena">
 
-        <!-- プレイヤー側 -->
-
         <div class="arena-side" id="playerSide">
-
             <div class="robot-side-label">PLAYER</div>
 
             <div class="mech-drawing" id="playerMech">
@@ -1482,20 +1455,16 @@ button:disabled {
             <div class="hp-area">
                 <div class="hp-label">
                     <span>PLAYER HP</span>
-                    <span id="playerHpLabel">100 / 100</span>
+                    <span id="playerHpLabel">700 / 700</span>
                 </div>
                 <div class="hp-track">
                     <div class="hp-fill" id="playerHpFill"></div>
                 </div>
             </div>
-
         </div>
 
 
-        <!-- CPU側 -->
-
         <div class="arena-side" id="enemySide">
-
             <div class="robot-side-label">ENEMY</div>
 
             <div class="mech-drawing enemy-mech" id="enemyMech">
@@ -1512,388 +1481,362 @@ button:disabled {
             <div class="hp-area">
                 <div class="hp-label">
                     <span>ENEMY HP</span>
-                    <span id="enemyHpLabel">100 / 100</span>
+                    <span id="enemyHpLabel">750 / 750</span>
                 </div>
                 <div class="hp-track">
                     <div class="hp-fill enemy-hp-fill" id="enemyHpFill"></div>
                 </div>
             </div>
-
         </div>
 
-
         <div class="battle-result" id="battleResult"></div>
-
     </div>
 
 
     <div class="battle-controls">
 
-        <div class="panel">
-            <strong>使用武器を選択</strong>
-            <div class="weapon-switches" id="weaponSwitches" style="margin-top:12px;"></div>
+        <div class="weapon-area">
+            <span class="control-label">武器切替</span>
+            <div class="weapon-switches" id="weaponSwitches"></div>
         </div>
 
-        <div class="panel">
-            <strong>攻撃技を選択</strong>
-            <div class="skill-list" id="skillList" style="margin-top:12px;"></div>
-        </div>
+        <div class="skill-list" id="skillList"></div>
 
     </div>
 
 </section>
 
 
-<!-- =========================================
-     パーツ選択モーダル
-========================================= -->
-
-<div class="modal" id="pickerModal">
-    <div class="modal-box">
+<!-- パーツ選択モーダル -->
+<div class="app-modal" id="pickerModal">
+    <div class="modal-card">
         <h2 id="pickerTitle">パーツ選択</h2>
         <div class="picker-list" id="pickerList"></div>
-
-        <button class="secondary-button" onclick="closePicker()" style="margin-top:15px;">
-            閉じる
-        </button>
-    </div>
-</div>
-
-
-<!-- =========================================
-     ガチャ演出画面
-========================================= -->
-
-<div class="gacha-overlay" id="gachaOverlay">
-    <div class="gacha-stage" id="gachaStage">
-        <h2>PARTS ACQUISITION</h2>
-
-        <div class="gacha-energy"></div>
-
-        <div class="gacha-charge" id="gachaCharge">
-            ENERGY CHARGING...
+        <div class="modal-actions">
+            <button class="secondary-button" onclick="closePicker()">閉じる</button>
         </div>
-
-        <button class="gacha-skip" id="gachaSkip" onclick="revealGachaNow()">
-            演出をスキップ
-        </button>
     </div>
 </div>
 
 
-<!-- =========================================
-     通知
-========================================= -->
+<!-- ゲーム内確認ダイアログ -->
+<div class="app-modal" id="appModal">
+    <div class="modal-card">
+        <h2 id="appModalTitle">確認</h2>
+        <div class="modal-message" id="appModalMessage"></div>
+        <div class="modal-actions" id="appModalActions"></div>
+    </div>
+</div>
 
+
+<!-- ガチャ演出 -->
+<div class="gacha-overlay" id="gachaOverlay">
+    <div class="gacha-stage" id="gachaStage"></div>
+</div>
+
+
+<!-- 通知 -->
 <div class="toast" id="toast"></div>
 
 
 <script>
-/* =========================================
-   MECHX v1.1.0
-   ゲームデータ
-========================================= */
+/* =====================================
+   MECHX v1.2.0
+   パーツデータ
+===================================== */
 
-const STORAGE_KEY = "MECHX_SAVE_V110";
+const SAVE_KEY = "MECHX_SAVE_V110";
 
 const PARTS = {
 
-    /* ----- 頭部 ----- */
+    /* 初期装備：starter:true */
 
     head_basic: {
-        id: "head_basic",
-        name: "スカウトヘッド",
-        slot: "head",
-        rarity: "N",
-        stats: { hp: 0, attack: 0, defense: 1, speed: 2 }
+        id:"head_basic", name:"スカウトヘッド", slot:"head",
+        rarity:"N", starter:true,
+        stats:{hp:10,attack:0,defense:1,speed:2}
+    },
+
+    torso_basic: {
+        id:"torso_basic", name:"ベーシックフレーム", slot:"torso",
+        rarity:"N", starter:true,
+        stats:{hp:90,attack:0,defense:4,speed:0}
+    },
+
+    arm_right_basic: {
+        id:"arm_right_basic", name:"ライトアーム", slot:"rightArm",
+        rarity:"N", starter:true,
+        stats:{hp:10,attack:2,defense:1,speed:0}
+    },
+
+    arm_left_basic: {
+        id:"arm_left_basic", name:"ライトアーム", slot:"leftArm",
+        rarity:"N", starter:true,
+        stats:{hp:10,attack:2,defense:1,speed:0}
+    },
+
+    legs_basic: {
+        id:"legs_basic", name:"スタンダードレッグ", slot:"legs",
+        rarity:"N", starter:true,
+        stats:{hp:30,attack:0,defense:2,speed:5}
+    },
+
+    weapon_pulse: {
+        id:"weapon_pulse", name:"パルスライフル", slot:"weapon",
+        rarity:"N", starter:true,
+        stats:{hp:0,attack:2,defense:0,speed:0},
+        skills:[
+            {name:"パルスショット",power:48,accuracy:95,description:"標準的な射撃"},
+            {name:"チャージショット",power:62,accuracy:84,description:"威力重視の一撃"},
+            {name:"ラピッドバースト",power:39,accuracy:98,description:"命中率の高い連射"}
+        ]
+    },
+
+
+    /* 頭部 */
+
+    head_scout: {
+        id:"head_scout", name:"スカウトセンサー", slot:"head",
+        rarity:"N",
+        stats:{hp:15,attack:1,defense:1,speed:5}
     },
 
     head_visor: {
-        id: "head_visor",
-        name: "アサルトバイザー",
-        slot: "head",
-        rarity: "R",
-        stats: { hp: 0, attack: 2, defense: 1, speed: 1 }
+        id:"head_visor", name:"アサルトバイザー", slot:"head",
+        rarity:"R",
+        stats:{hp:15,attack:5,defense:3,speed:2}
     },
 
     head_omega: {
-        id: "head_omega",
-        name: "オメガセンサー",
-        slot: "head",
-        rarity: "SR",
-        stats: { hp: 5, attack: 2, defense: 2, speed: 5 }
+        id:"head_omega", name:"オメガセンサー", slot:"head",
+        rarity:"SR",
+        stats:{hp:30,attack:5,defense:4,speed:9}
     },
 
     head_aegis: {
-        id: "head_aegis",
-        name: "イージスヘッド",
-        slot: "head",
-        rarity: "SSR",
-        stats: { hp: 10, attack: 3, defense: 5, speed: 3 }
+        id:"head_aegis", name:"イージスヘッド", slot:"head",
+        rarity:"SSR",
+        stats:{hp:45,attack:8,defense:10,speed:6}
     },
 
 
-    /* ----- 胴体 ----- */
+    /* 胴体 */
 
-    torso_basic: {
-        id: "torso_basic",
-        name: "ベーシックフレーム",
-        slot: "torso",
-        rarity: "N",
-        stats: { hp: 20, attack: 0, defense: 2, speed: 0 }
+    torso_field: {
+        id:"torso_field", name:"フィールドフレーム", slot:"torso",
+        rarity:"N",
+        stats:{hp:100,attack:2,defense:5,speed:0}
     },
 
     torso_assault: {
-        id: "torso_assault",
-        name: "アサルトフレーム",
-        slot: "torso",
-        rarity: "R",
-        stats: { hp: 25, attack: 3, defense: 3, speed: 0 }
+        id:"torso_assault", name:"アサルトフレーム", slot:"torso",
+        rarity:"R",
+        stats:{hp:125,attack:8,defense:7,speed:0}
     },
 
     torso_fortress: {
-        id: "torso_fortress",
-        name: "フォートレスフレーム",
-        slot: "torso",
-        rarity: "SR",
-        stats: { hp: 45, attack: 1, defense: 8, speed: -2 }
+        id:"torso_fortress", name:"フォートレスフレーム", slot:"torso",
+        rarity:"SR",
+        stats:{hp:180,attack:4,defense:16,speed:-3}
     },
 
 
-    /* ----- 右腕 ----- */
+    /* 右腕 */
 
-    arm_right_basic: {
-        id: "arm_right_basic",
-        name: "ライトアーム",
-        slot: "rightArm",
-        rarity: "N",
-        stats: { hp: 0, attack: 2, defense: 1, speed: 0 }
+    arm_right_light: {
+        id:"arm_right_light", name:"ライトニングアーム", slot:"rightArm",
+        rarity:"N",
+        stats:{hp:15,attack:5,defense:1,speed:3}
     },
 
     arm_right_power: {
-        id: "arm_right_power",
-        name: "パワーアーム",
-        slot: "rightArm",
-        rarity: "R",
-        stats: { hp: 5, attack: 6, defense: 2, speed: -1 }
+        id:"arm_right_power", name:"パワーアーム", slot:"rightArm",
+        rarity:"R",
+        stats:{hp:25,attack:13,defense:4,speed:-2}
     },
 
     arm_right_sniper: {
-        id: "arm_right_sniper",
-        name: "スナイパーアーム",
-        slot: "rightArm",
-        rarity: "SR",
-        stats: { hp: 0, attack: 8, defense: 1, speed: 3 }
+        id:"arm_right_sniper", name:"スナイパーアーム", slot:"rightArm",
+        rarity:"SR",
+        stats:{hp:20,attack:18,defense:3,speed:8}
     },
 
 
-    /* ----- 左腕 ----- */
+    /* 左腕 */
 
-    arm_left_basic: {
-        id: "arm_left_basic",
-        name: "ライトアーム",
-        slot: "leftArm",
-        rarity: "N",
-        stats: { hp: 0, attack: 2, defense: 1, speed: 0 }
+    arm_left_tactical: {
+        id:"arm_left_tactical", name:"タクティカルアーム", slot:"leftArm",
+        rarity:"N",
+        stats:{hp:15,attack:3,defense:4,speed:2}
     },
 
     arm_left_guard: {
-        id: "arm_left_guard",
-        name: "ガードアーム",
-        slot: "leftArm",
-        rarity: "R",
-        stats: { hp: 8, attack: 1, defense: 6, speed: -1 }
+        id:"arm_left_guard", name:"ガードアーム", slot:"leftArm",
+        rarity:"R",
+        stats:{hp:45,attack:2,defense:12,speed:-2}
     },
 
 
-    /* ----- 脚部 ----- */
+    /* 脚部 */
 
-    legs_basic: {
-        id: "legs_basic",
-        name: "スタンダードレッグ",
-        slot: "legs",
-        rarity: "N",
-        stats: { hp: 5, attack: 0, defense: 2, speed: 5 }
+    legs_runner: {
+        id:"legs_runner", name:"ランナーレッグ", slot:"legs",
+        rarity:"N",
+        stats:{hp:35,attack:0,defense:3,speed:12}
     },
 
     legs_heavy: {
-        id: "legs_heavy",
-        name: "ヘヴィレッグ",
-        slot: "legs",
-        rarity: "R",
-        stats: { hp: 20, attack: 0, defense: 7, speed: -2 }
+        id:"legs_heavy", name:"ヘヴィレッグ", slot:"legs",
+        rarity:"R",
+        stats:{hp:100,attack:0,defense:12,speed:-4}
     },
 
     legs_light: {
-        id: "legs_light",
-        name: "ライトニングレッグ",
-        slot: "legs",
-        rarity: "SR",
-        stats: { hp: 0, attack: 0, defense: 1, speed: 15 }
+        id:"legs_light", name:"ライトニングレッグ", slot:"legs",
+        rarity:"SR",
+        stats:{hp:25,attack:0,defense:5,speed:25}
     },
 
 
-    /* ----- 武器 ----- */
+    /* 武器 */
 
-    weapon_pulse: {
-        id: "weapon_pulse",
-        name: "パルスライフル",
-        slot: "weapon",
-        rarity: "N",
-        stats: { hp: 0, attack: 2, defense: 0, speed: 0 },
-        skills: [
-            { name: "パルスショット", power: 18, description: "標準的な射撃" },
-            { name: "チャージショット", power: 28, description: "高威力の一撃" },
-            { name: "ラピッドバースト", power: 12, description: "連続射撃" }
+    weapon_coil: {
+        id:"weapon_coil", name:"コイルブラスター", slot:"weapon",
+        rarity:"N",
+        stats:{hp:0,attack:4,defense:0,speed:1},
+        skills:[
+            {name:"コイルショット",power:52,accuracy:94,description:"安定した射撃"},
+            {name:"マグネットバースト",power:65,accuracy:82,description:"高威力の電磁弾"},
+            {name:"スパーク連射",power:43,accuracy:97,description:"素早い連続射撃"}
         ]
     },
 
     weapon_blade: {
-        id: "weapon_blade",
-        name: "フォトンブレード",
-        slot: "weapon",
-        rarity: "R",
-        stats: { hp: 0, attack: 5, defense: 0, speed: 2 },
-        skills: [
-            { name: "フォトンスラッシュ", power: 23, description: "光刃による斬撃" },
-            { name: "クロスブレイク", power: 31, description: "強力な十字斬り" },
-            { name: "ブレイクラッシュ", power: 16, description: "連続斬撃" }
+        id:"weapon_blade", name:"フォトンブレード", slot:"weapon",
+        rarity:"R",
+        stats:{hp:0,attack:8,defense:0,speed:3},
+        skills:[
+            {name:"フォトンスラッシュ",power:65,accuracy:93,description:"光刃による斬撃"},
+            {name:"クロスブレイク",power:78,accuracy:80,description:"強力な十字斬り"},
+            {name:"ブレイクラッシュ",power:55,accuracy:96,description:"連続斬撃"}
         ]
     },
 
     weapon_cannon: {
-        id: "weapon_cannon",
-        name: "ヘヴィキャノン",
-        slot: "weapon",
-        rarity: "SR",
-        stats: { hp: 0, attack: 9, defense: 0, speed: -2 },
-        skills: [
-            { name: "キャノンバースト", power: 30, description: "高火力の砲撃" },
-            { name: "メテオストライク", power: 40, description: "強力な砲撃" },
-            { name: "グレネードショット", power: 22, description: "爆発する弾丸" }
+        id:"weapon_cannon", name:"ヘヴィキャノン", slot:"weapon",
+        rarity:"SR",
+        stats:{hp:0,attack:13,defense:0,speed:-3},
+        skills:[
+            {name:"キャノンバースト",power:80,accuracy:85,description:"高火力の砲撃"},
+            {name:"メテオストライク",power:96,accuracy:72,description:"超重量の砲撃"},
+            {name:"グレネードショット",power:69,accuracy:90,description:"爆発する弾丸"}
         ]
     },
 
     weapon_ion: {
-        id: "weapon_ion",
-        name: "イオンランサー",
-        slot: "weapon",
-        rarity: "SSR",
-        stats: { hp: 5, attack: 13, defense: 1, speed: 5 },
-        skills: [
-            { name: "イオンスラスト", power: 34, description: "高速の突撃攻撃" },
-            { name: "ゼロディメンション", power: 50, description: "超高威力の攻撃" },
-            { name: "フォトンレイン", power: 27, description: "光弾の連続射撃" }
+        id:"weapon_ion", name:"イオンランサー", slot:"weapon",
+        rarity:"SSR",
+        stats:{hp:10,attack:18,defense:3,speed:7},
+        skills:[
+            {name:"イオンスラスト",power:86,accuracy:96,description:"高速の突撃攻撃"},
+            {name:"ゼロディメンション",power:112,accuracy:75,description:"超高威力の一撃"},
+            {name:"フォトンレイン",power:74,accuracy:99,description:"高精度の光弾連射"}
         ]
     }
 
 };
 
 
-/* =========================================
-   初期セーブデータ
-========================================= */
+/* =====================================
+   セーブデータ
+===================================== */
 
 function createInitialSave() {
-
     return {
-        ingots: 300,
-        wins: 0,
-        losses: 0,
+        ingots:300,
+        wins:0,
+        losses:0,
 
-        collection: {
-            head_basic: 1,
-            torso_basic: 1,
-            arm_right_basic: 1,
-            arm_left_basic: 1,
-            legs_basic: 1,
-            weapon_pulse: 1
+        collection:{
+            head_basic:1,
+            torso_basic:1,
+            arm_right_basic:1,
+            arm_left_basic:1,
+            legs_basic:1,
+            weapon_pulse:1
         },
 
-        equipment: {
-            head: "head_basic",
-            torso: "torso_basic",
-            rightArm: "arm_right_basic",
-            leftArm: "arm_left_basic",
-            legs: "legs_basic",
-
-            weapons: [
-                "weapon_pulse",
-                null,
-                null
-            ]
+        equipment:{
+            head:"head_basic",
+            torso:"torso_basic",
+            rightArm:"arm_right_basic",
+            leftArm:"arm_left_basic",
+            legs:"legs_basic",
+            weapons:["weapon_pulse",null,null]
         }
     };
-
 }
 
-
 function loadSave() {
-
     const initial = createInitialSave();
 
     try {
-
-        const raw = localStorage.getItem(STORAGE_KEY);
-
-        if (!raw) {
-            return initial;
-        }
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return initial;
 
         const old = JSON.parse(raw);
 
-        return {
+        const loaded = {
             ...initial,
             ...old,
-
-            collection: {
+            collection:{
                 ...initial.collection,
                 ...(old.collection || {})
             },
-
-            equipment: {
+            equipment:{
                 ...initial.equipment,
-                ...(old.equipment || {}),
-
-                weapons: Array.isArray(old.equipment?.weapons)
-                    ? old.equipment.weapons.slice(0, 3)
-                    : initial.equipment.weapons
+                ...(old.equipment || {})
             }
         };
 
+        if (!Array.isArray(loaded.equipment.weapons)) {
+            loaded.equipment.weapons = ["weapon_pulse",null,null];
+        }
+
+        loaded.equipment.weapons =
+            loaded.equipment.weapons.slice(0,3);
+
+        while (loaded.equipment.weapons.length < 3) {
+            loaded.equipment.weapons.push(null);
+        }
+
+        return loaded;
+
     } catch (error) {
-
-        console.error("セーブデータを読み込めませんでした。", error);
+        console.error("セーブデータの読み込みに失敗しました。",error);
         return initial;
-
     }
-
 }
-
 
 let save = loadSave();
 
 function saveGame() {
-
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+        localStorage.setItem(SAVE_KEY,JSON.stringify(save));
     } catch (error) {
-        console.error("セーブに失敗しました。", error);
+        console.error("セーブに失敗しました。",error);
     }
-
 }
 
 
-/* =========================================
-   共通処理
-========================================= */
+/* =====================================
+   共通処理・画面切り替え
+===================================== */
 
 let toastTimer = null;
 
 function showToast(message) {
-
     const toast = document.getElementById("toast");
-
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -1901,23 +1844,17 @@ function showToast(message) {
 
     toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 2300);
-
+    },2200);
 }
 
-
 function updateCurrency() {
-
     document.getElementById("homeIngot").textContent = save.ingots;
     document.getElementById("topIngot").textContent = save.ingots;
     document.getElementById("gachaIngot").textContent = save.ingots;
     document.getElementById("homeWins").textContent = save.wins;
-
 }
 
-
 function showPage(pageId) {
-
     document.querySelectorAll(".page").forEach(page => {
         page.classList.remove("active");
     });
@@ -1930,50 +1867,93 @@ function showPage(pageId) {
     );
 
     updateCurrency();
-
 }
-
-
-function goHome() {
-
-    if (battle && !battle.ended) {
-        const leave = confirm("戦闘を終了してホームに戻りますか？");
-
-        if (!leave) {
-            return;
-        }
-
-        battle.ended = true;
-    }
-
-    closePicker();
-    closeGacha();
-    showPage("homePage");
-
-}
-
 
 function getPart(id) {
     return id ? PARTS[id] || null : null;
 }
 
-
 function getPartCount(id) {
     return save.collection[id] || 0;
 }
 
+function showDialog(title,message,buttons) {
+    const modal = document.getElementById("appModal");
+    const actions = document.getElementById("appModalActions");
 
-/* =========================================
-   機体ステータス計算
-========================================= */
+    document.getElementById("appModalTitle").textContent = title;
+    document.getElementById("appModalMessage").textContent = message;
+
+    actions.innerHTML = "";
+
+    buttons.forEach(item => {
+        const button = document.createElement("button");
+
+        button.className = item.className || "secondary-button";
+        button.textContent = item.label;
+
+        button.addEventListener("click",() => {
+            closeDialog();
+            if (item.action) item.action();
+        });
+
+        actions.appendChild(button);
+    });
+
+    modal.classList.add("show");
+}
+
+function showConfirm(title,message,confirmLabel,onConfirm) {
+    showDialog(title,message,[
+        {
+            label:"キャンセル",
+            className:"secondary-button"
+        },
+        {
+            label:confirmLabel || "決定",
+            className:"primary-button",
+            action:onConfirm
+        }
+    ]);
+}
+
+function closeDialog() {
+    document.getElementById("appModal").classList.remove("show");
+}
+
+function goHome() {
+    if (battle && !battle.ended) {
+        showConfirm(
+            "ホームに戻りますか？",
+            "現在の戦闘は終了します。\n戦闘中の報酬は獲得できません。",
+            "ホームに戻る",
+            () => {
+                battle.ended = true;
+                battle.busy = true;
+                battle = null;
+                closePicker();
+                closeGacha();
+                showPage("homePage");
+            }
+        );
+        return;
+    }
+
+    closePicker();
+    showPage("homePage");
+}
+
+
+/* =====================================
+   ステータス計算
+===================================== */
 
 function getCombatStats() {
-
     const result = {
-        hp: 100,
-        attack: 12,
-        defense: 5,
-        speed: 10
+        hp:600,
+        attack:42,
+        defense:28,
+        speed:20
     };
 
     const equipped = [
@@ -1986,51 +1966,41 @@ function getCombatStats() {
     ];
 
     equipped.forEach(id => {
-
         const part = getPart(id);
-
-        if (!part) {
-            return;
-        }
+        if (!part) return;
 
         result.hp += part.stats.hp || 0;
         result.attack += part.stats.attack || 0;
         result.defense += part.stats.defense || 0;
         result.speed += part.stats.speed || 0;
-
     });
 
     return result;
-
 }
 
-
 function renderStats() {
-
     const stats = getCombatStats();
 
     const maxValues = {
-        hp: 250,
-        attack: 60,
-        defense: 60,
-        speed: 60
+        hp:1100,
+        attack:130,
+        defense:100,
+        speed:80
     };
 
     const names = {
-        hp: "HP",
-        attack: "攻撃",
-        defense: "防御",
-        speed: "速度"
+        hp:"HP",
+        attack:"攻撃",
+        defense:"防御",
+        speed:"速度"
     };
 
     const container = document.getElementById("customStats");
-
     container.innerHTML = "";
 
     Object.keys(names).forEach(key => {
-
         const value = stats[key];
-        const percent = Math.min(100, Math.max(0, value / maxValues[key] * 100));
+        const percent = Math.min(100,Math.max(0,value / maxValues[key] * 100));
 
         const row = document.createElement("div");
         row.className = "stat-row";
@@ -2044,56 +2014,67 @@ function renderStats() {
         `;
 
         container.appendChild(row);
-
     });
-
 }
 
 
-/* =========================================
+/* =====================================
    カスタマイズ
-========================================= */
+===================================== */
 
 const SLOT_DEFINITIONS = [
-    { key: "head", name: "頭部" },
-    { key: "torso", name: "胴体" },
-    { key: "rightArm", name: "右腕" },
-    { key: "leftArm", name: "左腕" },
-    { key: "legs", name: "脚部" }
+    {key:"head",name:"頭部"},
+    {key:"torso",name:"胴体"},
+    {key:"rightArm",name:"右腕"},
+    {key:"leftArm",name:"左腕"},
+    {key:"legs",name:"脚部"}
 ];
 
 let pickerContext = null;
 
-
 function openCustomization() {
-
     renderCustomization();
     showPage("customPage");
-
 }
 
+function getSlotName(slot) {
+    const names = {
+        head:"頭部",
+        torso:"胴体",
+        rightArm:"右腕",
+        leftArm:"左腕",
+        legs:"脚部",
+        weapon:"武器"
+    };
+    return names[slot] || slot;
+}
+
+function getPartIcon(slot) {
+    const icons = {
+        head:"◈",
+        torso:"▣",
+        rightArm:"⚙",
+        leftArm:"⚙",
+        legs:"◢",
+        weapon:"⚔"
+    };
+    return icons[slot] || "◆";
+}
 
 function renderCustomization() {
-
     const slotList = document.getElementById("slotList");
-
     slotList.innerHTML = "";
 
     SLOT_DEFINITIONS.forEach(slot => {
-
-        const id = save.equipment[slot.key];
-        const part = getPart(id);
+        const part = getPart(save.equipment[slot.key]);
 
         const button = document.createElement("button");
-
         button.className = "slot-row";
 
         button.innerHTML = `
             <div>
                 <div class="slot-name">${slot.name}</div>
-                <div class="slot-part">
-                    ${part ? part.name : "未装備"}
-                </div>
+                <div class="slot-part">${part ? part.name : "未装備"}</div>
                 <small class="rarity-text-${part?.rarity || "N"}">
                     ${part ? part.rarity : ""}
                 </small>
@@ -2102,29 +2083,19 @@ function renderCustomization() {
         `;
 
         button.onclick = () => openPartPicker(slot.key);
-
         slotList.appendChild(button);
-
     });
 
-
-    /* 武器スロット */
-
-    for (let i = 0; i < 3; i++) {
-
-        const id = save.equipment.weapons[i];
-        const part = getPart(id);
+    for (let i=0;i<3;i++) {
+        const part = getPart(save.equipment.weapons[i]);
 
         const button = document.createElement("button");
-
         button.className = "slot-row";
 
         button.innerHTML = `
             <div>
-                <div class="slot-name">武器 ${i + 1}</div>
-                <div class="slot-part">
-                    ${part ? part.name : "未装備"}
-                </div>
+                <div class="slot-name">武器 ${i+1}</div>
+                <div class="slot-part">${part ? part.name : "未装備"}</div>
                 <small class="rarity-text-${part?.rarity || "N"}">
                     ${part ? part.rarity : ""}
                 </small>
@@ -2132,89 +2103,38 @@ function renderCustomization() {
             <div class="slot-arrow">›</div>
         `;
 
-        button.onclick = () => openPartPicker("weapon", i);
-
+        button.onclick = () => openPartPicker("weapon",i);
         slotList.appendChild(button);
-
     }
-
 
     renderStats();
     renderInventory();
-
 }
 
-
-function getSlotName(slot) {
-
-    const names = {
-        head: "頭部",
-        torso: "胴体",
-        rightArm: "右腕",
-        leftArm: "左腕",
-        legs: "脚部",
-        weapon: "武器"
-    };
-
-    return names[slot] || slot;
-
-}
-
-
-function getPartIcon(slot) {
-
-    const icons = {
-        head: "◈",
-        torso: "▣",
-        rightArm: "⚙",
-        leftArm: "⚙",
-        legs: "◢",
-        weapon: "⚔"
-    };
-
-    return icons[slot] || "◆";
-
-}
-
-
-function openPartPicker(slot, weaponIndex = null) {
-
-    pickerContext = {
-        slot,
-        weaponIndex
-    };
+function openPartPicker(slot,weaponIndex=null) {
+    pickerContext = {slot,weaponIndex};
 
     document.getElementById("pickerTitle").textContent =
         getSlotName(slot) + "パーツを選択";
 
     const list = document.getElementById("pickerList");
-
     list.innerHTML = "";
 
     const owned = Object.keys(PARTS)
-        .filter(id => {
-            return PARTS[id].slot === slot && getPartCount(id) > 0;
-        })
-        .sort((a, b) => {
-            const order = ["SSR", "SR", "R", "N"];
-            return order.indexOf(PARTS[a].rarity) - order.indexOf(PARTS[b].rarity);
+        .filter(id => PARTS[id].slot === slot && getPartCount(id)>0)
+        .sort((a,b) => {
+            const order = ["SSR","SR","R","N"];
+            return order.indexOf(PARTS[a].rarity)-order.indexOf(PARTS[b].rarity);
         });
 
     if (owned.length === 0) {
-
-        list.innerHTML = `
-            <p class="info-line">この種類のパーツを所持していません。</p>
-        `;
-
+        list.innerHTML = `<p class="info-line">この種類のパーツを所持していません。</p>`;
     } else {
-
         owned.forEach(id => {
-
             const part = PARTS[id];
-
             const button = document.createElement("button");
-            button.className = "picker-item";
 
+            button.className = "picker-item";
             button.innerHTML = `
                 <span>
                     <strong>${part.name}</strong><br>
@@ -2226,84 +2146,56 @@ function openPartPicker(slot, weaponIndex = null) {
             `;
 
             button.onclick = () => equipPart(id);
-
             list.appendChild(button);
-
         });
-
     }
 
     document.getElementById("pickerModal").classList.add("show");
-
 }
-
 
 function closePicker() {
-
     document.getElementById("pickerModal").classList.remove("show");
-
 }
 
-
 function equipPart(id) {
-
-    if (!pickerContext) {
-        return;
-    }
+    if (!pickerContext) return;
 
     const part = getPart(id);
-
-    if (!part || getPartCount(id) <= 0) {
-        return;
-    }
+    if (!part || getPartCount(id)<=0) return;
 
     if (pickerContext.slot === "weapon") {
-
         save.equipment.weapons[pickerContext.weaponIndex] = id;
-
     } else {
-
         save.equipment[pickerContext.slot] = id;
-
     }
 
     saveGame();
     closePicker();
     renderCustomization();
-
-    showToast(part.name + "を装備しました。");
-
+    showToast(part.name+"を装備しました。");
 }
 
-
 function renderInventory() {
-
     const grid = document.getElementById("inventoryGrid");
-
     grid.innerHTML = "";
 
     const owned = Object.keys(PARTS)
-        .filter(id => getPartCount(id) > 0)
-        .sort((a, b) => {
-            const order = ["SSR", "SR", "R", "N"];
-            return order.indexOf(PARTS[a].rarity) - order.indexOf(PARTS[b].rarity);
+        .filter(id => getPartCount(id)>0)
+        .sort((a,b) => {
+            const order = ["SSR","SR","R","N"];
+            return order.indexOf(PARTS[a].rarity)-order.indexOf(PARTS[b].rarity);
         });
 
-    if (owned.length === 0) {
-
+    if (owned.length===0) {
         grid.innerHTML = `<p class="info-line">所持パーツはありません。</p>`;
         return;
-
     }
 
     owned.forEach(id => {
-
         const part = PARTS[id];
-
         const item = document.createElement("div");
 
         item.className = "inventory-item";
-
         item.innerHTML = `
             <div class="item-icon rarity-text-${part.rarity}">
                 ${getPartIcon(part.slot)}
@@ -2316,90 +2208,83 @@ function renderInventory() {
         `;
 
         grid.appendChild(item);
-
     });
-
 }
 
 
-/* =========================================
+/* =====================================
    ガチャ
-========================================= */
+===================================== */
 
 let pendingGachaResults = [];
 let gachaTimer = null;
 let isGachaAnimating = false;
 
-
 function openGacha() {
-
     updateCurrency();
     showPage("gachaPage");
-
 }
-
 
 function getRandomPart() {
-
     const roll = Math.random();
-
     let rarity = "N";
 
-    if (roll < 0.01) {
-        rarity = "SSR";
-    } else if (roll < 0.10) {
-        rarity = "SR";
-    } else if (roll < 0.38) {
-        rarity = "R";
-    }
+    if (roll < .01) rarity = "SSR";
+    else if (roll < .10) rarity = "SR";
+    else if (roll < .38) rarity = "R";
 
-    const candidates = Object.values(PARTS).filter(part => {
-        return part.rarity === rarity;
+    /*
+       初期装備は抽選対象から除外。
+       starter:true のパーツはここに入らない。
+    */
+
+    let candidates = Object.values(PARTS).filter(part => {
+        return part.rarity===rarity && !part.starter;
     });
 
-    const selected = candidates[
-        Math.floor(Math.random() * candidates.length)
-    ];
+    if (candidates.length===0) {
+        candidates = Object.values(PARTS).filter(part => !part.starter);
+    }
 
-    return selected || PARTS.weapon_pulse;
+    if (candidates.length===0) return null;
 
+    return candidates[Math.floor(Math.random()*candidates.length)];
 }
 
-
 function startGacha(count) {
+    if (isGachaAnimating) return;
 
-    if (isGachaAnimating) {
+    const cost = count===11 ? 1000 : 100;
+
+    if (save.ingots<cost) {
+        showDialog(
+            "インゴット不足",
+            "ガチャを引くためのインゴットが足りません。",
+            [{label:"閉じる",className:"primary-button"}]
+        );
         return;
     }
 
-    const cost = count === 11 ? 1000 : 100;
-
-    if (save.ingots < cost) {
-
-        showToast("インゴットが足りません！");
-        return;
-
-    }
-
-    if (!confirm(
-        count === 11
+    showConfirm(
+        count===11 ? "11連ガチャ" : "単発ガチャ",
+        count===11
             ? "1,000インゴットを使用して11連ガチャを引きますか？"
-            : "100インゴットを使用してガチャを引きますか？"
-    )) {
-        return;
-    }
+            : "100インゴットを使用してガチャを引きますか？",
+        "ガチャを引く",
+        () => chargeGacha(count,cost)
+    );
+}
 
+function chargeGacha(count,cost) {
     save.ingots -= cost;
-
     pendingGachaResults = [];
 
-    for (let i = 0; i < count; i++) {
-
+    for (let i=0;i<count;i++) {
         const part = getRandomPart();
+        if (!part) continue;
 
         pendingGachaResults.push(part);
-        save.collection[part.id] = getPartCount(part.id) + 1;
-
+        save.collection[part.id] = getPartCount(part.id)+1;
     }
 
     saveGame();
@@ -2415,12 +2300,8 @@ function startGacha(count) {
     stage.innerHTML = `
         <h2>PARTS ACQUISITION</h2>
         <div class="gacha-energy"></div>
-        <div class="gacha-charge" id="gachaCharge">
-            ENERGY CHARGING...
-        </div>
-        <p class="info-line" style="margin-top:15px;">
-            エネルギーをパーツ変換装置へ転送しています。
-        </p>
+        <div class="gacha-charge">ENERGY CHARGING...</div>
+        <p class="info-line">エネルギーをパーツ変換装置へ転送しています。</p>
         <button class="gacha-skip" onclick="revealGachaNow()">
             演出をスキップ
         </button>
@@ -2430,593 +2311,382 @@ function startGacha(count) {
 
     gachaTimer = setTimeout(() => {
         revealGachaNow();
-    }, count === 11 ? 1900 : 1600);
-
+    },count===11 ? 2100 : 1750);
 }
 
-
 function revealGachaNow() {
-
-    if (!isGachaAnimating) {
-        return;
-    }
+    if (!isGachaAnimating) return;
 
     clearTimeout(gachaTimer);
 
     const stage = document.getElementById("gachaStage");
 
-    const isTenPlus = pendingGachaResults.length > 1;
+    const hasSSR = pendingGachaResults.some(part=>part.rarity==="SSR");
+    const hasSR = pendingGachaResults.some(part=>part.rarity==="SR");
+
+    let message = "PARTS ACQUIRED!";
+    if (hasSSR) message = "LEGENDARY PART ACQUIRED!";
+    else if (hasSR) message = "RARE PART ACQUIRED!";
 
     let cardsHTML = "";
 
-    pendingGachaResults.forEach((part, index) => {
-
-        const delay = Math.min(index * 0.09, 1.0);
+    pendingGachaResults.forEach((part,index) => {
+        const delay = Math.min(index*.09,1);
 
         cardsHTML += `
             <div class="gacha-card rarity-${part.rarity}"
-                 style="--delay:${delay}s;">
-
+                 style="--delay:${delay}s">
                 <div class="card-icon rarity-text-${part.rarity}">
                     ${getPartIcon(part.slot)}
                 </div>
-
                 <div class="card-name">${part.name}</div>
-
-                <div class="card-slot">
-                    ${getSlotName(part.slot)}
-                </div>
-
+                <div class="card-slot">${getSlotName(part.slot)}</div>
                 <div class="rarity-text-${part.rarity}"
-                     style="font-weight:bold;margin-top:9px;">
+                     style="font-weight:bold;margin-top:8px;">
                     ${part.rarity}
                 </div>
-
             </div>
         `;
-
     });
 
-
-    const hasSSR = pendingGachaResults.some(part => part.rarity === "SSR");
-    const hasSR = pendingGachaResults.some(part => part.rarity === "SR");
-
-    let resultMessage = "パーツを獲得しました。";
-
-    if (hasSSR) {
-        resultMessage = "LEGENDARY PART ACQUIRED!";
-    } else if (hasSR) {
-        resultMessage = "RARE PART ACQUIRED!";
-    }
-
     stage.innerHTML = `
-        <h2>${resultMessage}</h2>
-
-        <div class="gacha-results">
-            ${cardsHTML}
-        </div>
-
+        <h2>${message}</h2>
+        <div class="gacha-results">${cardsHTML}</div>
         <p class="info-line">
             ${pendingGachaResults.length}個のパーツを獲得しました。
         </p>
-
-        <button class="primary-button" onclick="closeGacha()">
-            OK
-        </button>
+        <button class="primary-button" onclick="closeGacha()">OK</button>
     `;
 
     if (hasSSR) {
-        stage.style.filter = "drop-shadow(0 0 25px rgba(255,205,80,0.6))";
+        stage.style.filter =
+            "drop-shadow(0 0 25px rgba(255,205,80,.6))";
     }
-
 }
 
-
 function closeGacha() {
+    clearTimeout(gachaTimer);
 
-    const overlay = document.getElementById("gachaOverlay");
-
-    overlay.classList.remove("show");
+    document.getElementById("gachaOverlay").classList.remove("show");
 
     isGachaAnimating = false;
     pendingGachaResults = [];
 
     updateCurrency();
     renderInventory();
-
 }
 
 
-/* =========================================
+/* =====================================
    対戦メニュー
-========================================= */
+===================================== */
 
 function openBattleMenu() {
-
-    const choice = confirm(
-        "CPU対戦を開始しますか？\n\nOK：CPU対戦\nキャンセル：戻る"
+    showDialog(
+        "対戦モード選択",
+        "プレイするモードを選んでください。",
+        [
+            {
+                label:"キャンセル",
+                className:"secondary-button"
+            },
+            {
+                label:"ストーリー",
+                className:"secondary-button",
+                action:()=>startBattle("story")
+            },
+            {
+                label:"CPU対戦",
+                className:"primary-button",
+                action:()=>startBattle("cpu")
+            }
+        ]
     );
-
-    if (choice) {
-        startBattle("cpu");
-    }
-
 }
 
 
-/* =========================================
+/* =====================================
    バトルシステム
-========================================= */
+===================================== */
 
 let battle = null;
 
+const ENEMY_SKILLS = [
+    {name:"ヴォイドショット",power:55,accuracy:94},
+    {name:"ダークブレイク",power:72,accuracy:82},
+    {name:"オーバーレイ",power:62,accuracy:90}
+];
 
 function startBattle(mode) {
+    const stats = getCombatStats();
 
-    const playerStats = getCombatStats();
-
-    let enemy = {
-        name: "ヴォイド・スカウト",
-        hp: 115,
-        attack: 14,
-        defense: 5,
-        speed: 9
-    };
-
-    if (mode === "story") {
-
-        enemy = {
-            name: "UNKNOWN-01",
-            hp: 125,
-            attack: 13,
-            defense: 6,
-            speed: 8
+    const enemy = mode==="story"
+        ? {
+            name:"UNKNOWN-01",
+            hp:780,
+            attack:46,
+            defense:31,
+            speed:18
+        }
+        : {
+            name:"ヴォイド・スカウト",
+            hp:740,
+            attack:44,
+            defense:29,
+            speed:20
         };
 
-    }
-
     battle = {
-
-        mode: mode,
-
-        player: {
-            hp: playerStats.hp,
-            maxHp: playerStats.hp,
-            attack: playerStats.attack,
-            defense: playerStats.defense,
-            speed: playerStats.speed
+        mode,
+        player:{
+            hp:stats.hp,
+            maxHp:stats.hp,
+            attack:stats.attack,
+            defense:stats.defense,
+            speed:stats.speed
         },
-
-        enemy: {
-            hp: enemy.hp,
-            maxHp: enemy.hp,
-            attack: enemy.attack,
-            defense: enemy.defense,
-            speed: enemy.speed,
-            name: enemy.name
+        enemy:{
+            hp:enemy.hp,
+            maxHp:enemy.hp,
+            attack:enemy.attack,
+            defense:enemy.defense,
+            speed:enemy.speed,
+            name:enemy.name
         },
-
-        turn: "player",
-        selectedWeapon: 0,
-        busy: false,
-        ended: false
-
+        turn:"player",
+        selectedWeapon:0,
+        busy:false,
+        ended:false
     };
 
     document.getElementById("battleResult").classList.remove("show");
     document.getElementById("battleResult").innerHTML = "";
 
     document.getElementById("enemyName").textContent = enemy.name;
-    document.getElementById("battleModeLabel").textContent =
-        mode === "story" ? "STORY BATTLE" : "CPU BATTLE";
+    document.getElementById("battleDetail").textContent =
+        mode==="story" ? "STORY BATTLE" : "CPU BATTLE";
 
     showPage("battlePage");
-
     renderBattle();
 
-    /* 速度で先攻を決める */
-
-    if (battle.enemy.speed > battle.player.speed) {
-
+    if (battle.enemy.speed>battle.player.speed) {
         battle.turn = "cpu";
         setBattleStatus("敵機が先に動きます……");
         renderBattle();
 
-        /* CPUがいきなり攻撃しないように少し待つ */
-        setTimeout(() => {
-            cpuTurn();
-        }, 1200);
-
+        setTimeout(()=>{
+            if (battle && !battle.ended) cpuTurn();
+        },1200);
     } else {
-
         battle.turn = "player";
         setBattleStatus("あなたのターンです。攻撃を選択してください。");
         renderBattle();
-
     }
-
 }
-
 
 function setBattleStatus(message) {
-
     document.getElementById("battleStatus").textContent = message;
-
 }
-
 
 function renderBattle() {
+    if (!battle) return;
 
-    if (!battle) {
-        return;
-    }
-
-    const player = battle.player;
-    const enemy = battle.enemy;
+    const p = battle.player;
+    const e = battle.enemy;
 
     document.getElementById("playerHpLabel").textContent =
-        `${Math.max(0, player.hp)} / ${player.maxHp}`;
+        `${Math.max(0,p.hp)} / ${p.maxHp}`;
 
     document.getElementById("enemyHpLabel").textContent =
-        `${Math.max(0, enemy.hp)} / ${enemy.maxHp}`;
+        `${Math.max(0,e.hp)} / ${e.maxHp}`;
 
     document.getElementById("playerHpFill").style.width =
-        `${Math.max(0, player.hp / player.maxHp * 100)}%`;
+        `${Math.max(0,p.hp/p.maxHp*100)}%`;
 
     document.getElementById("enemyHpFill").style.width =
-        `${Math.max(0, enemy.hp / enemy.maxHp * 100)}%`;
-
+        `${Math.max(0,e.hp/e.maxHp*100)}%`;
 
     renderWeaponControls();
-
 }
-
 
 function getEquippedWeapons() {
-
     return save.equipment.weapons
-        .map((id, index) => ({
-            id,
-            index,
-            part: getPart(id)
-        }))
-        .filter(item => item.part);
-
+        .map((id,index)=>({id,index,part:getPart(id)}))
+        .filter(item=>item.part);
 }
-
 
 function getCurrentWeapon() {
-
-    const id = save.equipment.weapons[battle.selectedWeapon];
-
-    return getPart(id);
-
+    return getPart(save.equipment.weapons[battle.selectedWeapon]);
 }
 
 
-function renderWeaponControls() {
+/* =====================================
+   ダメージ計算・表示用
+===================================== */
 
+function calculateBaseDamage(attacker,target,power) {
+    return Math.max(
+        1,
+        power + attacker.attack*.38 - target.defense*.30
+    );
+}
+
+function getDamageRange(attacker,target,power) {
+    const base = calculateBaseDamage(attacker,target,power);
+
+    return {
+        min:Math.max(1,Math.floor(base*.92)),
+        max:Math.max(1,Math.ceil(base*1.08))
+    };
+}
+
+function calculateActualDamage(attacker,target,power,critical=false) {
+    const base = calculateBaseDamage(attacker,target,power);
+    const random = .92 + Math.random()*.16;
+
+    let damage = Math.max(1,Math.round(base*random));
+
+    if (critical) damage = Math.round(damage*1.4);
+
+    return damage;
+}
+
+function showDamage(side,damage,critical=false) {
+    const target = document.getElementById(
+        side==="player" ? "playerSide" : "enemySide"
+    );
+
+    const number = document.createElement("div");
+    number.className = "damage-number";
+
+    if (critical) number.classList.add("critical");
+
+    number.textContent = "-" + damage;
+
+    target.appendChild(number);
+
+    setTimeout(()=>number.remove(),1150);
+}
+
+function showMiss(side) {
+    const target = document.getElementById(
+        side==="player" ? "playerSide" : "enemySide"
+    );
+
+    const number = document.createElement("div");
+    number.className = "damage-number miss";
+    number.textContent = "MISS";
+
+    target.appendChild(number);
+
+    setTimeout(()=>number.remove(),1150);
+}
+
+
+/* =====================================
+   武器・攻撃ボタンの表示
+===================================== */
+
+function renderWeaponControls() {
     const switchArea = document.getElementById("weaponSwitches");
     const skillArea = document.getElementById("skillList");
 
     switchArea.innerHTML = "";
     skillArea.innerHTML = "";
 
+    if (!battle) return;
+
     const weapons = getEquippedWeapons();
 
-    if (weapons.length === 0) {
-
-        skillArea.innerHTML = `
-            <p class="info-line">武器が装備されていません。</p>
-        `;
-
+    if (weapons.length===0) {
+        skillArea.innerHTML =
+            `<p class="info-line">武器が装備されていません。</p>`;
         return;
-
     }
 
-    let selectedWeapon = getCurrentWeapon();
-
-    if (!selectedWeapon) {
-
+    if (!getCurrentWeapon()) {
         battle.selectedWeapon = weapons[0].index;
-        selectedWeapon = weapons[0].part;
-
     }
 
-
-    weapons.forEach(item => {
-
+    weapons.forEach(item=>{
         const button = document.createElement("button");
 
         button.className = "weapon-switch";
 
-        if (battle.selectedWeapon === item.index) {
+        if (battle.selectedWeapon===item.index) {
             button.classList.add("selected");
         }
 
         button.textContent = item.part.name;
 
         button.disabled =
-            battle.busy || battle.ended || battle.turn !== "player";
+            battle.busy || battle.ended || battle.turn!=="player";
 
-        button.onclick = () => switchWeapon(item.index);
+        button.onclick = ()=>switchWeapon(item.index);
 
         switchArea.appendChild(button);
-
     });
 
+    const weapon = getCurrentWeapon();
 
-    selectedWeapon.skills.forEach((skill, index) => {
+    if (!weapon) return;
 
+    weapon.skills.forEach((skill,index)=>{
         const button = document.createElement("button");
 
         button.className = "skill-button";
 
+        const range = getDamageRange(
+            battle.player,
+            battle.enemy,
+            skill.power
+        );
+
         button.disabled =
-            battle.busy || battle.ended || battle.turn !== "player";
+            battle.busy || battle.ended || battle.turn!=="player";
 
         button.innerHTML = `
-            <strong>${skill.name}</strong>
-            <small>威力：${skill.power}</small><br>
-            <small>${skill.description}</small>
+            <span class="skill-name">${skill.name}</span>
+            <span class="skill-damage">
+                DMG ${range.min}〜${range.max}
+            </span>
+            <span class="skill-accuracy">
+                命中率 ${skill.accuracy}%
+            </span>
         `;
 
-        button.onclick = () => playerAttack(index);
+        button.title = skill.description;
+        button.onclick = ()=>playerAttack(index);
 
         skillArea.appendChild(button);
-
     });
-
 }
 
-
 function switchWeapon(index) {
+    if (!battle || battle.busy || battle.ended) return;
+    if (battle.turn!=="player") return;
 
-    if (!battle || battle.busy || battle.ended) {
-        return;
-    }
-
-    if (battle.turn !== "player") {
-        return;
-    }
-
-    if (!getPart(save.equipment.weapons[index])) {
-        return;
-    }
+    const part = getPart(save.equipment.weapons[index]);
+    if (!part) return;
 
     battle.selectedWeapon = index;
 
     renderWeaponControls();
-
-    const weapon = getCurrentWeapon();
-
-    setBattleStatus(weapon.name + "に切り替えました。");
-
+    setBattleStatus(part.name+"に切り替えました。");
 }
 
 
-/* =========================================
-   プレイヤー攻撃
-========================================= */
-
-function playerAttack(skillIndex) {
-
-    if (!battle || battle.busy || battle.ended) {
-        return;
-    }
-
-    if (battle.turn !== "player") {
-        return;
-    }
-
-    const weapon = getCurrentWeapon();
-
-    if (!weapon) {
-        showToast("武器がありません。");
-        return;
-    }
-
-    const skill = weapon.skills[skillIndex];
-
-    if (!skill) {
-        return;
-    }
-
-    battle.busy = true;
-
-    renderWeaponControls();
-
-    setBattleStatus(weapon.name + "を構えています……");
-
-    showAttackAnimation("player", "enemy");
-
-    /* 攻撃エフェクトの後にダメージを与える */
-
-    setTimeout(() => {
-
-        if (!battle || battle.ended) {
-            return;
-        }
-
-        const critical = Math.random() < 0.12;
-
-        const randomFactor = 0.9 + Math.random() * 0.2;
-
-        let damage = Math.round(
-            (
-                skill.power +
-                battle.player.attack * 0.55 -
-                battle.enemy.defense * 0.45
-            ) * randomFactor
-        );
-
-        if (critical) {
-            damage = Math.round(damage * 1.6);
-        }
-
-        damage = Math.max(5, damage);
-
-        battle.enemy.hp = Math.max(0, battle.enemy.hp - damage);
-
-        showDamage("enemy", damage, critical);
-
-        renderBattle();
-
-        setBattleStatus(
-            critical
-                ? "クリティカルヒット！ " + damage + " ダメージ！"
-                : skill.name + "！ " + damage + " ダメージ！"
-        );
-
-    }, 650);
-
-
-    setTimeout(() => {
-
-        if (!battle || battle.ended) {
-            return;
-        }
-
-        if (battle.enemy.hp <= 0) {
-
-            finishBattle(true);
-            return;
-
-        }
-
-        battle.busy = false;
-        battle.turn = "cpu";
-
-        setBattleStatus("敵機の行動を待っています……");
-
-        renderBattle();
-
-        /* CPUは少し間を置いてから行動 */
-        setTimeout(() => {
-            cpuTurn();
-        }, 1000);
-
-    }, 1400);
-
-}
-
-
-/* =========================================
-   CPU攻撃
-========================================= */
-
-function cpuTurn() {
-
-    if (!battle || battle.ended || battle.busy) {
-        return;
-    }
-
-    battle.busy = true;
-    battle.turn = "cpu";
-
-    renderWeaponControls();
-
-    setBattleStatus("敵機が武器を構えています……");
-
-    const enemyMech = document.getElementById("enemyMech");
-
-    enemyMech.classList.add("telegraph");
-
-    /*
-       CPUが一瞬で攻撃を終わらせないように
-       攻撃準備の時間をしっかり設ける
-    */
-
-    setTimeout(() => {
-
-        if (!battle || battle.ended) {
-            return;
-        }
-
-        enemyMech.classList.remove("telegraph");
-
-        setBattleStatus("敵機の攻撃！");
-
-        showAttackAnimation("enemy", "player");
-
-        setTimeout(() => {
-
-            if (!battle || battle.ended) {
-                return;
-            }
-
-            const randomFactor = 0.9 + Math.random() * 0.2;
-
-            const critical = Math.random() < 0.08;
-
-            let damage = Math.round(
-                (
-                    battle.enemy.attack +
-                    15 -
-                    battle.player.defense * 0.4
-                ) * randomFactor
-            );
-
-            if (critical) {
-                damage = Math.round(damage * 1.5);
-            }
-
-            damage = Math.max(5, damage);
-
-            battle.player.hp = Math.max(0, battle.player.hp - damage);
-
-            showDamage("player", damage, critical);
-
-            renderBattle();
-
-            setBattleStatus(
-                critical
-                    ? "敵の強烈な一撃！ " + damage + " ダメージ！"
-                    : "敵の攻撃！ " + damage + " ダメージ！"
-            );
-
-        }, 650);
-
-
-        setTimeout(() => {
-
-            if (!battle || battle.ended) {
-                return;
-            }
-
-            if (battle.player.hp <= 0) {
-
-                finishBattle(false);
-                return;
-
-            }
-
-            battle.busy = false;
-            battle.turn = "player";
-
-            setBattleStatus("あなたのターンです。攻撃を選択してください。");
-
-            renderBattle();
-
-        }, 1450);
-
-    }, 1100);
-
-}
-
-
-/* =========================================
+/* =====================================
    バトル演出
-========================================= */
+===================================== */
 
-function showAttackAnimation(attackerSide, targetSide) {
-
+function showAttackAnimation(attackerSide,targetSide) {
     const attacker = document.getElementById(
-        attackerSide === "player" ? "playerMech" : "enemyMech"
+        attackerSide==="player" ? "playerMech" : "enemyMech"
     );
 
     const target = document.getElementById(
-        targetSide === "player" ? "playerMech" : "enemyMech"
+        targetSide==="player" ? "playerMech" : "enemyMech"
     );
 
     const arena = document.getElementById("arena");
@@ -3029,11 +2699,8 @@ function showAttackAnimation(attackerSide, targetSide) {
 
     attacker.classList.add("attack");
 
-    setTimeout(() => {
-
-        if (!battle || battle.ended) {
-            return;
-        }
+    setTimeout(()=>{
+        if (!battle || battle.ended) return;
 
         target.classList.add("hit");
 
@@ -3042,70 +2709,241 @@ function showAttackAnimation(attackerSide, targetSide) {
         arena.classList.add("screen-shake");
 
         const targetSideElement = document.getElementById(
-            targetSide === "player" ? "playerSide" : "enemySide"
+            targetSide==="player" ? "playerSide" : "enemySide"
         );
 
         const burst = document.createElement("div");
-
         burst.className = "impact-burst active";
 
         targetSideElement.appendChild(burst);
 
-        setTimeout(() => burst.remove(), 700);
+        setTimeout(()=>burst.remove(),700);
+    },400);
 
-    }, 400);
-
-
-    setTimeout(() => {
-
+    setTimeout(()=>{
         attacker.classList.remove("attack");
         target.classList.remove("hit");
         arena.classList.remove("screen-shake");
-
-    }, 1200);
-
+    },1200);
 }
 
 
-function showDamage(side, damage, critical) {
+/* =====================================
+   プレイヤー攻撃
+===================================== */
 
-    const target = document.getElementById(
-        side === "player" ? "playerSide" : "enemySide"
+function playerAttack(skillIndex) {
+    if (!battle || battle.busy || battle.ended) return;
+    if (battle.turn!=="player") return;
+
+    const weapon = getCurrentWeapon();
+    if (!weapon) return;
+
+    const skill = weapon.skills[skillIndex];
+    if (!skill) return;
+
+    battle.busy = true;
+    renderWeaponControls();
+
+    const range = getDamageRange(
+        battle.player,
+        battle.enemy,
+        skill.power
     );
 
-    const number = document.createElement("div");
+    setBattleStatus(weapon.name+"を構えています……");
 
-    number.className = "damage-number";
+    document.getElementById("battleDetail").textContent =
+        `${skill.name} ／ 予測 ${range.min}〜${range.max} ／ 命中 ${skill.accuracy}%`;
 
-    if (critical) {
-        number.classList.add("critical");
-    }
+    showAttackAnimation("player","enemy");
 
-    number.textContent = "-" + damage;
+    setTimeout(()=>{
+        if (!battle || battle.ended) return;
 
-    target.appendChild(number);
+        const hit = Math.random()*100 < skill.accuracy;
 
-    setTimeout(() => {
-        number.remove();
-    }, 1100);
+        if (hit) {
+            const critical = Math.random()<.08;
 
+            const damage = calculateActualDamage(
+                battle.player,
+                battle.enemy,
+                skill.power,
+                critical
+            );
+
+            battle.enemy.hp = Math.max(0,battle.enemy.hp-damage);
+
+            /* 命中した場合は必ず実ダメージを表示 */
+            showDamage("enemy",damage,critical);
+
+            setBattleStatus(
+                `${skill.name} 命中！ ${damage} ダメージ！`
+                + (critical ? " CRITICAL!" : "")
+            );
+
+        } else {
+            showMiss("enemy");
+            setBattleStatus(`${skill.name}は外れた！`);
+        }
+
+        renderBattle();
+
+    },650);
+
+    setTimeout(()=>{
+        if (!battle || battle.ended) return;
+
+        if (battle.enemy.hp<=0) {
+            finishBattle(true);
+            return;
+        }
+
+        battle.busy = false;
+        battle.turn = "cpu";
+
+        setBattleStatus("敵機の行動を待っています……");
+        renderBattle();
+
+        setTimeout(()=>{
+            if (battle && !battle.ended) cpuTurn();
+        },850);
+
+    },1450);
 }
 
 
-/* =========================================
-   バトル終了・報酬
-========================================= */
+/* =====================================
+   CPU攻撃
+===================================== */
+
+function cpuTurn() {
+    if (!battle || battle.ended || battle.busy) return;
+
+    battle.busy = true;
+    battle.turn = "cpu";
+
+    renderWeaponControls();
+
+    const skill = ENEMY_SKILLS[
+        Math.floor(Math.random()*ENEMY_SKILLS.length)
+    ];
+
+    const range = getDamageRange(
+        battle.enemy,
+        battle.player,
+        skill.power
+    );
+
+    document.getElementById("battleDetail").textContent =
+        `${skill.name} ／ 予測 ${range.min}〜${range.max} ／ 命中 ${skill.accuracy}%`;
+
+    setBattleStatus("敵機が"+skill.name+"を構えています……");
+
+    const enemyMech = document.getElementById("enemyMech");
+    enemyMech.classList.add("telegraph");
+
+    /* 攻撃前に構える時間 */
+    setTimeout(()=>{
+        if (!battle || battle.ended) return;
+
+        enemyMech.classList.remove("telegraph");
+
+        setBattleStatus("敵機の攻撃！");
+
+        showAttackAnimation("enemy","player");
+
+        setTimeout(()=>{
+            if (!battle || battle.ended) return;
+
+            const hit = Math.random()*100 < skill.accuracy;
+
+            if (hit) {
+                const critical = Math.random()<.07;
+
+                const damage = calculateActualDamage(
+                    battle.enemy,
+                    battle.player,
+                    skill.power,
+                    critical
+                );
+
+                battle.player.hp = Math.max(0,battle.player.hp-damage);
+
+                /* CPUの攻撃が命中した場合も実ダメージを表示 */
+                showDamage("player",damage,critical);
+
+                setBattleStatus(
+                    `${skill.name} 命中！ ${damage} ダメージ！`
+                    + (critical ? " CRITICAL!" : "")
+                );
+
+            } else {
+                showMiss("player");
+                setBattleStatus(`${skill.name}は外れた！`);
+            }
+
+            renderBattle();
+
+        },650);
+
+        setTimeout(()=>{
+            if (!battle || battle.ended) return;
+
+            if (battle.player.hp<=0) {
+                finishBattle(false);
+                return;
+            }
+
+            battle.busy = false;
+            battle.turn = "player";
+
+            setBattleStatus("あなたのターンです。攻撃を選択してください。");
+            document.getElementById("battleDetail").textContent =
+                "武器を選んで攻撃してください";
+
+            renderBattle();
+
+        },1450);
+
+    },1100);
+}
+
+
+/* =====================================
+   戦闘報酬
+===================================== */
+
+/*
+   報酬パーツも starter:true を除外して抽選する。
+   初期装備を報酬として受け取ることはない。
+*/
+
+function getRewardPart() {
+    const candidates = Object.values(PARTS).filter(part=>!part.starter);
+
+    if (candidates.length===0) return null;
+
+    const roll = Math.random();
+    let rarity = "N";
+
+    if (roll<.01) rarity = "SSR";
+    else if (roll<.10) rarity = "SR";
+    else if (roll<.38) rarity = "R";
+
+    let pool = candidates.filter(part=>part.rarity===rarity);
+
+    if (pool.length===0) pool = candidates;
+
+    return pool[Math.floor(Math.random()*pool.length)];
+}
 
 function finishBattle(playerWon) {
-
-    if (!battle || battle.ended) {
-        return;
-    }
+    if (!battle || battle.ended) return;
 
     battle.ended = true;
     battle.busy = true;
-
-    renderBattle();
 
     const result = document.getElementById("battleResult");
 
@@ -3113,11 +2951,9 @@ function finishBattle(playerWon) {
     let rewardText = "";
 
     if (playerWon) {
-
         save.wins++;
 
-        const ingotReward = battle.mode === "story" ? 60 : 40;
-
+        const ingotReward = battle.mode==="story" ? 60 : 40;
         save.ingots += ingotReward;
 
         message = "VICTORY";
@@ -3127,35 +2963,30 @@ function finishBattle(playerWon) {
             <p class="currency">インゴット +${ingotReward}</p>
         `;
 
-        /* 勝利時に一定確率でパーツも入手 */
+        if (Math.random()<.45) {
+            const part = getRewardPart();
 
-        if (Math.random() < 0.45) {
+            if (part) {
+                save.collection[part.id] =
+                    getPartCount(part.id)+1;
 
-            const rewardPart = getRandomPart();
-
-            save.collection[rewardPart.id] =
-                getPartCount(rewardPart.id) + 1;
-
-            rewardText += `
-                <p style="color:var(--gold);">
-                    パーツ獲得：${rewardPart.name}
-                </p>
-            `;
-
+                rewardText += `
+                    <p style="color:var(--gold);">
+                        パーツ獲得：${part.name} (${part.rarity})
+                    </p>
+                `;
+            }
         }
 
-        if (battle.mode === "story") {
-
+        if (battle.mode==="story") {
             rewardText += `
                 <p style="color:var(--cyan);">
                     第一章の作戦をクリアしました。
                 </p>
             `;
-
         }
 
     } else {
-
         save.losses++;
 
         message = "DEFEAT";
@@ -3164,7 +2995,6 @@ function finishBattle(playerWon) {
             <p>今回は敗北しました。</p>
             <p class="info-line">機体を強化して再挑戦しましょう。</p>
         `;
-
     }
 
     saveGame();
@@ -3172,56 +3002,40 @@ function finishBattle(playerWon) {
 
     result.innerHTML = `
         <div class="result-box">
-
             <h2>${message}</h2>
-
             ${rewardText}
-
             <button class="primary-button"
                     onclick="returnFromBattle()"
-                    style="margin-top:15px;">
+                    style="margin-top:14px;">
                 ホームへ戻る
             </button>
-
         </div>
     `;
 
     result.classList.add("show");
-
-    renderBattle();
-
 }
 
-
 function returnFromBattle() {
-
     if (battle) {
         battle.ended = true;
     }
 
-    showPage("homePage");
-
-    updateCurrency();
-
     battle = null;
 
+    showPage("homePage");
+    updateCurrency();
 }
 
 
-/* =========================================
+/* =====================================
    初期化
-========================================= */
+===================================== */
 
 function initializeGame() {
-
     updateCurrency();
-
     saveGame();
-
     renderCustomization();
-
 }
-
 
 initializeGame();
 
